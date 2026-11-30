@@ -40,6 +40,7 @@ export class RoomSpriteCanvas implements IRoomRenderingCanvas
     private _screenOffsetX: number = 0;
     private _screenOffsetY: number = 0;
     private _mouseLocation: Point = new Point();
+    private _mouseScreenLocation: Point = null;
     private _mouseOldX: number = 0;
     private _mouseOldY: number = 0;
     private _mouseCheckCount: number = 0;
@@ -900,6 +901,14 @@ export class RoomSpriteCanvas implements IRoomRenderingCanvas
 
     public update(): void
     {
+        // Without a mouse event this frame, test the last pointer position again so an object that moves away rolls out.
+        if((this._mouseCheckCount === 0) && this._mouseScreenLocation && this._mouseActiveObjects)
+        {
+            const displayScale = this.displayScale;
+
+            this.checkMouseHits(Math.trunc((this._mouseScreenLocation.x - this._screenOffsetX) / displayScale), Math.trunc((this._mouseScreenLocation.y - this._screenOffsetY) / displayScale), MouseEventType.MOUSE_MOVE);
+        }
+
         this._mouseCheckCount = 0;
 
         this._eventId++;
@@ -950,6 +959,10 @@ export class RoomSpriteCanvas implements IRoomRenderingCanvas
 
     public handleMouseEvent(x: number, y: number, type: string, altKey: boolean, ctrlKey: boolean, shiftKey: boolean, buttonDown: boolean): boolean
     {
+        if(!this._mouseScreenLocation) this._mouseScreenLocation = new Point();
+
+        this._mouseScreenLocation.set(x, y);
+
         x = (x - this._screenOffsetX);
         y = (y - this._screenOffsetY);
 
