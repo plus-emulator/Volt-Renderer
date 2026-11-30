@@ -235,8 +235,6 @@ export class FurnitureLogic extends MovingObjectLogic
             return;
         }
 
-        this._mouseOver = false;
-
         if(message.location && message.direction)
         {
             if(!(message instanceof ObjectMoveUpdateMessage))
