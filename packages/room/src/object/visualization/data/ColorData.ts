@@ -27,16 +27,14 @@ export class ColorData
     {
         const existing = this._colors[layerId];
 
-        if(!existing) return ColorData.DEFAULT_COLOR;
+        if(existing === undefined) return ColorData.DEFAULT_COLOR;
 
         return existing;
     }
 
     public setColorLayer(layerId: number, color: number): void
     {
-        const existing = this._colors[layerId];
-
-        if(!existing) return;
+        if(this._colors[layerId] === undefined) return;
 
         this._colors[layerId] = color;
     }
