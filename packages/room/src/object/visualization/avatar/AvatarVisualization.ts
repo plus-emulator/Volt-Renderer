@@ -1,18 +1,21 @@
-import { AlphaTolerance, AvatarAction, AvatarGuideStatus, AvatarScaleType, AvatarSetType, IAdvancedMap, IAvatarEffectListener, IAvatarImage, IAvatarImageListener, IGraphicAsset, IObjectVisualizationData, IRoomGeometry, IRoomObject, IRoomObjectModel, IRoomObjectSprite, RoomObjectSpriteType, RoomObjectVariable } from '@volt/api';
+import { AlphaTolerance, AvatarAction, AvatarGuideStatus, AvatarScaleType, AvatarSetType, IAdvancedMap, IAvatarEffectListener, IAvatarImage, IAvatarImageListener, IGraphicAsset, IObjectVisualizationData, IRoomGeometry, IRoomObject, IRoomObjectModel, IRoomObjectSprite, IRoomObjectVariableFxPile, IRoomObjectVariableFxPileHolder, RoomObjectSpriteType, RoomObjectVariable } from '@volt/api';
 import { GetAssetManager } from '@volt/assets';
-import { GetAvatarRenderManager } from '@volt/avatar';
+import { GetAvatarRenderManager, IsAvatarBadgeEffect } from '@volt/avatar';
 import { AdvancedMap } from '@volt/utils';
 import { Sprite, Texture } from 'pixi.js';
 import { RoomObjectSpriteVisualization } from '../RoomObjectSpriteVisualization';
 import { usesWiredHighlightCompositeSilhouette, WiredHighlightFilterCache } from '../WiredHighlightFilters';
 import { WiredHighlightSilhouette } from '../WiredHighlightSilhouette';
 import { HalfSizeTextureCache } from '../HalfSizeTexture';
+import { VariableFxPileSprite } from '../VariableFxPileSprite';
 import { AvatarCompositeBudget } from './AvatarCompositeBudget';
 import { AvatarVisualizationData } from './AvatarVisualizationData';
 import { ExpressionAdditionFactory, FloatingIdleZAddition, GameClickTargetAddition, GuideStatusBubbleAddition, HabbiconBubbleAddition, IAvatarAddition, MutedBubbleAddition, NumberBubbleAddition, TypingBubbleAddition } from './additions';
 
-export class AvatarVisualization extends RoomObjectSpriteVisualization implements IAvatarImageListener, IAvatarEffectListener
+export class AvatarVisualization extends RoomObjectSpriteVisualization implements IAvatarImageListener, IAvatarEffectListener, IRoomObjectVariableFxPileHolder
 {
+    private static VARIABLE_FX_STACK_BOTTOM_LARGE: number = -86;
+    private static VARIABLE_FX_STACK_BOTTOM_SMALL: number = -45;
     private static AVATAR: string = 'avatar';
     private static FLOATING_IDLE_Z_ID: number = 1;
     private static TYPING_BUBBLE_ID: number = 2;
@@ -75,6 +78,7 @@ export class AvatarVisualization extends RoomObjectSpriteVisualization implement
     private _wiredHighlight: WiredHighlightFilterCache;
     private _wiredHighlightSilhouette: WiredHighlightSilhouette;
     private _additionalSprites: IRoomObjectSprite[];
+    private _variableFxPile: VariableFxPileSprite;
     private _dance: number;
     private _effect: number;
     private _carryObject: number;
@@ -143,7 +147,8 @@ export class AvatarVisualization extends RoomObjectSpriteVisualization implement
         this._wiredClickThrough = false;
         this._wiredHighlight = new WiredHighlightFilterCache();
         this._wiredHighlightSilhouette = new WiredHighlightSilhouette();
-        this._additionalSprites = [ this._wiredHighlightSilhouette.sprite ];
+        this._variableFxPile = new VariableFxPileSprite(true);
+        this._additionalSprites = [ this._wiredHighlightSilhouette.sprite, this._variableFxPile.sprite ];
         this._dance = 0;
         this._effect = 0;
         this._carryObject = 0;
@@ -208,6 +213,7 @@ export class AvatarVisualization extends RoomObjectSpriteVisualization implement
         }
 
         this._wiredHighlightSilhouette.dispose();
+        this._variableFxPile.dispose();
 
         this._shadow = null;
         this._disposed = true;
@@ -216,6 +222,8 @@ export class AvatarVisualization extends RoomObjectSpriteVisualization implement
     public update(geometry: IRoomGeometry, time: number, update: boolean, skipUpdate: boolean, visible: boolean = true): void
     {
         if(!this.object || !geometry || !this._data) return;
+
+        this.updateVariableFxPile(geometry.scale);
 
         // A model change (a new posture) shows in the same frame as the new location. Animation advances on its own 41 ms clock.
         const animationTick = (time >= (this._lastUpdate + AvatarVisualization.UPDATE_TIME_INCREASER));
@@ -815,7 +823,10 @@ export class AvatarVisualization extends RoomObjectSpriteVisualization implement
             needsUpdate = true;
         }
 
-        const effect = (model.getValue<number>(RoomObjectVariable.FIGURE_EFFECT) || 0);
+        let effect = (model.getValue<number>(RoomObjectVariable.FIGURE_EFFECT) || 0);
+
+        // A variable fx pile takes the place of a badge effect above the head.
+        if(this._variableFxPile.active && IsAvatarBadgeEffect(effect)) effect = 0;
 
         if(effect !== this._effect)
         {
@@ -1392,6 +1403,37 @@ export class AvatarVisualization extends RoomObjectSpriteVisualization implement
     public get direction(): number
     {
         return this._direction;
+    }
+
+    public setVariableFxPile(pile: IRoomObjectVariableFxPile | null): void
+    {
+        const wasActive = this._variableFxPile.active;
+
+        this._variableFxPile.setPile(pile);
+
+        // Read the effect again, as a shown pile hides a badge effect.
+        if(this._variableFxPile.active !== wasActive) this.updateModelCounter = -1;
+    }
+
+    // The pile's bottom sits above the head; a sitting or lying avatar lowers it (AIR StackedAdditions.resolveStackBottomY).
+    private updateVariableFxPile(scale: number): void
+    {
+        const small = (scale < 48);
+        const size = (small ? 32 : 64);
+        let bottom = (small ? AvatarVisualization.VARIABLE_FX_STACK_BOTTOM_SMALL : AvatarVisualization.VARIABLE_FX_STACK_BOTTOM_LARGE);
+
+        if(this._posture === AvatarAction.POSTURE_SIT) bottom += (size / 2);
+        else if(this._posture === AvatarAction.POSTURE_LAY) bottom += size;
+
+        if(this._variableFxPile.update(0, bottom, this._wiredClickThrough)) this.updateSpriteCounter++;
+    }
+
+    /** How far above the stack bottom the next addition goes: over the variable fx pile and a 4 px gap, or 0 without a pile. */
+    public get variableFxStackTop(): number
+    {
+        const height = this._variableFxPile.height;
+
+        return ((height > 0) ? -(height + VariableFxPileSprite.STACK_GAP) : 0);
     }
 
     public get posture(): string
