@@ -147,6 +147,9 @@ export class HabbiconBubbleAddition implements IAvatarAddition
         if(this._visualization.posture === AvatarAction.POSTURE_SIT) offsetY += (additionScale / 2);
         else if(this._visualization.posture === AvatarAction.POSTURE_LAY) offsetY += additionScale;
 
+        // The habbicon sits on top of the variable fx pile (AIR StackedAdditions.LAYER_HABBICON).
+        offsetY += this._visualization.variableFxStackTop;
+
         sprite.offsetX = offsetX + this.resolveFrameAnchorCompensationX();
         sprite.offsetY = offsetY - this._bitmapHeight + this.getIntroOffsetY(elapsed);
         sprite.relativeDepth = HabbiconBubbleAddition.DEFAULT_RELATIVE_DEPTH;

@@ -1,6 +1,6 @@
 import { CanonicalWiredMovement } from './object/RoomObjectVariable';
 import { Container, Point, PointData, Rectangle, RenderTexture, Texture } from 'pixi.js';
-import { IRoomGeometry, IRoomManager, IRoomObject, IRoomObjectController, IRoomRenderingCanvas } from '../../room';
+import { IRoomGeometry, IRoomManager, IRoomObject, IRoomObjectController, IRoomObjectVariableFxPile, IRoomRenderingCanvas } from '../../room';
 import { IVector3D } from '../../utils';
 import { IPetCustomPart } from '../session';
 import { IFurnitureMetadata, IFurnitureMetadataEntry } from './IFurnitureMetadata';
@@ -47,6 +47,7 @@ export interface IRoomEngine
     getRoomObjectCount(roomId: number, categoryId: number): number;
     getRoomObjectBoundingRectangle(roomId: number, objectId: number, category: number, canvasId: number): Rectangle;
     getRoomObjectScreenLocation(roomId: number, objectId: number, objectType: number, canvasId?: number): Point;
+    setRoomObjectVariableFxPile(roomId: number, objectId: number, category: number, pile: IRoomObjectVariableFxPile | null): boolean;
     getGenericRoomObjectImage(type: string, value: string, direction: IVector3D, scale: number, listener: IGetImageListener, bgColor?: number, extras?: string, objectData?: IObjectData, state?: number, frameCount?: number, posture?: string, originalId?: number): IImageResult;
     clearRoomObjectImageCache(type?: string): void;
     getFurnitureFloorIconUrl(typeId: number): string;

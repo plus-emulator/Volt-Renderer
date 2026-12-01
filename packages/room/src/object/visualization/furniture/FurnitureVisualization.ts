@@ -1,4 +1,4 @@
-import { AlphaTolerance, IGraphicAsset, IObjectVisualizationData, IRoomGeometry, IRoomObjectSprite, RoomObjectVariable, RoomObjectVisualizationType } from '@volt/api';
+import { AlphaTolerance, IGraphicAsset, IObjectVisualizationData, IRoomGeometry, IRoomObjectSprite, IRoomObjectVariableFxPile, IRoomObjectVariableFxPileHolder, RoomObjectVariable, RoomObjectVisualizationType } from '@volt/api';
 import { ChooserSelectionFilter, VoltLogger, WiredFilter } from '@volt/utils';
 import { BLEND_MODES, Filter, Texture } from 'pixi.js';
 import { RoomObjectSpriteVisualization } from '../RoomObjectSpriteVisualization';
@@ -6,9 +6,10 @@ import { ColorData, LayerData } from '../data';
 import { FurnitureVisualizationData } from './FurnitureVisualizationData';
 import { usesWiredHighlightCompositeSilhouette, WiredHighlightFilterCache } from '../WiredHighlightFilters';
 import { WiredHighlightSilhouette } from '../WiredHighlightSilhouette';
+import { VariableFxPileSprite } from '../VariableFxPileSprite';
 import { composeFurnitureAlphaMultiplier, furnitureAlphaTolerance } from './WiredOpacityVisualizationPolicy';
 
-export class FurnitureVisualization extends RoomObjectSpriteVisualization
+export class FurnitureVisualization extends RoomObjectSpriteVisualization implements IRoomObjectVariableFxPileHolder
 {
     protected static DEPTH_MULTIPLIER: number = Math.sqrt(0.5);
 
@@ -51,7 +52,8 @@ export class FurnitureVisualization extends RoomObjectSpriteVisualization
     private _hideInvisibleLayers: boolean;
     private _wiredHighlight: WiredHighlightFilterCache = new WiredHighlightFilterCache();
     private _wiredHighlightSilhouette: WiredHighlightSilhouette = new WiredHighlightSilhouette();
-    private _additionalSprites: IRoomObjectSprite[] = [ this._wiredHighlightSilhouette.sprite ];
+    private _variableFxPile: VariableFxPileSprite = new VariableFxPileSprite(false);
+    private _additionalSprites: IRoomObjectSprite[] = [ this._wiredHighlightSilhouette.sprite, this._variableFxPile.sprite ];
 
     constructor()
     {
@@ -122,6 +124,7 @@ export class FurnitureVisualization extends RoomObjectSpriteVisualization
         this._filters = [];
 
         this._wiredHighlightSilhouette.dispose();
+        this._variableFxPile.dispose();
     }
 
     public get additionalSprites(): IRoomObjectSprite[]
@@ -218,6 +221,62 @@ export class FurnitureVisualization extends RoomObjectSpriteVisualization
 
             this.updateSpriteCounter++;
         }
+
+        this.updateVariableFxPile();
+    }
+
+    public setVariableFxPile(pile: IRoomObjectVariableFxPile | null): void
+    {
+        this._variableFxPile.setPile(pile);
+    }
+
+    // The pile stands 4 px above the top of the drawn layers before the shadow, centered on them
+    // (AIR FurnitureVisualization.resolveVariableFxAnchor). A furni with nothing drawn shows no pile.
+    private updateVariableFxPile(): void
+    {
+        const pile = this._variableFxPile;
+
+        if(!pile.active && !pile.sprite.visible) return;
+
+        const sprites = this.sprites;
+        const count = ((this._shadowLayerIndex >= 0) ? Math.min(this._shadowLayerIndex, sprites.length) : sprites.length);
+        let left = 0;
+        let right = 0;
+        let top = 0;
+        let found = false;
+
+        for(let index = 0; index < count; index++)
+        {
+            const sprite = sprites[index];
+
+            if(!sprite || !sprite.visible || !sprite.texture || (sprite.alpha <= 0) || (sprite.width <= 0) || (sprite.height <= 0)) continue;
+
+            if(!found)
+            {
+                left = sprite.offsetX;
+                right = (sprite.offsetX + sprite.width);
+                top = sprite.offsetY;
+                found = true;
+
+                continue;
+            }
+
+            left = Math.min(left, sprite.offsetX);
+            right = Math.max(right, (sprite.offsetX + sprite.width));
+            top = Math.min(top, sprite.offsetY);
+        }
+
+        if(found)
+        {
+            if(pile.update(Math.round((left + right) / 2), (top - VariableFxPileSprite.STACK_GAP))) this.updateSpriteCounter++;
+
+            return;
+        }
+
+        if(!pile.sprite.visible) return;
+
+        pile.sprite.visible = false;
+        this.updateSpriteCounter++;
     }
 
     protected updateObject(scale: number, direction: number): boolean

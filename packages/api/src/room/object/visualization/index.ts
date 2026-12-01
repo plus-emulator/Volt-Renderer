@@ -3,6 +3,7 @@ export * from './IPlaneVisualization';
 export * from './IRoomObjectGraphicVisualization';
 export * from './IRoomObjectSprite';
 export * from './IRoomObjectSpriteVisualization';
+export * from './IRoomObjectVariableFxPile';
 export * from './IRoomObjectVisualization';
 export * from './IRoomObjectVisualizationData';
 export * from './IRoomObjectVisualizationFactory';
