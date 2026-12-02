@@ -18,7 +18,25 @@ export const RemoveLinkEventTracker = (tracker: ILinkEventTracker): void =>
     linkTrackers.splice(index, 1);
 };
 
+let linkFilter: ((link: string) => boolean) | null = null;
+
+/** One filter sees each link first. When it returns true it takes the link, and the trackers do not get it. */
+export const SetLinkEventFilter = (filter: ((link: string) => boolean) | null): void =>
+{
+    linkFilter = filter;
+};
+
 export const CreateLinkEvent = (link: string): void =>
+{
+    if(!link || (link === '')) return;
+
+    if(linkFilter && linkFilter(link)) return;
+
+    DispatchLinkEvent(link);
+};
+
+/** Gives the link to the trackers without the filter. */
+export const DispatchLinkEvent = (link: string): void =>
 {
     if(!link || (link === '')) return;
 
