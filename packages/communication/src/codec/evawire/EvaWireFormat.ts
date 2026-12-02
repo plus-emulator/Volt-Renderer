@@ -1,6 +1,7 @@
 import { IBinaryWriter, ICodec, IConnection, IMessageDataWrapper } from '@volt/api';
 import { BinaryReader, BinaryWriter } from '@volt/utils';
 import { Byte } from '../Byte';
+import { ByteBlock } from '../ByteBlock';
 import { Short } from '../Short';
 import { EvaWireDataWrapper } from './EvaWireDataWrapper';
 
@@ -21,6 +22,7 @@ export class EvaWireFormat implements ICodec
                 if(value === null) type = 'null';
                 else if(value instanceof Byte) type = 'byte';
                 else if(value instanceof Short) type = 'short';
+                else if(value instanceof ByteBlock) type = 'byteblock';
                 else if(value instanceof ArrayBuffer) type = 'arraybuffer';
             }
 
@@ -52,6 +54,13 @@ export class EvaWireFormat implements ICodec
                 case 'arraybuffer':
                     writer.writeBytes(value);
                     break;
+                case 'byteblock': {
+                    const bytes: Uint8Array = value.bytes;
+
+                    writer.writeInt(bytes.byteLength);
+                    writer.writeBytes(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer);
+                    break;
+                }
             }
         }
 
