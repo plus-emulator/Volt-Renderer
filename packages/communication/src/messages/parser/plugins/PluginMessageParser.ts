@@ -17,7 +17,7 @@ export class PluginMessageParser implements IMessageParser
         return true;
     }
 
-    /** A packet that ends too early or has a wrong body length is dropped. */
+    /** A packet that ends too early, has a wrong body length or a request number below 0 is dropped. */
     public parse(wrapper: IMessageDataWrapper): boolean
     {
         if(!wrapper || (wrapper.remainingBytes ?? 0) < 2) return false;
@@ -28,6 +28,8 @@ export class PluginMessageParser implements IMessageParser
 
         this._name = wrapper.readBytes(nameLength).toString('utf8');
         this._requestId = wrapper.readInt();
+
+        if(this._requestId < 0) return false;
 
         const body = ByteBlock.read(wrapper);
 
