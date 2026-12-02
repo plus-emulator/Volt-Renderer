@@ -49,6 +49,7 @@ export * from './nux';
 export * from './perk';
 export * from './perk/common';
 export * from './pet';
+export * from './plugins';
 export * from './poll';
 export * from './quest';
 export * from './recycler';

@@ -170,6 +170,7 @@ export class OutgoingHeader
     public static MOVE_FRIEND_TO_CATEGORY = 4084;
     public static MARK_CONSOLE_READ = 4085;
     public static CONSOLE_TYPING = 4087;
+    public static PLUGIN_MESSAGE = 4090;
     public static MOD_TOOL_USER_INFO = 2787;
     public static GET_USER_FLAT_CATS = 2827;
     public static NAVIGATOR_INIT = 618;
