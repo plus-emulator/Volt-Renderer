@@ -43,6 +43,7 @@ export * from './navigator';
 export * from './notifications';
 export * from './nux';
 export * from './pet';
+export * from './plugins';
 export * from './poll';
 export * from './quest';
 export * from './recycler';

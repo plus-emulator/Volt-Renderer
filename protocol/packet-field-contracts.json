@@ -18053,6 +18053,22 @@
     {
       "direction": "client_to_server",
       "side": "typescript",
+      "header": 4090,
+      "symbol": "PLUGIN_MESSAGE",
+      "path": "packages/communication/src/messages/outgoing/plugins/PluginMessageComposer.ts",
+      "reason": "PlusEMU PluginMessageEvent reads a name string, a request number int, a body length int and that many bytes of JSON in UTF-8. This extension has no Java counterpart."
+    },
+    {
+      "direction": "server_to_client",
+      "side": "typescript",
+      "header": 4090,
+      "symbol": "PLUGIN_MESSAGE",
+      "path": "packages/communication/src/messages/parser/plugins/PluginMessageParser.ts",
+      "reason": "PlusEMU PluginMessageComposer sends a name string, a request number int, a body length int and that many bytes of JSON in UTF-8. This extension has no Java counterpart."
+    },
+    {
+      "direction": "client_to_server",
+      "side": "typescript",
       "header": 6298,
       "symbol": "ROOM_WALK_PREVIEW",
       "path": "packages/communication/src/messages/outgoing/room/unit/RoomWalkPreviewComposer.ts",

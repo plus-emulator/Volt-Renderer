@@ -1,3 +1,4 @@
+import { PluginMessageComposer, PluginMessageEvent } from './messages';
 import { RoomWalkPreviewComposer, RoomWalkPreviewEvent } from './messages';
 import { WiredClearErrorLogsComposer, WiredErrorLogsEvent, WiredGetErrorLogsComposer } from './messages';
 import { WiredContractOpenEvent, WiredContractContentsEvent, WiredContractUpdateResultEvent, GetWiredContractContentsComposer, UpdateWiredContractComposer } from './messages';
@@ -192,6 +193,7 @@ export class VoltMessages implements IMessageConfiguration
         this._events.set(IncomingHeader.MESSENGER_CHAT, NewConsoleMessageEvent);
         this._events.set(IncomingHeader.CONSOLE_READ_RECEIPT, ConsoleReadReceiptEvent);
         this._events.set(IncomingHeader.FRIEND_TYPING, FriendIsTypingEvent);
+        this._events.set(IncomingHeader.PLUGIN_MESSAGE, PluginMessageEvent);
         this._events.set(IncomingHeader.MESSENGER_CONVERSATIONS, MessengerConversationsEvent);
         this._events.set(IncomingHeader.MESSENGER_HISTORY, MessengerHistoryEvent);
         this._events.set(IncomingHeader.MESSENGER_MESSAGE_ACK, MessengerMessageAckEvent);
@@ -965,6 +967,7 @@ export class VoltMessages implements IMessageConfiguration
         this._composers.set(OutgoingHeader.MESSENGER_CHAT, SendMessageComposer);
         this._composers.set(OutgoingHeader.MARK_CONSOLE_READ, MarkConsoleReadComposer);
         this._composers.set(OutgoingHeader.CONSOLE_TYPING, ConsoleTypingComposer);
+        this._composers.set(OutgoingHeader.PLUGIN_MESSAGE, PluginMessageComposer);
         this._composers.set(OutgoingHeader.REQUEST_MESSENGER_CONVERSATIONS, RequestMessengerConversationsComposer);
         this._composers.set(OutgoingHeader.REQUEST_MESSENGER_HISTORY, RequestMessengerHistoryComposer);
         this._composers.set(OutgoingHeader.SEND_MESSENGER_MESSAGE, SendMessengerMessageComposer);

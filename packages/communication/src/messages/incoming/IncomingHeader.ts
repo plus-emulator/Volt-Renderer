@@ -156,6 +156,7 @@ export class IncomingHeader
     public static MESSENGER_UPDATE = 3597;
     public static CONSOLE_READ_RECEIPT = 4086;
     public static FRIEND_TYPING = 4088;
+    public static PLUGIN_MESSAGE = 4090;
     public static MODERATION_REPORT_DISABLED = 1898;
     public static MODERATION_TOOL = 500;
     public static MODERATION_USER_INFO = 1719;

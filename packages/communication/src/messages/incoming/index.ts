@@ -48,6 +48,7 @@ export * from './notifications';
 export * from './nux';
 export * from './perk';
 export * from './pet';
+export * from './plugins';
 export * from './pet/breeding';
 export * from './poll';
 export * from './quest';
