@@ -66,6 +66,7 @@ export class RoomEngine implements IRoomEngine, IRoomCreator, IRoomEngineService
     private _activeRoomDragX: number = 0;
     private _activeRoomDragY: number = 0;
     private _moveBlocked: boolean = false;
+    private _tileClickHandler: ((roomId: number, x: number, y: number) => boolean) | null = null;
     private _wiredClickSettings: WiredClickSettings = DEFAULT_WIRED_CLICK_SETTINGS;
     private _roomDraggingAlwaysCenters: boolean = false;
     private _roomAllowsDragging: boolean = true;
@@ -4143,6 +4144,16 @@ export class RoomEngine implements IRoomEngine, IRoomCreator, IRoomEngineService
     public set moveBlocked(flag: boolean)
     {
         this._moveBlocked = flag;
+    }
+
+    public get tileClickHandler(): ((roomId: number, x: number, y: number) => boolean) | null
+    {
+        return this._tileClickHandler;
+    }
+
+    public set tileClickHandler(handler: ((roomId: number, x: number, y: number) => boolean) | null)
+    {
+        this._tileClickHandler = handler;
     }
 
     public isAreaSelectionMode(): boolean

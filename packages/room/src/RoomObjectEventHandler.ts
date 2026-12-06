@@ -1263,6 +1263,8 @@ export class RoomObjectEventHandler implements IRoomCanvasMouseListener, IRoomOb
 
         if(!session || session.isSpectator) return;
 
+        if(this._roomEngine.tileClickHandler?.(roomId, event.tileXAsInt, event.tileYAsInt)) return;
+
         if(!this._roomEngine.moveBlocked) this.sendWalkUpdate(event.tileXAsInt, event.tileYAsInt);
     }
 

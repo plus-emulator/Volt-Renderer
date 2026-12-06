@@ -110,6 +110,8 @@ export interface IRoomEngine
     /** AIR: the room's ConfigurationItemStates hide the sprite layers tagged `invisible`. */
     readonly activeRoomHasInvisibleFurni: boolean;
     moveBlocked: boolean;
+    /** Asked before a click on the floor makes the own avatar walk. True takes the click, so the avatar stays. */
+    tileClickHandler: ((roomId: number, x: number, y: number) => boolean) | null;
     isAreaSelectionMode(): boolean;
     whereYouClickIsWhereYouGo(): boolean;
     /** What the room's wired asked this player's clicks on avatars and furni to do; forgotten with the room. */
