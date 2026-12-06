@@ -39,6 +39,7 @@ export interface IRoomEngineServices
     activeRoomId: number;
     isDecorating: boolean;
     moveBlocked: boolean;
+    tileClickHandler: ((roomId: number, x: number, y: number) => boolean) | null;
     readonly wiredClickUserOption: number;
     readonly wiredClickFurniOption: number;
     isAreaSelectionMode(): boolean;
