@@ -768,16 +768,38 @@ export class RoomMessageHandler
         // isSlide must be set so MovingObjectLogic treats consecutive roller
         // pulses as a chain (queueing + cadence smoothing) instead of
         // restarting a fresh move on every pulse.
-        this._roomEngine.updateRoomObjectUserLocation(this._currentRoomId, movement.id, movement.location, movement.targetLocation, false, 0, null, NaN, true, true);
+        const pose = this.getUnitMovementPose(movement.id, movement.movementType);
 
-        const object = this._roomEngine.getRoomObjectUser(this._currentRoomId, movement.id);
+        this._roomEngine.updateRoomObjectUserLocation(this._currentRoomId, movement.id, movement.location, movement.targetLocation, false, pose.baseY, null, NaN, true, true);
 
-        if(object && object.type !== RoomObjectUserType.MONSTER_PLANT)
-        {
-            const posture = (movement.movementType === ObjectRolling.MOVE) ? 'mv' : 'std';
+        this.applyUnitMovementPose(movement.id, pose);
+    }
 
-            this._roomEngine.updateRoomObjectUserPosture(this._currentRoomId, movement.id, posture);
-        }
+    // A move walks the unit. A slide keeps a sitting or lying unit in its posture at its seat height and only stands a walking one, just like Habbo.
+    private getUnitMovementPose(objectId: number, movementType: string): { posture: string, baseY: number }
+    {
+        const object = this._roomEngine.getRoomObjectUser(this._currentRoomId, objectId);
+
+        if(!object || (object.type === RoomObjectUserType.MONSTER_PLANT)) return { posture: null, baseY: 0 };
+
+        if(movementType === ObjectRolling.MOVE) return { posture: 'mv', baseY: 0 };
+
+        const current = object.model.getValue<string>(RoomObjectVariable.FIGURE_POSTURE);
+
+        if(!current || (current === 'mv') || (current === 'std')) return { posture: 'std', baseY: 0 };
+
+        return { posture: current, baseY: (object.model.getValue<number>(RoomObjectVariable.FIGURE_VERTICAL_OFFSET) || 0) };
+    }
+
+    private applyUnitMovementPose(objectId: number, pose: { posture: string, baseY: number }): void
+    {
+        if(!pose.posture) return;
+
+        const object = this._roomEngine.getRoomObjectUser(this._currentRoomId, objectId);
+
+        if(object?.model.getValue<string>(RoomObjectVariable.FIGURE_POSTURE) === pose.posture) return;
+
+        this._roomEngine.updateRoomObjectUserPosture(this._currentRoomId, objectId, pose.posture);
     }
 
     private applyWiredUserMovement(movement: WiredUserMovementData): void
@@ -790,13 +812,15 @@ export class RoomMessageHandler
 
         this.trackWiredUserMovement(movement);
 
+        const pose = this.getUnitMovementPose(movement.id, movement.movementType);
+
         this._roomEngine.updateRoomObjectUserLocation(
             this._currentRoomId,
             movement.id,
             movement.location,
             movement.targetLocation,
             false,
-            0,
+            pose.baseY,
             new Vector3d(movement.bodyDirection),
             movement.headDirection,
             true,
@@ -804,14 +828,7 @@ export class RoomMessageHandler
             movement.duration,
             metadata);
 
-        const object = this._roomEngine.getRoomObjectUser(this._currentRoomId, movement.id);
-
-        if(object && object.type !== RoomObjectUserType.MONSTER_PLANT)
-        {
-            const posture = (movement.movementType === ObjectRolling.MOVE) ? 'mv' : 'std';
-
-            this._roomEngine.updateRoomObjectUserPosture(this._currentRoomId, movement.id, posture);
-        }
+        this.applyUnitMovementPose(movement.id, pose);
     }
 
     private trackWiredUserMovement(movement: WiredUserMovementData): void
