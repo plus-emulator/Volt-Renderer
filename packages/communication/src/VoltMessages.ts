@@ -1,4 +1,4 @@
-import { PluginMessageComposer, PluginMessageEvent } from './messages';
+import { CampaignsMessageEvent, GetCampaignsMessageComposer, PluginMessageComposer, PluginMessageEvent } from './messages';
 import { RoomWalkPreviewComposer, RoomWalkPreviewEvent } from './messages';
 import { WiredClearErrorLogsComposer, WiredErrorLogsEvent, WiredGetErrorLogsComposer } from './messages';
 import { WiredContractOpenEvent, WiredContractContentsEvent, WiredContractUpdateResultEvent, GetWiredContractContentsComposer, UpdateWiredContractComposer } from './messages';
@@ -44,7 +44,7 @@ import { GetSelectedNftWardrobeOutfitMessageComposer, GetUserNftWardrobeMessageC
 import { ChestCoinsEvent, ChestFurniChunkEvent, ChestFurniUpdateEvent, ChestOpenComposer, ChestOpenEvent, ChestSettingsUpdatedEvent, ChestStartDepositComposer, ChestWithdrawAllComposer, ChestWithdrawCoinsComposer, ChestWithdrawFurniComposer, ChestLogEvent, ChestCloseComposer, ChestSaveOptionsComposer, ChestSaveSettingsComposer, ChestSaveNotificationsComposer, ChestUpgradeCapacityComposer, ChestNotificationEvent, ChestUpgradeResultEvent, ChestRequestLogComposer, WiredTransactionGetRoomLogsComposer, WiredTransactionGetChestLogsComposer, WiredChestLockComposer, WiredChestTransactionDetailsComposer, WiredTransactionLogListEvent, WiredChestTransactionDetailsEvent, WiredTradeErrorEvent, WiredTradeOpenEvent, WiredTradeItemsEvent, WiredTradeCancelledEvent, WiredTradeCompletedEvent, WiredTradeOfferItemsComposer, WiredTradeAcceptComposer, WiredTradeCancelComposer, WiredTransactionFailEvent, WiredTransactionSuccessEvent } from './messages';
 import { PressKeybindComposer } from './messages';
 import { EarningsCenterEvent, EarningsClaimResultEvent, IncomeRewardNotificationEvent, RequestEarningsCenterComposer, ClaimEarningsRewardComposer, ClaimAllEarningsRewardsComposer } from './messages';
-import { ActiveDailyTasksMessageEvent, ClaimDailyTaskMessageComposer, ClaimRewardTrackPrizeMessageComposer, DailyTaskUpdatedMessageEvent, DailyTasksAddedMessageEvent, DeleteRewardTrackEntityMessageComposer, GetDailyTasksMessageComposer, GetRewardTrackAdminDataMessageComposer, GetRewardTracksMessageComposer, PurchaseRewardTrackPremiumMessageComposer, RewardTrackAdminDataMessageEvent, RewardTrackAdminResultMessageEvent, RewardTrackClaimResultMessageEvent, RewardTrackFurniSearchResultMessageEvent, RewardTrackTextsMessageEvent, RewardTrackPremiumPurchaseResultMessageEvent, RewardTrackProgressMessageEvent, RewardTracksMessageEvent, SaveRewardTrackMessageComposer, SaveRewardTrackPrizeMessageComposer, SaveRewardTrackTaskMessageComposer, SaveRewardTrackTextsMessageComposer, SearchRewardTrackFurniMessageComposer } from './messages';
+import { ActiveDailyTasksMessageEvent, ClaimDailyTaskMessageComposer, ClaimRewardTrackPrizeMessageComposer, DailyTaskUpdatedMessageEvent, DailyTasksAddedMessageEvent, GetDailyTasksMessageComposer, GetRewardTracksMessageComposer, PurchaseRewardTrackPremiumMessageComposer, RewardTrackClaimResultMessageEvent, RewardTrackPremiumPurchaseResultMessageEvent, RewardTrackProgressMessageEvent, RewardTracksMessageEvent } from './messages';
 import { TreasureHuntFirstWinnerMessageEvent, TreasureHuntFailMessageEvent, TreasureHuntUpdateMessageEvent } from './messages';
 import { SelfDonationResultMessageEvent, SelfDonationMessageComposer } from './messages';
 import { WiredAllVariableHoldersEvent, WiredDeleteAllVariableHoldersComposer, WiredGetAllVariableHoldersComposer, WiredGetUserPermanentVariablesComposer, WiredGetVariableOwnersPageComposer, WiredMenuErrorEvent, WiredSetUserPermanentVariableComposer, WiredSetUserPermanentVariableResultEvent, WiredUserPermanentVariablesEvent, WiredUserVariablesListEvent } from './messages';
@@ -105,6 +105,7 @@ export class VoltMessages implements IMessageConfiguration
 
         // CAMPAIGN
         this._events.set(IncomingHeader.CAMPAIGN_CALENDAR_DATA, CampaignCalendarDataMessageEvent);
+        this._events.set(IncomingHeader.CAMPAIGNS, CampaignsMessageEvent);
         this._events.set(IncomingHeader.CAMPAIGN_CALENDAR_DOOR_OPENED, CampaignCalendarDoorOpenedMessageEvent);
 
         // CATALOG
@@ -490,10 +491,6 @@ export class VoltMessages implements IMessageConfiguration
         this._events.set(IncomingHeader.REWARD_TRACK_CLAIM_RESULT, RewardTrackClaimResultMessageEvent);
         this._events.set(IncomingHeader.REWARD_TRACK_PROGRESS, RewardTrackProgressMessageEvent);
         this._events.set(IncomingHeader.REWARD_TRACK_PREMIUM_PURCHASE_RESULT, RewardTrackPremiumPurchaseResultMessageEvent);
-        this._events.set(IncomingHeader.REWARD_TRACK_ADMIN_DATA, RewardTrackAdminDataMessageEvent);
-        this._events.set(IncomingHeader.REWARD_TRACK_ADMIN_RESULT, RewardTrackAdminResultMessageEvent);
-        this._events.set(IncomingHeader.REWARD_TRACK_FURNI_SEARCH_RESULT, RewardTrackFurniSearchResultMessageEvent);
-        this._events.set(IncomingHeader.REWARD_TRACK_TEXTS, RewardTrackTextsMessageEvent);
         this._events.set(IncomingHeader.QUEST_CANCELLED, QuestCancelledMessageEvent);
         this._events.set(IncomingHeader.QUEST_COMPLETED, QuestCompletedMessageEvent);
         this._events.set(IncomingHeader.COMMUNITY_GOAL_HALL_OF_FAME, CommunityGoalHallOfFameMessageEvent);
@@ -885,6 +882,7 @@ export class VoltMessages implements IMessageConfiguration
 
         // CAMPAIGN
         this._composers.set(OutgoingHeader.OPEN_CAMPAIGN_CALENDAR_DOOR, OpenCampaignCalendarDoorComposer);
+        this._composers.set(OutgoingHeader.GET_CAMPAIGNS, GetCampaignsMessageComposer);
         this._composers.set(OutgoingHeader.OPEN_CAMPAIGN_CALENDAR_DOOR_STAFF, OpenCampaignCalendarDoorAsStaffComposer);
 
         // CATALOG
@@ -1563,13 +1561,6 @@ export class VoltMessages implements IMessageConfiguration
         this._composers.set(OutgoingHeader.GET_REWARD_TRACKS, GetRewardTracksMessageComposer);
         this._composers.set(OutgoingHeader.CLAIM_REWARD_TRACK_PRIZE, ClaimRewardTrackPrizeMessageComposer);
         this._composers.set(OutgoingHeader.PURCHASE_REWARD_TRACK_PREMIUM, PurchaseRewardTrackPremiumMessageComposer);
-        this._composers.set(OutgoingHeader.GET_REWARD_TRACK_ADMIN_DATA, GetRewardTrackAdminDataMessageComposer);
-        this._composers.set(OutgoingHeader.SAVE_REWARD_TRACK, SaveRewardTrackMessageComposer);
-        this._composers.set(OutgoingHeader.SAVE_REWARD_TRACK_TASK, SaveRewardTrackTaskMessageComposer);
-        this._composers.set(OutgoingHeader.SAVE_REWARD_TRACK_PRIZE, SaveRewardTrackPrizeMessageComposer);
-        this._composers.set(OutgoingHeader.DELETE_REWARD_TRACK_ENTITY, DeleteRewardTrackEntityMessageComposer);
-        this._composers.set(OutgoingHeader.SEARCH_REWARD_TRACK_FURNI, SearchRewardTrackFurniMessageComposer);
-        this._composers.set(OutgoingHeader.SAVE_REWARD_TRACK_TEXTS, SaveRewardTrackTextsMessageComposer);
         this._composers.set(OutgoingHeader.GET_QUESTS, GetQuestsMessageComposer);
         this._composers.set(OutgoingHeader.GET_SEASONAL_QUESTS_ONLY, GetSeasonalQuestsOnlyMessageComposer);
         this._composers.set(OutgoingHeader.OPEN_QUEST_TRACKER, OpenQuestTrackerMessageComposer);

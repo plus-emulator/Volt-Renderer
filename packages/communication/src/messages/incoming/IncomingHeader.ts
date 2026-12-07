@@ -420,11 +420,6 @@ export class IncomingHeader
     public static REWARD_TRACK_CLAIM_RESULT = 816;
     public static REWARD_TRACK_PROGRESS = 792;
     public static REWARD_TRACK_PREMIUM_PURCHASE_RESULT = 1844;
-    // Reward track staff editor (custom, 10100-10199).
-    public static REWARD_TRACK_ADMIN_DATA = 10100;
-    public static REWARD_TRACK_ADMIN_RESULT = 10105;
-    public static REWARD_TRACK_FURNI_SEARCH_RESULT = 10107;
-    public static REWARD_TRACK_TEXTS = 10109;
     public static BONUS_RARE_INFO = 3728;
     public static CRAFTABLE_PRODUCTS = 1066;
     public static CRAFTING_RECIPE = 1902;
@@ -460,6 +455,7 @@ export class IncomingHeader
     public static CFH_SANCTION_STATUS = 1624;
     public static CAMPAIGN_CALENDAR_DATA = 2412;
     public static CAMPAIGN_CALENDAR_DOOR_OPENED = 3848;
+    public static CAMPAIGNS = 10202;
     public static CATALOG_PAGE_EXPIRATION = 65490;
     public static CATALOG_EARLIEST_EXPIRY = 1518;
     public static CLUB_GIFT_SELECTED = 2859;

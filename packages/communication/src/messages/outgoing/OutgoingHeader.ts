@@ -445,14 +445,6 @@ export class OutgoingHeader
     public static GET_REWARD_TRACKS = 9450;
     public static CLAIM_REWARD_TRACK_PRIZE = 145;
     public static PURCHASE_REWARD_TRACK_PREMIUM = 1818;
-    // Reward track staff editor (custom, 10100-10199).
-    public static GET_REWARD_TRACK_ADMIN_DATA = 10100;
-    public static SAVE_REWARD_TRACK = 10101;
-    public static SAVE_REWARD_TRACK_TASK = 10102;
-    public static SAVE_REWARD_TRACK_PRIZE = 10103;
-    public static DELETE_REWARD_TRACK_ENTITY = 10104;
-    public static SEARCH_REWARD_TRACK_FURNI = 10106;
-    public static SAVE_REWARD_TRACK_TEXTS = 10108;
     public static GET_BONUS_RARE_INFO = 2283;
     public static CRAFT = 925;
     public static CRAFT_SECRET = 1438;
@@ -479,6 +471,7 @@ export class OutgoingHeader
     public static CHECK_USERNAME = 1804;
     public static OPEN_CAMPAIGN_CALENDAR_DOOR_STAFF = 3055;
     public static OPEN_CAMPAIGN_CALENDAR_DOOR = 487;
+    public static GET_CAMPAIGNS = 10203;
     public static GET_CATALOG_PAGE_EXPIRATION = 65389;
     public static GET_CATALOG_PAGE_WITH_EARLIEST_EXP = 1111;
     public static GET_DIRECT_CLUB_BUY_AVAILABLE = 65384;
