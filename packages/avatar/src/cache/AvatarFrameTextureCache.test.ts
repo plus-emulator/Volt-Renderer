@@ -34,7 +34,7 @@ let containers: Container[];
 
 describe('avatar boot dependencies', () =>
 {
-    it('starts all four data loaders together and waits for every mandatory library', async () =>
+    it('starts the effect libraries after the actions and waits for every mandatory library', async () =>
     {
         const manager = new AvatarRenderManager();
         const pending = Array.from({ length: 4 }, () =>
@@ -54,9 +54,12 @@ describe('avatar boot dependencies', () =>
         ];
         const ready = vi.fn();
         const loading = manager.init().then(ready);
-        loaders.forEach(loader => expect(loader).toHaveBeenCalledTimes(1));
+        loaders.slice(0, 3).forEach(loader => expect(loader).toHaveBeenCalledTimes(1));
+        expect(loaders[3]).not.toHaveBeenCalled();
         pending.slice(0, 3).forEach(item => item.resolve());
         await Promise.resolve();
+        await Promise.resolve();
+        expect(loaders[3]).toHaveBeenCalledTimes(1);
         expect(ready).not.toHaveBeenCalled();
         pending[3].resolve();
         await loading;
