@@ -124,6 +124,15 @@
         "stability": "stable"
       },
       {
+        "name": "campaign_tools_client",
+        "direction": "client_to_server",
+        "start": 10200,
+        "end": 10299,
+        "origin": "custom",
+        "feature": "campaign_tools",
+        "stability": "stable"
+      },
+      {
         "name": "reward_track_tools_client",
         "direction": "client_to_server",
         "start": 10100,
@@ -193,6 +202,15 @@
         "end": 9499,
         "origin": "custom",
         "feature": "custom_features",
+        "stability": "stable"
+      },
+      {
+        "name": "campaign_tools_server",
+        "direction": "server_to_client",
+        "start": 10200,
+        "end": 10299,
+        "origin": "custom",
+        "feature": "campaign_tools",
         "stability": "stable"
       },
       {
@@ -9932,210 +9950,6 @@
       ]
     },
     {
-      "name": "GET_REWARD_TRACK_ADMIN_DATA",
-      "direction": "client_to_server",
-      "header": 10100,
-      "java": {
-        "symbol": "GetRewardTrackAdminDataEvent",
-        "className": "GetRewardTrackAdminDataEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/quests/admin/GetRewardTrackAdminDataEvent.java"
-      },
-      "typescript": {
-        "symbol": "GET_REWARD_TRACK_ADMIN_DATA",
-        "className": "GetRewardTrackAdminDataMessageComposer",
-        "path": "packages/communication/src/messages/outgoing/quest/GetRewardTrackAdminDataMessageComposer.ts"
-      },
-      "fields": []
-    },
-    {
-      "name": "SAVE_REWARD_TRACK",
-      "direction": "client_to_server",
-      "header": 10101,
-      "java": {
-        "symbol": "SaveRewardTrackEvent",
-        "className": "SaveRewardTrackEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/quests/admin/SaveRewardTrackEvent.java"
-      },
-      "typescript": {
-        "symbol": "SAVE_REWARD_TRACK",
-        "className": "SaveRewardTrackMessageComposer",
-        "path": "packages/communication/src/messages/outgoing/quest/SaveRewardTrackMessageComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": "input"
-        },
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": "input"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "input"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "input"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "input"
-        },
-        {
-          "kind": "scalar",
-          "type": "boolean",
-          "name": "input"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "input"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "input"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "input"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "input"
-        },
-        {
-          "kind": "scalar",
-          "type": "boolean",
-          "name": "input"
-        }
-      ]
-    },
-    {
-      "name": "SAVE_REWARD_TRACK_PRIZE",
-      "direction": "client_to_server",
-      "header": 10103,
-      "java": {
-        "symbol": "SaveRewardTrackPrizeEvent",
-        "className": "SaveRewardTrackPrizeEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/quests/admin/SaveRewardTrackPrizeEvent.java"
-      },
-      "typescript": {
-        "symbol": "SAVE_REWARD_TRACK_PRIZE",
-        "className": "SaveRewardTrackPrizeMessageComposer",
-        "path": "packages/communication/src/messages/outgoing/quest/SaveRewardTrackPrizeMessageComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": "input"
-        },
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": "input"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "input"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "input"
-        },
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": "input"
-        },
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": "input"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "input"
-        },
-        {
-          "kind": "scalar",
-          "type": "boolean",
-          "name": "input"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "input"
-        }
-      ]
-    },
-    {
-      "name": "DELETE_REWARD_TRACK_ENTITY",
-      "direction": "client_to_server",
-      "header": 10104,
-      "java": {
-        "symbol": "DeleteRewardTrackEntityEvent",
-        "className": "DeleteRewardTrackEntityEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/quests/admin/DeleteRewardTrackEntityEvent.java"
-      },
-      "typescript": {
-        "symbol": "DELETE_REWARD_TRACK_ENTITY",
-        "className": "DeleteRewardTrackEntityMessageComposer",
-        "path": "packages/communication/src/messages/outgoing/quest/DeleteRewardTrackEntityMessageComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": "entity"
-        },
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": "trackId"
-        },
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": "id"
-        }
-      ]
-    },
-    {
-      "name": "SEARCH_REWARD_TRACK_FURNI",
-      "direction": "client_to_server",
-      "header": 10106,
-      "java": {
-        "symbol": "SearchRewardTrackFurniEvent",
-        "className": "SearchRewardTrackFurniEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/quests/admin/SearchRewardTrackFurniEvent.java"
-      },
-      "typescript": {
-        "symbol": "SEARCH_REWARD_TRACK_FURNI",
-        "className": "SearchRewardTrackFurniMessageComposer",
-        "path": "packages/communication/src/messages/outgoing/quest/SearchRewardTrackFurniMessageComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": "query"
-        }
-      ]
-    },
-    {
       "name": "CLIENT_LATENCY",
       "direction": "server_to_client",
       "header": 2919,
@@ -17687,48 +17501,6 @@
       ]
     },
     {
-      "name": "REWARD_TRACK_ADMIN_RESULT",
-      "direction": "server_to_client",
-      "header": 10105,
-      "java": {
-        "symbol": "RewardTrackAdminResultComposer",
-        "className": "RewardTrackAdminResultComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/quests/RewardTrackAdminResultComposer.java"
-      },
-      "typescript": {
-        "symbol": "REWARD_TRACK_ADMIN_RESULT",
-        "className": "RewardTrackAdminResultMessageParser",
-        "path": "packages/communication/src/messages/parser/quest/RewardTrackAdminResultMessageParser.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "boolean",
-          "name": ""
-        },
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": ""
-        },
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": ""
-        },
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": ""
-        },
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": ""
-        }
-      ]
-    },
-    {
       "name": "ALLOWED_CHAT_STYLES",
       "direction": "server_to_client",
       "header": 9340,
@@ -18050,6 +17822,22 @@
     }
   ],
   "unpaired": [
+    {
+      "direction": "client_to_server",
+      "side": "typescript",
+      "header": 10203,
+      "symbol": "GET_CAMPAIGNS",
+      "path": "packages/communication/src/messages/outgoing/campaign/GetCampaignsMessageComposer.ts",
+      "reason": "PlusEMU GetCampaignsEvent reads no fields and answers with the Campaigns packet. This extension has no Java counterpart."
+    },
+    {
+      "direction": "server_to_client",
+      "side": "typescript",
+      "header": 10202,
+      "symbol": "CAMPAIGNS",
+      "path": "packages/communication/src/messages/parser/campaign/CampaignsMessageParser.ts",
+      "reason": "PlusEMU CampaignsComposer sends the live campaign count, then per campaign a code string, the seconds left int, a promo title string, a promo image string, a promo link string, a track id count with that many strings, a quest category count with that many strings, a calendar name string, a currency type count with that many ints and a currency page string. This extension has no Java counterpart."
+    },
     {
       "direction": "client_to_server",
       "side": "typescript",
@@ -21592,38 +21380,6 @@
         "path": "packages/communication/src/messages/outgoing/roomevents/WiredMonitorRequestComposer.ts"
       },
       "reason": "Java analyzer: Data-dependent packet operations in IfStmt inside handle"
-    },
-    {
-      "name": "SAVE_REWARD_TRACK_TASK",
-      "direction": "client_to_server",
-      "header": 10102,
-      "java": {
-        "symbol": "SaveRewardTrackTaskEvent",
-        "className": "SaveRewardTrackTaskEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/quests/admin/SaveRewardTrackTaskEvent.java"
-      },
-      "typescript": {
-        "symbol": "SAVE_REWARD_TRACK_TASK",
-        "className": "SaveRewardTrackTaskMessageComposer",
-        "path": "packages/communication/src/messages/outgoing/quest/SaveRewardTrackTaskMessageComposer.ts"
-      },
-      "reason": "Java analyzer: Data-dependent packet operations in ForStmt inside handle; TypeScript analyzer: Outgoing message array _data is mutated with push"
-    },
-    {
-      "name": "SAVE_REWARD_TRACK_TEXTS",
-      "direction": "client_to_server",
-      "header": 10108,
-      "java": {
-        "symbol": "SaveRewardTrackTextsEvent",
-        "className": "SaveRewardTrackTextsEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/quests/admin/SaveRewardTrackTextsEvent.java"
-      },
-      "typescript": {
-        "symbol": "SAVE_REWARD_TRACK_TEXTS",
-        "className": "SaveRewardTrackTextsMessageComposer",
-        "path": "packages/communication/src/messages/outgoing/quest/SaveRewardTrackTextsMessageComposer.ts"
-      },
-      "reason": "Java analyzer: Data-dependent packet operations in ForStmt inside handle; TypeScript analyzer: Outgoing message array _data is mutated with push"
     },
     {
       "name": "JUKEBOX_SONG_DISKS",
@@ -25368,54 +25124,6 @@
         "path": "packages/communication/src/messages/parser/catalog/metadata/CatalogProductMetadataMessageParser.ts"
       },
       "reason": "Java analyzer: Data-dependent packet operations in ForStmt inside composeInternal; TypeScript analyzer: Data-dependent packet operations in ForStatement inside parse"
-    },
-    {
-      "name": "REWARD_TRACK_ADMIN_DATA",
-      "direction": "server_to_client",
-      "header": 10100,
-      "java": {
-        "symbol": "RewardTrackAdminDataComposer",
-        "className": "RewardTrackAdminDataComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/quests/RewardTrackAdminDataComposer.java"
-      },
-      "typescript": {
-        "symbol": "REWARD_TRACK_ADMIN_DATA",
-        "className": "RewardTrackAdminDataMessageParser",
-        "path": "packages/communication/src/messages/parser/quest/RewardTrackAdminDataMessageParser.ts"
-      },
-      "reason": "Java analyzer: Data-dependent packet operations in ForEachStmt inside composeInternal; TypeScript analyzer: Data-dependent packet operations in ForStatement inside parse"
-    },
-    {
-      "name": "REWARD_TRACK_FURNI_SEARCH_RESULT",
-      "direction": "server_to_client",
-      "header": 10107,
-      "java": {
-        "symbol": "RewardTrackFurniSearchResultComposer",
-        "className": "RewardTrackFurniSearchResultComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/quests/RewardTrackFurniSearchResultComposer.java"
-      },
-      "typescript": {
-        "symbol": "REWARD_TRACK_FURNI_SEARCH_RESULT",
-        "className": "RewardTrackFurniSearchResultMessageParser",
-        "path": "packages/communication/src/messages/parser/quest/RewardTrackFurniSearchResultMessageParser.ts"
-      },
-      "reason": "Java analyzer: Data-dependent packet operations in ForEachStmt inside composeInternal; TypeScript analyzer: Data-dependent packet operations in ForStatement inside parse"
-    },
-    {
-      "name": "REWARD_TRACK_TEXTS",
-      "direction": "server_to_client",
-      "header": 10109,
-      "java": {
-        "symbol": "RewardTrackTextsComposer",
-        "className": "RewardTrackTextsComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/quests/RewardTrackTextsComposer.java"
-      },
-      "typescript": {
-        "symbol": "REWARD_TRACK_TEXTS",
-        "className": "RewardTrackTextsMessageParser",
-        "path": "packages/communication/src/messages/parser/quest/RewardTrackTextsMessageParser.ts"
-      },
-      "reason": "Java analyzer: Data-dependent packet operations in ForEachStmt inside composeInternal; TypeScript analyzer: Data-dependent packet operations in ForStatement inside parse"
     },
     {
       "name": "WIRED_VARIABLE_FX_CONFIGS",
