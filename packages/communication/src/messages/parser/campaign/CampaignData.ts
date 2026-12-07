@@ -11,6 +11,8 @@ export class CampaignData
     private _trackIds: string[];
     private _questCategories: string[];
     private _calendarName: string;
+    private _currencyTypes: number[];
+    private _currencyPage: string;
 
     constructor(wrapper: IMessageDataWrapper)
     {
@@ -31,6 +33,13 @@ export class CampaignData
         for(let i = 0; i < categoryCount; i++) this._questCategories.push(wrapper.readString());
 
         this._calendarName = wrapper.readString();
+        this._currencyTypes = [];
+
+        const currencyCount = wrapper.readInt();
+
+        for(let i = 0; i < currencyCount; i++) this._currencyTypes.push(wrapper.readInt());
+
+        this._currencyPage = wrapper.readString();
     }
 
     public get code(): string
@@ -71,5 +80,15 @@ export class CampaignData
     public get calendarName(): string
     {
         return this._calendarName;
+    }
+
+    public get currencyTypes(): number[]
+    {
+        return this._currencyTypes;
+    }
+
+    public get currencyPage(): string
+    {
+        return this._currencyPage;
     }
 }

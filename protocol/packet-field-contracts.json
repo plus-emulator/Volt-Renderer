@@ -17836,7 +17836,7 @@
       "header": 10202,
       "symbol": "CAMPAIGNS",
       "path": "packages/communication/src/messages/parser/campaign/CampaignsMessageParser.ts",
-      "reason": "PlusEMU CampaignsComposer sends the live campaign count, then per campaign a code string, the seconds left int, a promo title string, a promo image string, a promo link string, a track id count with that many strings, a quest category count with that many strings and a calendar name string. This extension has no Java counterpart."
+      "reason": "PlusEMU CampaignsComposer sends the live campaign count, then per campaign a code string, the seconds left int, a promo title string, a promo image string, a promo link string, a track id count with that many strings, a quest category count with that many strings, a calendar name string, a currency type count with that many ints and a currency page string. This extension has no Java counterpart."
     },
     {
       "direction": "client_to_server",
