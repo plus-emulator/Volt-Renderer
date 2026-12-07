@@ -44,6 +44,8 @@ export class CompetitionEntrySubmitResultMessageParser implements IMessageParser
         }
 
 
+        this._missingFurnis = {};
+
         count = wrapper.readInt();
 
         while(count > 0)
@@ -78,6 +80,6 @@ export class CompetitionEntrySubmitResultMessageParser implements IMessageParser
 
     public isMissing(name: string): boolean
     {
-        return !!this._missingFurnis[name];
+        return this._missingFurnis !== null && name in this._missingFurnis;
     }
 }
