@@ -5,6 +5,8 @@ import { Filter, RenderTexture, Renderer, Sprite, Texture, TextureSource } from 
 const UNUSED_PIXEL_BUDGET = (1024 * 1024);
 // All drawings together stay under this many pixels (16 MB); past it, marks draw through the filter.
 const TOTAL_PIXEL_BUDGET = (4 * 1024 * 1024);
+// Line colour, scale and offset (three each) and alpha of a WiredFilter.
+const UNIFORM_COUNT = 10;
 
 export interface IWiredHighlight
 {
@@ -36,6 +38,7 @@ export class WiredHighlightCache
     private static _trackedSources: Map<Texture, TextureSource> = new Map();
     private static _totalPixels: number = 0;
     private static _renderer: Renderer = null;
+    private static _uniformScratch: Float32Array = new Float32Array(UNIFORM_COUNT);
 
     public static getFilter(filters: Filter[]): WiredFilter
     {
@@ -72,7 +75,7 @@ export class WiredHighlightCache
                 this.remove(oldest);
             }
 
-            entry = { texture: null, sourceTexture: texture, filter, uniforms: new Float32Array(6), refs: 0, dirty: false, pixels: 0 };
+            entry = { texture: null, sourceTexture: texture, filter, uniforms: new Float32Array(UNIFORM_COUNT), refs: 0, dirty: false, pixels: 0 };
 
             if(!this.draw(renderer, entry)) return null;
 
@@ -162,11 +165,7 @@ export class WiredHighlightCache
             return;
         }
 
-        const uniforms = entry.filter.uniforms;
-        const drawn = entry.uniforms;
-
-        if((drawn[0] === uniforms.uLineColor[0]) && (drawn[1] === uniforms.uLineColor[1]) && (drawn[2] === uniforms.uLineColor[2])
-            && (drawn[3] === uniforms.uColor[0]) && (drawn[4] === uniforms.uColor[1]) && (drawn[5] === uniforms.uColor[2])) return;
+        if(this.sameUniforms(entry)) return;
 
         this.draw(GetRenderer(), entry);
     }
@@ -292,13 +291,29 @@ export class WiredHighlightCache
 
         sprite.destroy();
 
-        const uniforms = entry.filter.uniforms;
-
-        entry.uniforms.set(uniforms.uLineColor, 0);
-        entry.uniforms.set(uniforms.uColor, 3);
+        this.readUniforms(entry.filter, entry.uniforms);
         entry.dirty = false;
 
         return true;
+    }
+
+    private static readUniforms(filter: WiredFilter, target: Float32Array): void
+    {
+        const uniforms = filter.uniforms;
+
+        target.set(uniforms.uLineColor, 0);
+        target.set(uniforms.uScale, 3);
+        target.set(uniforms.uOffset, 6);
+        target[9] = uniforms.uAlpha;
+    }
+
+    private static sameUniforms(entry: Entry): boolean
+    {
+        const current = this._uniformScratch;
+
+        this.readUniforms(entry.filter, current);
+
+        return current.every((value, index) => (value === entry.uniforms[index]));
     }
 
     private static pixels(entry: Entry): number
