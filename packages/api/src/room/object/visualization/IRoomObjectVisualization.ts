@@ -9,7 +9,7 @@ export interface IRoomObjectVisualization
     dispose(): void;
     // visible: false when none of the object's sprites made it on screen last frame.
     update(geometry: IRoomGeometry, time: number, update: boolean, skipUpdate: boolean, visible?: boolean): void;
-    getBoundingRectangle(): Rectangle;
+    getBoundingRectangle(cropTop?: boolean): Rectangle;
     getImage(): Texture;
     instanceId: number;
     object: IRoomObject;

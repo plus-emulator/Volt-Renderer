@@ -193,7 +193,12 @@ export class RoomObjectSpriteVisualization implements IRoomObjectSpriteVisualiza
         return renderTexture;
     }
 
-    public getBoundingRectangle(): Rectangle
+    protected get firstSpriteTopCrop(): number
+    {
+        return 0;
+    }
+
+    public getBoundingRectangle(cropTop: boolean = false): Rectangle
     {
         const totalSprites = this.totalSprites;
 
@@ -217,7 +222,7 @@ export class RoomObjectSpriteVisualization implements IRoomObjectSpriteVisualiza
                 if(iterator === 0)
                 {
                     left = offsetX;
-                    top = offsetY;
+                    top = offsetY + (cropTop ? this.firstSpriteTopCrop : 0);
                     right = (offsetX + sprite.width);
                     bottom = (offsetY + sprite.height);
                 }
