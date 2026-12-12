@@ -75,6 +75,7 @@ export class AvatarImage implements IAvatarImage, IAvatarEffectListener, IAvatar
     private _compositions: Map<string, WeakRef<AvatarFrameTexture>> = new Map();
     private _compositionRevision: number = -1;
     private _preparedParts: PreparedAvatarPart[] = [];
+    private _activeParts: PreparedAvatarPart[] = this._preparedParts;
     private _atlasSlot: AvatarAtlasSlot = null;
     // Finished frames of the current pose, like AIR's full image cache: a walking avatar redraws
     // its legs four times and then only swaps cells. Each frame owns the part list it was drawn from.
@@ -381,6 +382,17 @@ export class AvatarImage implements IAvatarImage, IAvatarEffectListener, IAvatar
         return container;
     }
 
+    // AIR crops the empty rows above the first body part. Keep the whole texture in the atlas.
+    public get topCrop(): number
+    {
+        const height = this._activeTexture?.height ?? 0;
+        let top = height;
+
+        for(const part of this._activeParts) top = Math.min(top, part.y);
+
+        return (top === height) ? 0 : Math.max(0, top);
+    }
+
     // deferred: the caller draws the texture with the room this frame (RoomEngine flushes the atlas
     // before the stage renders). Its pixels are not there yet when this returns.
     public processAsTexture(setType: string, hightlight: boolean, deferred: boolean = false): Texture
@@ -417,6 +429,7 @@ export class AvatarImage implements IAvatarImage, IAvatarEffectListener, IAvatar
 
             if(frame && !frame.incomplete && (frame.page.slots[frame.cell] === frame))
             {
+                this._activeParts = this._frameParts[frameIndex];
                 this.setAtlasTexture(frame.texture, setType);
 
                 return this._activeTexture;
@@ -424,6 +437,8 @@ export class AvatarImage implements IAvatarImage, IAvatarEffectListener, IAvatar
         }
 
         const parts = this.prepareBodyParts(avatarCanvas, setType);
+
+        this._activeParts = parts;
 
         if(deferred && !shared && this._compositor && !this._avatarSpriteData && !this._transientBodyParts.length && AvatarImage.allPartsFit(parts))
         {

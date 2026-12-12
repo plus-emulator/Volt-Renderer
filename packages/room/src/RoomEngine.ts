@@ -1664,7 +1664,7 @@ export class RoomEngine implements IRoomEngine, IRoomCreator, IRoomEngineService
         return new Rectangle(0, 0, canvas.width, canvas.height);
     }
 
-    public getRoomObjectBoundingRectangle(roomId: number, objectId: number, category: number, canvasId: number): Rectangle
+    public getRoomObjectBoundingRectangle(roomId: number, objectId: number, category: number, canvasId: number, cropTop: boolean = false): Rectangle
     {
         const geometry = this.getRoomInstanceGeometry(roomId, canvasId);
 
@@ -1678,7 +1678,7 @@ export class RoomEngine implements IRoomEngine, IRoomCreator, IRoomEngineService
 
         if(!visualization) return null;
 
-        const rectangle = visualization.getBoundingRectangle();
+        const rectangle = visualization.getBoundingRectangle(cropTop);
         const canvas = this.getRoomInstanceRenderingCanvas(roomId, canvasId);
         const scale = this.getCanvasTransformScale(canvas);
         const screenPoint = geometry.getScreenPoint(roomObject.getLocation());

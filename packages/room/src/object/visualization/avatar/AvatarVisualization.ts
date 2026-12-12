@@ -592,6 +592,11 @@ export class AvatarVisualization extends RoomObjectSpriteVisualization implement
         }
     }
 
+    protected get firstSpriteTopCrop(): number
+    {
+        return this._avatarImage?.topCrop ?? 0;
+    }
+
     public get additionalSprites(): IRoomObjectSprite[]
     {
         return this._additionalSprites;
