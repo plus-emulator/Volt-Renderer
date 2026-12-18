@@ -6386,7 +6386,7 @@
     {
       "name": "WIRED_USER_SELECTED",
       "direction": "client_to_server",
-      "header": 65439,
+      "header": 1921,
       "java": {
         "symbol": "WiredUserSelectedEvent",
         "className": "WiredUserSelectedEvent",

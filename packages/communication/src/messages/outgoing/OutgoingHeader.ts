@@ -344,7 +344,7 @@ export class OutgoingHeader
     public static WIRED_ARRAY_INSPECTION_REQUEST = 10034;
     public static WIRED_ARRAY_INSPECTION_UPDATE = 10035;
     // AIR 13 wired leftovers, all on their official ids.
-    public static WIRED_USER_SELECTED = 65439;
+    public static WIRED_USER_SELECTED = 1921;
     public static WIRED_MENU_PERMISSIONS_SAVE = 65465;
     public static WIRED_ROOM_UPDATE = 1470;
     public static WIRED_ROOM_LOGS_PAGE = 2918;
