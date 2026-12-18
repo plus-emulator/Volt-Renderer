@@ -98,7 +98,7 @@ export class IncomingHeader
     public static GROUP_MEMBER = 1444;
     public static GROUP_MEMBERS = 3646;
     public static GROUP_MEMBERS_REFRESH = 240;
-    public static GROUP_MEMBER_REMOVE_CONFIRM = 65505;
+    public static GROUP_MEMBER_REMOVE_CONFIRM = 1047;
     public static GROUP_PURCHASED = 3253;
     public static GROUP_SETTINGS = 937;
     public static GROUP_BADGE_PARTS = 3636;

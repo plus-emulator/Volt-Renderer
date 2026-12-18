@@ -13440,7 +13440,7 @@
     {
       "name": "GROUP_MEMBER_REMOVE_CONFIRM",
       "direction": "server_to_client",
-      "header": 65505,
+      "header": 1047,
       "java": {
         "symbol": "GuildConfirmRemoveMemberComposer",
         "className": "GuildConfirmRemoveMemberComposer",
