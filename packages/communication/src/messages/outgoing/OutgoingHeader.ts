@@ -15,7 +15,7 @@ export class OutgoingHeader
     public static WIRED_USER_VARIABLE_UPDATE_64 = 10110;
     public static WIRED_USER_VARIABLE_MANAGE_64 = 10111;
     public static CLICK_FURNI = 2324;
-    public static CLICK_USER = 10020;
+    public static CLICK_USER = 3507;
 
     public static ACHIEVEMENT_LIST = 3674;
     public static BOT_CONFIGURATION = 1929;

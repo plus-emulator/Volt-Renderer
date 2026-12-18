@@ -9522,7 +9522,7 @@
     {
       "name": "CLICK_USER",
       "direction": "client_to_server",
-      "header": 10020,
+      "header": 3507,
       "java": {
         "symbol": "ClickUserEvent",
         "className": "ClickUserEvent",
