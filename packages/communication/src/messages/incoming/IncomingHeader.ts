@@ -1,5 +1,3 @@
-import { UnreleasedHabboHeaders } from '../UnreleasedHabboHeaders';
-
 export class IncomingHeader
 {
     public static ROOM_WALK_PREVIEW = 5121;
@@ -105,9 +103,14 @@ export class IncomingHeader
     public static GROUP_MEMBERSHIP_REQUESTED = 1406;
     public static GROUP_DETAILS_CHANGED = 621;
     public static GROUP_HABBO_JOIN_FAILED = 929;
-    public static GROUP_INVITATION = UnreleasedHabboHeaders.GROUP_INVITATION;
     public static GUILD_EDIT_FAILED = 2250;
     public static GUILD_MEMBER_MGMT_FAILED = 2606;
+    public static GROUP_LIST_RESULT = 3388;
+    public static GROUP_INVITATION_ACTION_RESULT = 2354;
+    public static GROUP_INVITATION_COUNT = 1937;
+    public static GROUP_INVITATION_CHANGED = 1022;
+    public static GROUP_INVITATION_SETTINGS = 3946;
+    public static GROUP_INVITATION_SENT = 2326;
     public static ITEM_DIMMER_SETTINGS = 1771;
     public static BUILD_HEIGHT_AVAILABLE = 9350;
     // CHEST_LOG, WIRED_CHEST_TRANSACTION_DETAILS and CHEST_NOTIFICATION are Volt-only ids.
