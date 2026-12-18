@@ -664,8 +664,7 @@ export class OutgoingHeader
     public static WIRED_LINK_RENAME_NETWORK = 208;
     public static WIRED_LINK_DELETE_NETWORK = 524;
     public static WIRED_LINK_GET_CONNECTIONS = 1688;
-    public static GET_WIRED_CONTEXT_MENU = UnreleasedHabboHeaders.GET_WIRED_CONTEXT_MENU;
-    public static WIRED_CONTEXT_MENU_CLICK = UnreleasedHabboHeaders.WIRED_CONTEXT_MENU_CLICK;
+    public static WIRED_CONTEXT_MENU_CLICK = 1390;
     public static WIRED_UI_GET_CONFIGURATION = 3257;
     public static WIRED_UI_UPDATE_CONFIGURATION = 2196;
     public static WIRED_UI_INPUT = 1372;
