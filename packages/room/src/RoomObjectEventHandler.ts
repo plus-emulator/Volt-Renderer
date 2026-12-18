@@ -2404,7 +2404,7 @@ export class RoomObjectEventHandler implements IRoomCanvasMouseListener, IRoomOb
     {
         const control = (globalThis as any).__voltAvatarClickControl;
 
-        return !!control && (control.requiresUserClickResponse || control.suppressRotateUntil > Date.now());
+        return !!control?.requiresUserClickResponse;
     }
 
     private resetSelectedObjectData(roomId: number): void
