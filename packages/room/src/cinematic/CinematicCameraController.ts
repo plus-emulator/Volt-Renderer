@@ -58,7 +58,8 @@ export interface ICinematicCameraHost
     getCanvas(roomId: number): IRoomRenderingCanvas;
     setCanvasScale(roomId: number, scale: number): void;
     getObjectScreenLocation(roomId: number, objectId: number, category: number): Point;
-    getObjectCenterOffset(roomId: number, objectId: number, category: number): Point;
+    /** `figureBounds` uses only the visible figure pixels of an avatar, not its whole bounding rectangle. */
+    getObjectCenterOffset(roomId: number, objectId: number, category: number, figureBounds?: boolean): Point;
     getObjectInstanceId(roomId: number, objectId: number, category: number): number;
     getObjectIds(roomId: number, category: number): { objectId: number; instanceId: number }[];
     /** `engineControlled` stays on while the zoom goes back after the control ended. */
@@ -421,7 +422,7 @@ export class CinematicCameraController
             return;
         }
 
-        const center = this._host.getObjectCenterOffset(this._roomId, this._followObjectId, this._followCategory);
+        const center = this._host.getObjectCenterOffset(this._roomId, this._followObjectId, this._followCategory, true);
         const scale = this.signedScale;
 
         if(center)

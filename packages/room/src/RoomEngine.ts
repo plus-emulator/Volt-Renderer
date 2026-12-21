@@ -19,7 +19,7 @@ import { RoomObjectEventHandler } from './RoomObjectEventHandler';
 import { buildRoomObjectImageKey, DisposableTexture, RoomObjectImageCache, SharedImageResult } from './RoomObjectImageCache';
 import { RoomVariableEnum } from './RoomVariableEnum';
 import { ObjectAvatarCarryObjectUpdateMessage, ObjectAvatarChatUpdateMessage, ObjectAvatarDanceUpdateMessage, ObjectAvatarEffectUpdateMessage, ObjectAvatarExperienceUpdateMessage, ObjectAvatarExpressionUpdateMessage, ObjectAvatarFigureUpdateMessage, ObjectAvatarFlatControlUpdateMessage, ObjectAvatarGestureUpdateMessage, ObjectAvatarGuideStatusUpdateMessage, ObjectAvatarHabbiconUpdateMessage, ObjectAvatarMutedUpdateMessage, ObjectAvatarOwnMessage, ObjectAvatarPetGestureUpdateMessage, ObjectAvatarPlayerValueUpdateMessage, ObjectAvatarPlayingGameUpdateMessage, ObjectAvatarPostureUpdateMessage, ObjectAvatarSignUpdateMessage, ObjectAvatarSleepUpdateMessage, ObjectAvatarTypingUpdateMessage, ObjectAvatarUpdateMessage, ObjectAvatarUseObjectUpdateMessage, ObjectDataUpdateMessage, ObjectGroupBadgeUpdateMessage, ObjectHeightUpdateMessage, ObjectItemDataUpdateMessage, ObjectModelDataUpdateMessage, ObjectMoveUpdateMessage, ObjectRoomColorUpdateMessage, ObjectRoomFloorHoleUpdateMessage, ObjectRoomMaskUpdateMessage, ObjectRoomPlanePropertyUpdateMessage, ObjectRoomPlaneVisibilityUpdateMessage, ObjectRoomUpdateMessage, ObjectStateUpdateMessage, RoomObjectUpdateMessage } from './messages';
-import { RoomLogic, RoomMapData, RoomPlane, RoomVisualization } from './object';
+import { AvatarVisualization, RoomLogic, RoomMapData, RoomPlane, RoomVisualization } from './object';
 import { RoomRenderer } from './renderer';
 import { RoomAreaSelectionManager, RoomCamera, RoomData, RoomEnterEffect, RoomFurnitureData, RoomGeometry, RoomInstanceData, RoomObjectBadgeImageAssetListener } from './utils';
 
@@ -250,9 +250,10 @@ export class RoomEngine implements IRoomEngine, IRoomCreator, IRoomEngineService
             getCanvas: roomId => this.getRoomInstanceRenderingCanvas(roomId, 1),
             setCanvasScale: (roomId, scale) => this.setRoomInstanceRenderingCanvasScale(roomId, 1, scale, null, null, false, true),
             getObjectScreenLocation: (roomId, objectId, category) => this.getRoomObjectScreenLocation(roomId, objectId, category, 1),
-            getObjectCenterOffset: (roomId, objectId, category) =>
+            getObjectCenterOffset: (roomId, objectId, category, figureBounds) =>
             {
-                const rectangle = this.getRoomObject(roomId, objectId, category)?.visualization?.getBoundingRectangle();
+                const visualization = this.getRoomObject(roomId, objectId, category)?.visualization;
+                const rectangle = (figureBounds && (visualization instanceof AvatarVisualization)) ? visualization.figureBounds : visualization?.getBoundingRectangle();
 
                 if(!rectangle || (rectangle.width <= 0) || (rectangle.height <= 0)) return null;
 
