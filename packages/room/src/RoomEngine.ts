@@ -253,7 +253,7 @@ export class RoomEngine implements IRoomEngine, IRoomCreator, IRoomEngineService
             getObjectCenterOffset: (roomId, objectId, category, figureBounds) =>
             {
                 const visualization = this.getRoomObject(roomId, objectId, category)?.visualization;
-                const rectangle = (figureBounds && (visualization instanceof AvatarVisualization)) ? visualization.figureBounds : visualization?.getBoundingRectangle();
+                const rectangle = (figureBounds && (visualization instanceof AvatarVisualization)) ? visualization.figureBounds : visualization?.getBoundingRectangle(true);
 
                 if(!rectangle || (rectangle.width <= 0) || (rectangle.height <= 0)) return null;
 
