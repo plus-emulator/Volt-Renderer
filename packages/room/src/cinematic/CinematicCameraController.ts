@@ -72,7 +72,6 @@ const FOLLOW_MIN_PIXELS_PER_SECOND = 60;
 const DARKNESS_TILE_FACTOR = 0.7071067811865476;
 
 const param = (operation: ICinematicOperation, index: number): number => operation.params[index] ?? 0;
-const clamp = (value: number, min: number, max: number): number => Math.min(max, Math.max(min, value));
 const flag = (operation: ICinematicOperation, index: number): boolean => param(operation, index) !== 0;
 
 /** The Wired camera of one room for this user: control, zoom, move, follow, shake, effects and darkness. */
@@ -596,7 +595,7 @@ export class CinematicCameraController
 
         const darkness = this._darkness;
 
-        this.transitionDarkness(turnOn ? clamp(param(operation, 1), 0, 100) / 100 : 0, (param(operation, 5) === 1) ? 1 : 0.2);
+        this.transitionDarkness(turnOn ? param(operation, 1) / 100 : 0, (param(operation, 5) === 1) ? 1 : 0.2);
 
         if(!turnOn) return;
 
@@ -608,7 +607,7 @@ export class CinematicCameraController
         darkness.centerOffsetX = 0;
         darkness.centerOffsetY = 0;
 
-        const radius = clamp(param(operation, 2), 1, 25);
+        const radius = param(operation, 2);
         const verticalScale = (darkness.shape === 1 || darkness.lightsObjects) ? 0.5 : 1;
         const edge = param(operation, 4);
         const innerRatio = (edge === 0) ? 224 : ((edge === 1) ? 64 : 0);
