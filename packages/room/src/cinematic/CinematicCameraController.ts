@@ -112,7 +112,6 @@ export class CinematicCameraController
     private _shakeDuration: number = 0;
     private _shakeTime: number = 0;
     private _shakeStrength: number = 0;
-    private _effectOffset: Point = new Point();
 
     private _effects: CinematicEffect[] = [];
     private _darkness: CinematicDarkness = null;
@@ -346,7 +345,6 @@ export class CinematicCameraController
         }
 
         canvas.setEffectOffset(offset.x, offset.y);
-        this._effectOffset.copyFrom(offset);
 
         const letterbox = this._controlled ? Math.min(1, this._letterbox + deltaTime / LETTERBOX_DURATION) : Math.max(0, this._letterbox - deltaTime / LETTERBOX_DURATION);
 
@@ -681,8 +679,6 @@ export class CinematicCameraController
         const center = this.darknessCenter;
         const radiusX = darkness.radius * this.geometryScale * DARKNESS_TILE_FACTOR * (this.canvas?.scale ?? 1);
         const strengths = (darkness.lightsObjects && center) ? this.getLitObjects(center, radiusX) : null;
-
-        center?.set(center.x + this._effectOffset.x, center.y + this._effectOffset.y);
 
         this._layers.renderDarkness(darkness, center, radiusX, width, height, strengths);
     }

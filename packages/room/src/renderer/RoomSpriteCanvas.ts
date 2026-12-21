@@ -445,8 +445,8 @@ export class RoomSpriteCanvas implements IRoomRenderingCanvas
 
         if((this._width !== this._renderedWidth) || (this._height !== this._renderedHeight)) update = true;
 
-        const displayX = Math.round(this._screenOffsetX + this._effectOffsetX);
-        const displayY = Math.round(this._screenOffsetY + this._effectOffsetY);
+        const displayX = Math.round(this._screenOffsetX);
+        const displayY = Math.round(this._screenOffsetY);
 
         if((this._display.x !== displayX) || (this._display.y !== displayY))
         {
@@ -1377,6 +1377,8 @@ export class RoomSpriteCanvas implements IRoomRenderingCanvas
 
     public setEffectOffset(x: number, y: number): void
     {
+        this.screenOffsetX += x - this._effectOffsetX;
+        this.screenOffsetY += y - this._effectOffsetY;
         this._effectOffsetX = x;
         this._effectOffsetY = y;
     }

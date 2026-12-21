@@ -3321,9 +3321,6 @@ export class RoomEngine implements IRoomEngine, IRoomCreator, IRoomEngineService
         screenPoint.x += ((canvasWidth / 2) + renderingCanvas.screenOffsetX);
         screenPoint.y += ((canvasHeight / 2) + renderingCanvas.screenOffsetY);
 
-        screenPoint.x = Math.round(screenPoint.x);
-        screenPoint.y = Math.round(screenPoint.y);
-
         return screenPoint;
     }
 
