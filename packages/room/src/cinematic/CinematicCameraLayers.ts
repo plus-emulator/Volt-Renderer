@@ -1,13 +1,12 @@
 import { IRoomRenderingCanvas } from '@volt/api';
 import { GetRenderer } from '@volt/utils';
-import { BlurFilter, ColorMatrixFilter, Container, Filter, Graphics, RenderTexture, Sprite, Texture } from 'pixi.js';
+import { BLEND_MODES, BlurFilter, ColorMatrixFilter, Container, Filter, Graphics, RenderTexture, Sprite, Texture } from 'pixi.js';
 import { CinematicDarkness, darknessEdgeOpacity } from './CinematicDarkness';
 import { CinematicEffect, CinematicEffectType } from './CinematicEffect';
 
 const BLUR_RESOLUTION = 0.25;
 const BLUR_PADDING = 10;
 const VIGNETTE_BAND = 0.24;
-const SILHOUETTE_LEVELS = 32;
 
 const LIGHT_TO_DARKNESS = [ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 1 ];
 
@@ -117,7 +116,8 @@ export class CinematicCameraLayers
         this._darkness.addChild(this._darknessRects, this._darknessHole);
         this._darknessObjects.visible = false;
         this._darknessObjects.filters = [ this.createColorMatrix(LIGHT_TO_DARKNESS) ];
-        this._lightMask.blendMode = 'lighten';
+        // Both layers are opaque here, so per-channel max is the Flash "lighten" blend.
+        this._lightMask.blendMode = 'max';
 
         this._effects.addChild(this._effectLines);
 
@@ -155,6 +155,7 @@ export class CinematicCameraLayers
         this._effectLines.clear();
 
         let blur = 0;
+        let linesIndex = 0;
 
         for(const effect of effects)
         {
@@ -182,6 +183,7 @@ export class CinematicCameraLayers
                     this.fill(0xC9F9FF, amount * pulse * 0.2, width, height);
                     this.vignette(0x7EEAFF, amount * pulse, width, height);
                     this.electricEdges(effect.time, amount * pulse, width, height);
+                    linesIndex = this._effectSpriteCount;
                     break;
                 }
                 case CinematicEffectType.LOW_HEALTH: {
@@ -198,6 +200,8 @@ export class CinematicCameraLayers
         }
 
         for(let i = this._effectSpriteCount; i < this._effectSprites.length; i++) this._effectSprites[i].visible = false;
+
+        this._effects.setChildIndex(this._effectLines, linesIndex);
 
         this.setBlur(blur);
         this.renderBlur(width, height);
@@ -310,13 +314,13 @@ export class CinematicCameraLayers
     /** Every room sprite as a grey silhouette of its light strength, unlit ones black, in draw order. */
     private renderObjectMask(display: Container, objectStrengths: Map<number, number>, target: RenderTexture): void
     {
-        const saved: { sprite: Sprite; tint: number; filters: readonly Filter[] | Filter; visible: boolean }[] = [];
+        const saved: { sprite: Sprite; tint: number; filters: readonly Filter[] | Filter; visible: boolean; blendMode: BLEND_MODES }[] = [];
 
         for(const child of display.children)
         {
             if(!(child instanceof Sprite)) continue;
 
-            saved.push({ sprite: child, tint: child.tint, filters: child.filters, visible: child.visible });
+            saved.push({ sprite: child, tint: child.tint, filters: child.filters, visible: child.visible, blendMode: child.blendMode });
 
             if(child.blendMode === 'add')
             {
@@ -325,12 +329,14 @@ export class CinematicCameraLayers
                 continue;
             }
 
-            const strength = objectStrengths.get(Number(child.label)) ?? 0;
+            const level = Math.round((objectStrengths.get(Number(child.label)) ?? 0) * 255);
 
-            if(strength > 0)
+            child.blendMode = 'normal';
+
+            if(level > 0)
             {
                 child.tint = 0xFFFFFF;
-                child.filters = [ this.getSilhouette(strength) ];
+                child.filters = [ this.getSilhouette(level) ];
             }
             else
             {
@@ -340,29 +346,32 @@ export class CinematicCameraLayers
         }
 
         const mask = display.mask;
+        const alpha = display.alpha;
 
         display.mask = null;
+        display.alpha = 1;
 
         GetRenderer().render({ container: display, target, clear: true, clearColor: [ 0, 0, 0, 1 ] });
 
         display.mask = mask;
+        display.alpha = alpha;
 
         for(const entry of saved)
         {
             entry.sprite.tint = entry.tint;
             entry.sprite.filters = entry.filters as Filter[];
             entry.sprite.visible = entry.visible;
+            entry.sprite.blendMode = entry.blendMode;
         }
     }
 
-    private getSilhouette(strength: number): ColorMatrixFilter
+    private getSilhouette(level: number): ColorMatrixFilter
     {
-        const level = Math.max(1, Math.min(SILHOUETTE_LEVELS, Math.round(strength * SILHOUETTE_LEVELS)));
         let filter = this._silhouettes[level];
 
         if(!filter)
         {
-            const value = level / SILHOUETTE_LEVELS;
+            const value = Math.min(255, level) / 255;
 
             filter = this.createColorMatrix([ 0, 0, 0, 0, value, 0, 0, 0, 0, value, 0, 0, 0, 0, value, 0, 0, 0, 1, 0 ]);
             this._silhouettes[level] = filter;
@@ -420,7 +429,9 @@ export class CinematicCameraLayers
         {
             if(this._blur === 0 && display) this._roomAlpha = display.alpha;
 
-            this._blurFilter.strength = blur * BLUR_RESOLUTION;
+            // Flash blurs the quarter-size bitmap with a quality 2 box blur of `blur * 0.25` px: a sigma of about 1.63 screen
+            // px per box px after the x4 scale. This filter runs after the scale, with a sigma of about 1.29 * strength.
+            this._blurFilter.strength = blur * BLUR_RESOLUTION * (1.63 / 1.29);
         }
 
         this._blur = blur;
@@ -474,7 +485,7 @@ export class CinematicCameraLayers
         {
             sprite = new Sprite();
             this._effectSprites.push(sprite);
-            this._effects.addChildAt(sprite, this._effects.children.length - 1);
+            this._effects.addChild(sprite);
         }
 
         this._effectSpriteCount++;
