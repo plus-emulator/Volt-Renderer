@@ -173,9 +173,9 @@ export class RoomObjectSpriteVisualization implements IRoomObjectSpriteVisualiza
                 sprite.blendMode = objectSprite.blendMode;
                 sprite.filters = objectSprite.filters;
 
-                if(objectSprite.flipH) sprite.scale.x = -1;
+                const scale = ((objectSprite.scale > 0) ? objectSprite.scale : 1);
 
-                if(objectSprite.flipV) sprite.scale.y = -1;
+                sprite.scale.set((objectSprite.flipH ? -scale : scale), (objectSprite.flipV ? -scale : scale));
 
                 container.addChild(sprite);
             }
