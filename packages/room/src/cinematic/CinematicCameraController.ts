@@ -108,7 +108,6 @@ export class CinematicCameraController
 
     private _followObjectId: number = -1;
     private _followCategory: number = 0;
-    private _followRemainder: Point = new Point();
 
     private _shakeDuration: number = 0;
     private _shakeTime: number = 0;
@@ -215,7 +214,6 @@ export class CinematicCameraController
                 this._moveTarget = null;
                 this._followCategory = param(operation, 0);
                 this._followObjectId = param(operation, 1);
-                this._followRemainder.set(0, 0);
                 break;
             case CinematicOperationCode.ZOOM:
                 this.startZoom(param(operation, 1) / 100, param(operation, 0));
@@ -431,21 +429,16 @@ export class CinematicCameraController
             location.y += center.y * scale;
         }
 
-        // The canvas keeps whole-pixel offsets; the remainder keeps the small steps near the target.
-        const remainder = this._followRemainder;
-        const dx = width / 2 - location.x - remainder.x;
-        const dy = height / 2 - location.y - remainder.y;
+        const dx = width / 2 - location.x;
+        const dy = height / 2 - location.y;
 
         if(dx === 0 && dy === 0) return;
 
         const distance = Math.sqrt(dx * dx + dy * dy);
         const part = Math.min(1, Math.max(1 - Math.exp(-FOLLOW_RESPONSE_PER_SECOND * deltaTime / 1000), FOLLOW_MIN_PIXELS_PER_SECOND * deltaTime / 1000 / distance));
-        const x = canvas.screenOffsetX + remainder.x + dx * part;
-        const y = canvas.screenOffsetY + remainder.y + dy * part;
 
-        canvas.screenOffsetX = x;
-        canvas.screenOffsetY = y;
-        remainder.set(x - canvas.screenOffsetX, y - canvas.screenOffsetY);
+        canvas.screenOffsetX += dx * part;
+        canvas.screenOffsetY += dy * part;
     }
 
     private updateEffects(deltaTime: number, offset: Point): void
