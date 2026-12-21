@@ -19,7 +19,13 @@ void main(void)
 {
     vec4 total = pixelAt(0.0);
 
-    for(float i = 1.0; i <= uKernel.x; i += 1.0) total += pixelAt(i) + pixelAt(-i);
+    // GLSL ES 1.0 loops need a constant bound; 127 covers the widest box of 255 px.
+    for(float i = 1.0; i <= 127.0; i += 1.0)
+    {
+        if(i > uKernel.x) break;
+
+        total += pixelAt(i) + pixelAt(-i);
+    }
 
     total += (pixelAt(uKernel.x + 1.0) + pixelAt(-uKernel.x - 1.0)) * uKernel.y;
 
