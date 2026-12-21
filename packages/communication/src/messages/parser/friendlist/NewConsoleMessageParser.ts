@@ -1,6 +1,6 @@
 import { IMessageDataWrapper, IMessageParser } from '@volt/api';
 
-// AIR WIN63-202610151745-318700621 package_18/class_1918.as:37 (content: package_20/class_3161.as:27).
+// AIR WIN63-202612171457-167960893 package_18/class_1939.as (content: package_20/class_3162.as).
 export class NewConsoleMessageParser implements IMessageParser
 {
     public static readonly CONTENT_TEXT: number = 0;
@@ -39,25 +39,11 @@ export class NewConsoleMessageParser implements IMessageParser
 
         this._chatId = wrapper.readInt();
 
-        const contentType = wrapper.readInt();
+        const content = NewConsoleMessageParser.readContent(wrapper);
 
-        switch(contentType)
-        {
-            case NewConsoleMessageParser.CONTENT_TEXT:
-                this._messageType = NewConsoleMessageParser.CONTENT_TEXT;
-                this._messageText = wrapper.readString();
-                break;
-            case NewConsoleMessageParser.CONTENT_HABBICON:
-                this._messageType = NewConsoleMessageParser.CONTENT_HABBICON;
-                this._messageText = '';
-                this._habbiconId = wrapper.readInt();
-                break;
-            default:
-                this._messageType = NewConsoleMessageParser.CONTENT_TEXT;
-                this._messageText = '';
-                break;
-        }
-
+        this._messageType = content.messageType;
+        this._messageText = content.messageText;
+        this._habbiconId = content.habbiconId;
         this._secondsSinceSent = wrapper.readInt();
         this._messageId = wrapper.readString();
         this._confirmationId = wrapper.readInt();
@@ -66,6 +52,20 @@ export class NewConsoleMessageParser implements IMessageParser
         this._senderFigure = wrapper.readString();
 
         return true;
+    }
+
+    // AIR package_20/class_3162: type 0 carries text, type 1 a Habbicon id, any other type nothing.
+    public static readContent(wrapper: IMessageDataWrapper): { messageType: number; messageText: string; habbiconId: number }
+    {
+        switch(wrapper.readInt())
+        {
+            case NewConsoleMessageParser.CONTENT_TEXT:
+                return { messageType: NewConsoleMessageParser.CONTENT_TEXT, messageText: wrapper.readString(), habbiconId: 0 };
+            case NewConsoleMessageParser.CONTENT_HABBICON:
+                return { messageType: NewConsoleMessageParser.CONTENT_HABBICON, messageText: '', habbiconId: wrapper.readInt() };
+            default:
+                return { messageType: NewConsoleMessageParser.CONTENT_TEXT, messageText: '', habbiconId: 0 };
+        }
     }
 
     public get chatId(): number
