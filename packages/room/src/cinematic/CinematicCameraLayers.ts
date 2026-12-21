@@ -28,7 +28,7 @@ const createRampTexture = (vertical: boolean): Texture =>
     context.fillStyle = gradient;
     context.fillRect(0, 0, canvas.width, canvas.height);
 
-    return Texture.from(canvas);
+    return Texture.from({ resource: canvas, scaleMode: 'linear' });
 };
 
 /** A black square with the radial hole of the darkness: clear in the middle, black from the ellipse edge on. */
@@ -67,7 +67,7 @@ const createHoleTexture = (innerRatio: number): Texture =>
     context.fillStyle = gradient;
     context.fillRect(0, 0, size, size);
 
-    return Texture.from(canvas);
+    return Texture.from({ resource: canvas, scaleMode: 'linear' });
 };
 
 /**
@@ -412,7 +412,7 @@ export class CinematicCameraLayers
 
         texture?.destroy(true);
 
-        return RenderTexture.create({ width, height });
+        return RenderTexture.create({ width, height, scaleMode: 'linear' });
     }
 
     private getHoleTexture(innerRatio: number): Texture
