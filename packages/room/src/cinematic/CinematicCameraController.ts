@@ -60,6 +60,7 @@ export interface ICinematicCameraHost
     getObjectScreenLocation(roomId: number, objectId: number, category: number): Point;
     /** `figureBounds` uses only the visible figure pixels of an avatar, not its whole bounding rectangle. */
     getObjectCenterOffset(roomId: number, objectId: number, category: number, figureBounds?: boolean): Point;
+    getBackgroundColor(roomId: number): number;
     getObjectInstanceId(roomId: number, objectId: number, category: number): number;
     getObjectIds(roomId: number, category: number): { objectId: number; instanceId: number }[];
     /** `engineControlled` stays on while the zoom goes back after the control ended. */
@@ -374,7 +375,7 @@ export class CinematicCameraController
 
         this.ensureLayers(canvas);
 
-        this._layers.renderEffects(this._effects, this.viewWidth, this.viewHeight);
+        this._layers.renderEffects(this._effects, this.viewWidth, this.viewHeight, this._host.getBackgroundColor(this._roomId));
         this.renderDarkness(this.viewWidth, this.viewHeight);
     }
 

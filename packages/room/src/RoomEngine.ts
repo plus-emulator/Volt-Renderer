@@ -259,6 +259,7 @@ export class RoomEngine implements IRoomEngine, IRoomCreator, IRoomEngineService
 
                 return new Point(rectangle.x + rectangle.width / 2, rectangle.y + rectangle.height / 2);
             },
+            getBackgroundColor: roomId => this.getRoomInstance(roomId)?.model.getValue<number>(RoomVariableEnum.BACKGROUND_COLOR) ?? 0,
             getObjectInstanceId: (roomId, objectId, category) => this.getRoomObject(roomId, objectId, category)?.instanceId ?? -1,
             getObjectIds: (roomId, category) => (this.getRoomObjects(roomId, category) ?? []).map(object => ({ objectId: object.id, instanceId: object.instanceId })),
             setControl: (roomId, engineControlled, state) =>
@@ -1061,6 +1062,12 @@ export class RoomEngine implements IRoomEngine, IRoomCreator, IRoomEngineService
         if(!roomInstance) return;
 
         roomInstance.model.setValue(RoomVariableEnum.CAMERA_DISABLED, (disabled ? 1 : 0));
+    }
+
+    /** The colour drawn behind the room, shown through the blur of the Wired camera. */
+    public setRoomBackgroundColor(roomId: number, color: number): void
+    {
+        this.getRoomInstance(roomId)?.model.setValue(RoomVariableEnum.BACKGROUND_COLOR, color);
     }
 
     public get activeRoomHasCameraDisabled(): boolean

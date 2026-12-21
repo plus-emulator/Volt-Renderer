@@ -107,6 +107,7 @@ export interface IRoomEngine
     readonly activeRoomHasChooserDisabled: boolean;
     /** The room's ConfigurationItemStates block the photo camera. */
     readonly activeRoomHasCameraDisabled: boolean;
+    setRoomBackgroundColor(roomId: number, color: number): void;
     /** AIR: the room's ConfigurationItemStates hide the pass and drop hand item buttons. */
     readonly activeRoomHasHanditemControlBlocked: boolean;
     /** AIR: the room's ConfigurationItemStates hide the sprite layers tagged `invisible`. */

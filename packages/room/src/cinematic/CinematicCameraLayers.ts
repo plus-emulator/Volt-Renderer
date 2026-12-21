@@ -1,11 +1,13 @@
 import { IRoomRenderingCanvas } from '@volt/api';
 import { GetRenderer } from '@volt/utils';
-import { BLEND_MODES, BlurFilter, ColorMatrixFilter, Container, Filter, Graphics, RenderTexture, Sprite, Texture } from 'pixi.js';
+import { BLEND_MODES, ColorMatrixFilter, Container, Filter, Graphics, RenderTexture, Sprite, Texture } from 'pixi.js';
+import { BoxBlurFilter } from './BoxBlurFilter';
 import { CinematicDarkness, darknessEdgeOpacity } from './CinematicDarkness';
 import { CinematicEffect, CinematicEffectType } from './CinematicEffect';
 
 const BLUR_RESOLUTION = 0.25;
 const BLUR_PADDING = 10;
+const BLUR_QUALITY = 2;
 const VIGNETTE_BAND = 0.24;
 
 const LIGHT_TO_DARKNESS = [ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 1 ];
@@ -78,7 +80,13 @@ export class CinematicCameraLayers
 
     private _blurSprite: Sprite = new Sprite();
     private _blurTexture: RenderTexture = null;
-    private _blurFilter: BlurFilter = new BlurFilter({ strength: 0, quality: 2 });
+    private _blurFullTexture: RenderTexture = null;
+    private _blurHalfTexture: RenderTexture = null;
+    private _blurHalfSprite: Sprite = new Sprite();
+    private _blurQuarterSprite: Sprite = new Sprite();
+    private _blurHalfStep: Container = new Container();
+    private _blurQuarterStep: Container = new Container();
+    private _blurFilters: BoxBlurFilter[] = Array.from({ length: BLUR_QUALITY * 2 }, (_, index) => new BoxBlurFilter((index % 2) === 0));
     private _blur: number = 0;
     private _roomAlpha: number = 1;
 
@@ -108,7 +116,12 @@ export class CinematicCameraLayers
         this._root.eventMode = 'none';
 
         this._blurSprite.visible = false;
-        this._blurSprite.filters = [ this._blurFilter ];
+        this._blurHalfSprite.scale.set(0.5);
+        this._blurQuarterSprite.scale.set(0.5);
+        this._blurQuarterSprite.filters = this._blurFilters;
+        // A render root only draws its children, so each step sprite sits in a container.
+        this._blurHalfStep.addChild(this._blurHalfSprite);
+        this._blurQuarterStep.addChild(this._blurQuarterSprite);
         this._blurSprite.scale.set(1 / BLUR_RESOLUTION);
         this._blurSprite.position.set(-BLUR_PADDING / BLUR_RESOLUTION);
 
@@ -130,7 +143,8 @@ export class CinematicCameraLayers
     {
         this.setBlur(0);
         this._root.destroy({ children: true });
-        this._blurTexture?.destroy(true);
+        this._blurHalfStep.destroy({ children: true });
+        this._blurQuarterStep.destroy({ children: true });
         this._maskTexture?.destroy(true);
         this._lightTexture?.destroy(true);
         this._lightScene.destroy({ children: true });
@@ -148,8 +162,8 @@ export class CinematicCameraLayers
         return this._root;
     }
 
-    /** Draws the effects of this frame; `width` and `height` are the view size. */
-    public renderEffects(effects: CinematicEffect[], width: number, height: number): void
+    /** Draws the effects of this frame; `width` and `height` are the view size, `backgroundColor` fills the blur under the room. */
+    public renderEffects(effects: CinematicEffect[], width: number, height: number, backgroundColor: number): void
     {
         this._effectSpriteCount = 0;
         this._effectLines.clear();
@@ -204,7 +218,7 @@ export class CinematicCameraLayers
         this._effects.setChildIndex(this._effectLines, linesIndex);
 
         this.setBlur(blur);
-        this.renderBlur(width, height);
+        this.renderBlur(width, height, backgroundColor);
     }
 
     /**
@@ -422,23 +436,33 @@ export class CinematicCameraLayers
             if(display) display.alpha = this._roomAlpha;
 
             this._blurSprite.visible = false;
-            this._blurTexture?.destroy(true);
-            this._blurTexture = null;
+            this.disposeBlurTextures();
         }
         else
         {
             if(this._blur === 0 && display) this._roomAlpha = display.alpha;
 
-            // Flash blurs the quarter-size bitmap with a quality 2 box blur of `blur * 0.25` px: a sigma of about 1.63 screen
-            // px per box px after the x4 scale. This filter runs after the scale, with a sigma of about 1.29 * strength.
-            this._blurFilter.strength = blur * BLUR_RESOLUTION * (1.63 / 1.29);
+            for(const filter of this._blurFilters) filter.size = blur * BLUR_RESOLUTION;
         }
 
         this._blur = blur;
     }
 
-    /** The room drawn at a quarter of its size, blurred and scaled back up over the room. */
-    private renderBlur(width: number, height: number): void
+    private disposeBlurTextures(): void
+    {
+        this._blurTexture?.destroy(true);
+        this._blurFullTexture?.destroy(true);
+        this._blurHalfTexture?.destroy(true);
+        this._blurTexture = null;
+        this._blurFullTexture = null;
+        this._blurHalfTexture = null;
+    }
+
+    /**
+     * The room drawn at full size, halved twice with linear filtering, box blurred at a quarter of its size and scaled
+     * back up over the room. One straight quarter-size draw would skip pixels instead of averaging them.
+     */
+    private renderBlur(width: number, height: number, backgroundColor: number): void
     {
         if(this._blur === 0) return;
 
@@ -450,12 +474,13 @@ export class CinematicCameraLayers
         const w = Math.max(1, Math.ceil(width * BLUR_RESOLUTION)) + (BLUR_PADDING * 2);
         const h = Math.max(1, Math.ceil(height * BLUR_RESOLUTION)) + (BLUR_PADDING * 2);
 
+        this._blurFullTexture = this.ensureTexture(this._blurFullTexture, w * 4, h * 4);
+        this._blurHalfTexture = this.ensureTexture(this._blurHalfTexture, w * 2, h * 2);
         this._blurTexture = this.ensureTexture(this._blurTexture, w, h);
 
         const transform = display.localTransform.clone();
 
-        transform.scale(BLUR_RESOLUTION, BLUR_RESOLUTION);
-        transform.translate(BLUR_PADDING, BLUR_PADDING);
+        transform.translate(BLUR_PADDING / BLUR_RESOLUTION, BLUR_PADDING / BLUR_RESOLUTION);
 
         const mask = display.mask;
         const alpha = display.alpha;
@@ -463,10 +488,16 @@ export class CinematicCameraLayers
         display.mask = null;
         display.alpha = 1;
 
-        renderer.render({ container: display, target: this._blurTexture, clear: true, transform });
+        renderer.render({ container: display, target: this._blurFullTexture, clear: true, clearColor: [ ((backgroundColor >> 16) & 0xFF) / 255, ((backgroundColor >> 8) & 0xFF) / 255, (backgroundColor & 0xFF) / 255, 1 ], transform });
 
         display.mask = mask;
         display.alpha = alpha;
+
+        this._blurHalfSprite.texture = this._blurFullTexture;
+        renderer.render({ container: this._blurHalfStep, target: this._blurHalfTexture, clear: true });
+
+        this._blurQuarterSprite.texture = this._blurHalfTexture;
+        renderer.render({ container: this._blurQuarterStep, target: this._blurTexture, clear: true });
 
         const blend = Math.min(1, this._blur * BLUR_RESOLUTION);
 
