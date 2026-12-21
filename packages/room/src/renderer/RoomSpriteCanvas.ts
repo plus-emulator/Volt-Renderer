@@ -39,6 +39,8 @@ export class RoomSpriteCanvas implements IRoomRenderingCanvas
     private _renderedHeight: number = 0;
     private _screenOffsetX: number = 0;
     private _screenOffsetY: number = 0;
+    private _effectOffsetX: number = 0;
+    private _effectOffsetY: number = 0;
     private _mouseLocation: Point = new Point();
     private _mouseScreenLocation: Point = null;
     private _mouseOldX: number = 0;
@@ -443,10 +445,13 @@ export class RoomSpriteCanvas implements IRoomRenderingCanvas
 
         if((this._width !== this._renderedWidth) || (this._height !== this._renderedHeight)) update = true;
 
-        if((this._display.x !== this._screenOffsetX) || (this._display.y !== this._screenOffsetY))
+        const displayX = Math.floor(this._screenOffsetX + this._effectOffsetX);
+        const displayY = Math.floor(this._screenOffsetY + this._effectOffsetY);
+
+        if((this._display.x !== displayX) || (this._display.y !== displayY))
         {
-            this._display.x = Math.floor(this._screenOffsetX);
-            this._display.y = Math.floor(this._screenOffsetY);
+            this._display.x = displayX;
+            this._display.y = displayY;
 
             update = true;
         }
@@ -1360,6 +1365,12 @@ export class RoomSpriteCanvas implements IRoomRenderingCanvas
     public get display(): Container
     {
         return this._display;
+    }
+
+    public setEffectOffset(x: number, y: number): void
+    {
+        this._effectOffsetX = x;
+        this._effectOffsetY = y;
     }
 
     public get screenOffsetX(): number
