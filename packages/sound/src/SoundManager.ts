@@ -285,6 +285,11 @@ export class SoundManager implements ISoundManager
         return this._wiredSamples.play(sampleId, roomId, this._activeRoomId);
     }
 
+    public stopWiredPreview(): void
+    {
+        this._wiredSamples.stopRoom(-1);
+    }
+
     public get musicController(): IMusicController
     {
         return this._musicController;
