@@ -66,3 +66,5 @@ export * from './WiredUIUpdateResultEvent';
 export * from './WiredUIShowEvent';
 export * from './WiredUICloseEvent';
 export * from './WiredUIInputResultEvent';
+export * from './CinematicWiredEvent';
+export * from './WiredPlayTraxSoundEvent';
