@@ -1052,6 +1052,25 @@ export class RoomEngine implements IRoomEngine, IRoomCreator, IRoomEngineService
         return (roomInstance.model.getValue<number>(RoomVariableEnum.CHOOSER_DISABLED) > 0);
     }
 
+    /** ConfigurationItemStates `cameraDisabled`: the photo camera is blocked in the room; the Wired camera is not. */
+    public setCameraDisabled(roomId: number, disabled: boolean): void
+    {
+        const roomInstance = this.getRoomInstance(roomId);
+
+        if(!roomInstance) return;
+
+        roomInstance.model.setValue(RoomVariableEnum.CAMERA_DISABLED, (disabled ? 1 : 0));
+    }
+
+    public get activeRoomHasCameraDisabled(): boolean
+    {
+        const roomInstance = this.getRoomInstance(this._activeRoomId);
+
+        if(!roomInstance) return false;
+
+        return (roomInstance.model.getValue<number>(RoomVariableEnum.CAMERA_DISABLED) > 0);
+    }
+
     /** AIR `setHanditemControlBlocked`: ConfigurationItemStates hides the pass and drop hand item buttons. */
     public setHanditemControlBlocked(roomId: number, blocked: boolean): void
     {

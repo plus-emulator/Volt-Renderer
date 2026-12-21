@@ -1624,6 +1624,7 @@ export class RoomMessageHandler
         this._roomEngine.setChooserDisabled(this._currentRoomId, parser.chooserDisabled);
         this._roomEngine.setFreeFurniMovementsMode(this._currentRoomId, parser.freeFurniMovementsEnabled);
         this._roomEngine.setInvisibleFurni(this._currentRoomId, parser.invisibleFurni);
+        this._roomEngine.setCameraDisabled(this._currentRoomId, parser.cameraDisabled);
     }
 
     private onYouArePlayingGameEvent(event: YouArePlayingGameEvent): void
