@@ -456,7 +456,7 @@ export class OutgoingHeader
     public static GET_NEXT_TARGETED_OFFER = 196;
     public static GET_ROOM_AD_PURCHASE_INFO = 1397;
     public static GET_SEASONAL_CALENDAR_DAILY_OFFER = 553;
-    public static GET_TARGETED_OFFER = 65453;
+    public static GET_TARGETED_OFFER = 1490;
     public static MARK_CATALOG_NEW_ADDITIONS_PAGE_OPENED = 1928;
     public static PURCHASE_BASIC_MEMBERSHIP_EXTENSION = 2645;
     public static PURCHASE_ROOM_AD = 1875;
