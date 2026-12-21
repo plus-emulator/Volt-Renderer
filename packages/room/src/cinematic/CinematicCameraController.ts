@@ -132,7 +132,10 @@ export class CinematicCameraController
         this._restoring = false;
         this._effects = [];
         this._darkness = null;
+        this._letterbox = 0;
         this.setState(CINEMATIC_CAMERA_FREE);
+        this.dispatchSpeech(RoomEngineCinematicEvent.SPEECH_CLOSE_ALL, null);
+        GetEventDispatcher().dispatchEvent(new RoomEngineCinematicEvent(RoomEngineCinematicEvent.LETTERBOX, this._roomId));
 
         this._layers?.dispose();
         this._layers = null;
