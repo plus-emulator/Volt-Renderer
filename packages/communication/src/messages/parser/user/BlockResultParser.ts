@@ -1,7 +1,7 @@
 import { IMessageDataWrapper, IMessageParser } from '@volt/api';
 
 /**
- * Official `class_3781` (event 366): the result of a block/unblock request.
+ * Official `BlockUserUpdate`: the result of a block/unblock request.
  * `BlockedUsersManager.onBlockUpdate` treats 0 as unblocked and 1 as blocked.
  */
 export class BlockResultParser implements IMessageParser

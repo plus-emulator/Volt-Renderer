@@ -1,7 +1,7 @@
 import { IMessageDataWrapper, IMessageParser } from '@volt/api';
 
 /**
- * Official `class_3807` (event 2649 `BlockList`): the ids of the users this session blocks.
+ * Official `BlockList`: the ids of the users this session blocks.
  * The block list is separate from the ignore list, which is keyed by name.
  */
 export class BlockedUsersParser implements IMessageParser

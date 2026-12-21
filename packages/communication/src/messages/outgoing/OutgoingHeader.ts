@@ -46,7 +46,7 @@ export class OutgoingHeader
     public static FURNITURE_PLACE = 63;
     public static FURNITURE_POSTIT_PLACE = 2387;
     public static FURNITURE_POSTIT_SAVE_STICKY_POLE = 172;
-    public static FURNITURE_RANDOMSTATE = 65426;
+    public static FURNITURE_RANDOMSTATE = 779;
     public static FURNITURE_WALL_MULTISTATE = 2789;
     public static FURNITURE_WALL_UPDATE = 3120;
     public static GETGAMEACHIEVEMENTSMESSAGE = 65475;
@@ -513,7 +513,6 @@ export class OutgoingHeader
     public static POLL_ANSWER = 1229;
     public static POLL_REJECT = 966;
     public static POLL_START = 2649;
-    public static POLL_VOTE_COUNTER = 6200;
     public static DISCONNECT = 1010;
     public static SCR_GET_KICKBACK_INFO = 1577;
     public static COMPOST_PLANT = 2658;
@@ -572,12 +571,12 @@ export class OutgoingHeader
     public static FAVORITE_HABBICON = 882;
     public static UNFAVORITE_HABBICON = 1143;
     // AIR 13 session block list (client -> server), official ids.
-    public static USER_BLOCK_LIST = 65414;
+    public static USER_BLOCK_LIST = 1458;
     public static USER_BLOCK = 990;
     public static USER_UNBLOCK = 3280;
     // AIR 13 replenish respect / notification feed activation / ambassador unmute, official ids.
     public static REPLENISH_RESPECT = 2791;
-    public static UNMUTE_USER = 65434;
+    public static UNMUTE_USER = 2778;
     // AIR 13 UpdateUIFlags. The official id is 733; the emulator has always listened on 2313,
     // where the unused CLIENT_TOOLBAR_TOGGLE name was already declared, so this is its alias.
     public static UPDATE_UI_FLAGS = 1365;
