@@ -1,4 +1,4 @@
-/** A linear tween of number properties from their value at creation to an end value. */
+/** A linear tween of number properties to an end value; each start value is read on the first step with time. */
 export class CinematicTween<T extends object>
 {
     private readonly _target: T;
@@ -10,27 +10,27 @@ export class CinematicTween<T extends object>
     constructor(target: T, seconds: number)
     {
         this._target = target;
-        this._totalTime = Math.max(0, seconds);
+        this._totalTime = Math.max(0.0001, seconds);
     }
 
     public animate(property: keyof T, endValue: number): void
     {
-        this._starts.set(property, this._target[property] as number);
+        this._starts.delete(property);
         this._ends.set(property, endValue);
-
-        if(this._totalTime === 0) (this._target[property] as number) = endValue;
     }
 
     public advanceTime(seconds: number): void
     {
-        if(this.isComplete) return;
+        if((seconds === 0) || this.isComplete) return;
 
         this._time = Math.min(this._totalTime, this._time + seconds);
 
-        const ratio = (this._totalTime === 0) ? 1 : (this._time / this._totalTime);
+        const ratio = this._time / this._totalTime;
 
         for(const [ property, end ] of this._ends)
         {
+            if(!this._starts.has(property)) this._starts.set(property, this._target[property] as number);
+
             const start = this._starts.get(property);
 
             (this._target[property] as number) = start + (end - start) * ratio;

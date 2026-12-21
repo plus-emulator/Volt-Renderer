@@ -107,10 +107,12 @@ export class CinematicCameraController
 
     private _followObjectId: number = -1;
     private _followCategory: number = 0;
+    private _followRemainder: Point = new Point();
 
     private _shakeDuration: number = 0;
     private _shakeTime: number = 0;
     private _shakeStrength: number = 0;
+    private _effectOffset: Point = new Point();
 
     private _effects: CinematicEffect[] = [];
     private _darkness: CinematicDarkness = null;
@@ -212,6 +214,7 @@ export class CinematicCameraController
                 this._moveTarget = null;
                 this._followCategory = param(operation, 0);
                 this._followObjectId = param(operation, 1);
+                this._followRemainder.set(0, 0);
                 break;
             case CinematicOperationCode.ZOOM:
                 this.startZoom(param(operation, 1) / 100, param(operation, 0));
@@ -279,20 +282,12 @@ export class CinematicCameraController
         if(this._darkness && (objectId === this._darkness.targetId) && (category === this._darkness.targetCategory)) this._darkness.targetId = -1;
     }
 
+    /** Moves the camera and the effects on; call before the room canvas renders. */
     public update(deltaTime: number): void
     {
         const canvas = this.canvas;
 
-        if(!canvas) return;
-
-        if(!this.isActive)
-        {
-            this.disposeLayers();
-
-            return;
-        }
-
-        this.ensureLayers(canvas);
+        if(!canvas || !this.isActive) return;
 
         canvas.setEffectOffset(0, 0);
 
@@ -352,6 +347,7 @@ export class CinematicCameraController
         }
 
         canvas.setEffectOffset(offset.x, offset.y);
+        this._effectOffset.copyFrom(offset);
 
         const letterbox = this._controlled ? Math.min(1, this._letterbox + deltaTime / LETTERBOX_DURATION) : Math.max(0, this._letterbox - deltaTime / LETTERBOX_DURATION);
 
@@ -360,9 +356,26 @@ export class CinematicCameraController
             this._letterbox = letterbox;
             GetEventDispatcher().dispatchEvent(new RoomEngineCinematicEvent(RoomEngineCinematicEvent.LETTERBOX, this._roomId));
         }
+    }
 
-        this._layers.renderEffects(this._effects, width, height);
-        this.renderDarkness(width, height);
+    /** Draws the effects, the blur and the darkness over the room as the canvas shows it; call after the canvas renders. */
+    public render(): void
+    {
+        const canvas = this.canvas;
+
+        if(!canvas) return;
+
+        if(!this.isActive)
+        {
+            this.disposeLayers();
+
+            return;
+        }
+
+        this.ensureLayers(canvas);
+
+        this._layers.renderEffects(this._effects, this.viewWidth, this.viewHeight);
+        this.renderDarkness(this.viewWidth, this.viewHeight);
     }
 
     private updateMove(deltaTime: number): void
@@ -417,16 +430,21 @@ export class CinematicCameraController
             location.y += center.y * scale;
         }
 
-        const dx = width / 2 - location.x;
-        const dy = height / 2 - location.y;
+        // The canvas keeps whole-pixel offsets; the remainder keeps the small steps near the target.
+        const remainder = this._followRemainder;
+        const dx = width / 2 - location.x - remainder.x;
+        const dy = height / 2 - location.y - remainder.y;
 
         if(dx === 0 && dy === 0) return;
 
         const distance = Math.sqrt(dx * dx + dy * dy);
         const part = Math.min(1, Math.max(1 - Math.exp(-FOLLOW_RESPONSE_PER_SECOND * deltaTime / 1000), FOLLOW_MIN_PIXELS_PER_SECOND * deltaTime / 1000 / distance));
+        const x = canvas.screenOffsetX + remainder.x + dx * part;
+        const y = canvas.screenOffsetY + remainder.y + dy * part;
 
-        canvas.screenOffsetX = canvas.screenOffsetX + dx * part;
-        canvas.screenOffsetY = canvas.screenOffsetY + dy * part;
+        canvas.screenOffsetX = x;
+        canvas.screenOffsetY = y;
+        remainder.set(x - canvas.screenOffsetX, y - canvas.screenOffsetY);
     }
 
     private updateEffects(deltaTime: number, offset: Point): void
@@ -669,6 +687,8 @@ export class CinematicCameraController
         const center = this.darknessCenter;
         const radiusX = darkness.radius * this.geometryScale * DARKNESS_TILE_FACTOR * (this.canvas?.scale ?? 1);
         const strengths = (darkness.lightsObjects && center) ? this.getLitObjects(center, radiusX) : null;
+
+        center?.set(center.x + this._effectOffset.x, center.y + this._effectOffset.y);
 
         this._layers.renderDarkness(darkness, center, radiusX, width, height, strengths);
     }

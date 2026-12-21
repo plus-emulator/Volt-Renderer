@@ -1130,7 +1130,11 @@ export class RoomEngine implements IRoomEngine, IRoomCreator, IRoomEngineService
 
         GetTexturePool().flushReleased();
 
+        this.updateCinematicCameras(ticker.deltaMS);
+
         this._roomManager.update(time, update);
+
+        for(const camera of this._cinematicCameras.values()) camera.render();
 
         this.reportInitializedRooms();
 
@@ -1143,7 +1147,6 @@ export class RoomEngine implements IRoomEngine, IRoomCreator, IRoomEngineService
         }
 
         this.updateRoomCameras(time);
-        this.updateCinematicCameras(ticker.deltaMS);
 
         // Avatars that changed this frame draw into their atlas cells before the stage renders.
         GetAvatarRenderManager().flushCompositions();
