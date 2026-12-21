@@ -1,5 +1,4 @@
 export * from './AcceptFriendFailureData';
-export * from './FriendIsTypingParser';
 export * from './AcceptFriendResultParser';
 export * from './FindFriendsProcessResultParser';
 export * from './FollowFriendFailedParser';
