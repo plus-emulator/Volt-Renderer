@@ -10,7 +10,8 @@ const BLUR_PADDING = 10;
 const BLUR_QUALITY = 2;
 const VIGNETTE_BAND = 0.24;
 
-const LIGHT_TO_DARKNESS = [ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 1 ];
+// The alpha row ignores the sprite alpha, so the darkness opacity goes into the matrix.
+const lightToDarkness = (opacity: number): number[] => [ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -opacity, 0, 0, 0, opacity ];
 
 const createRampTexture = (vertical: boolean): Texture =>
 {
@@ -95,6 +96,7 @@ export class CinematicCameraLayers
     private _darknessHole: Sprite = new Sprite();
     private _holeTextures = new Map<number, Texture>();
     private _darknessObjects: Sprite = new Sprite();
+    private _lightToDarkness: ColorMatrixFilter = null;
     private _maskTexture: RenderTexture = null;
     private _lightTexture: RenderTexture = null;
     private _lightScene: Container = new Container();
@@ -128,7 +130,8 @@ export class CinematicCameraLayers
         this._darkness.visible = false;
         this._darkness.addChild(this._darknessRects, this._darknessHole);
         this._darknessObjects.visible = false;
-        this._darknessObjects.filters = [ this.createColorMatrix(LIGHT_TO_DARKNESS) ];
+        this._lightToDarkness = this.createColorMatrix(lightToDarkness(1));
+        this._darknessObjects.filters = [ this._lightToDarkness ];
         // Both layers are opaque here, so per-channel max is the Flash "lighten" blend.
         this._lightMask.blendMode = 'max';
 
@@ -278,7 +281,7 @@ export class CinematicCameraLayers
         {
             this._darkness.visible = false;
             this._darknessObjects.visible = true;
-            this._darknessObjects.alpha = darkness.opacity;
+            this._lightToDarkness.matrix = lightToDarkness(darkness.opacity) as ColorMatrixFilter['matrix'];
 
             return;
         }
