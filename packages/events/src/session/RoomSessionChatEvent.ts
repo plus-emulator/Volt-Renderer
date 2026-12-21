@@ -30,9 +30,8 @@ export class RoomSessionChatEvent extends RoomSessionEvent
     private _bubbleWidthOverride: number;
     private _hideUsername: boolean;
     private _location: { x: number; y: number };
-    private _speechIndicatorColor: number;
 
-    constructor(type: string, session: IRoomSession, objectId: number, message: string, chatType: number, style: number = 0, links: string[] = null, extraParam: number = -1, bubbleWidthOverride: number = -1, hideUsername: boolean = false, location: { x: number; y: number } = null, speechIndicatorColor: number = -1)
+    constructor(type: string, session: IRoomSession, objectId: number, message: string, chatType: number, style: number = 0, links: string[] = null, extraParam: number = -1, bubbleWidthOverride: number = -1, hideUsername: boolean = false, location: { x: number; y: number } = null)
     {
         super(type, session);
 
@@ -45,7 +44,6 @@ export class RoomSessionChatEvent extends RoomSessionEvent
         this._bubbleWidthOverride = bubbleWidthOverride;
         this._hideUsername = hideUsername;
         this._location = location;
-        this._speechIndicatorColor = speechIndicatorColor;
     }
 
     public get objectId(): number
@@ -92,11 +90,5 @@ export class RoomSessionChatEvent extends RoomSessionEvent
     public get location(): { x: number; y: number }
     {
         return this._location;
-    }
-
-    /** Index of the speech visibility indicator colour, or -1 for none. */
-    public get speechIndicatorColor(): number
-    {
-        return this._speechIndicatorColor;
     }
 }
