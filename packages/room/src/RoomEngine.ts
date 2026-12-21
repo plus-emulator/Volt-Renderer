@@ -282,21 +282,7 @@ export class RoomEngine implements IRoomEngine, IRoomCreator, IRoomEngineService
             this.applyCinematicOperations(roomId, operations);
         }
 
-        for(const [ roomId, camera ] of this._cinematicCameras)
-        {
-            const canvas = this.getRoomInstanceRenderingCanvas(roomId, 1);
-
-            // The canvas size grows with the zoom, so the room origin on screen is the offset plus half the canvas.
-            const originX = () => canvas.screenOffsetX + canvas.width / 2;
-            const originY = () => canvas.screenOffsetY + canvas.height / 2;
-            const x = canvas ? originX() : 0;
-            const y = canvas ? originY() : 0;
-
-            camera.update(deltaTime);
-
-            // Chat bubbles follow every camera move, not only a drag by hand.
-            if(canvas && ((originX() !== x) || (originY() !== y))) GetEventDispatcher().dispatchEvent(new RoomDragEvent(roomId, originX() - x, originY() - y));
-        }
+        for(const camera of this._cinematicCameras.values()) camera.update(deltaTime);
     }
 
     public destroyRoom(roomId: number): void
@@ -3307,17 +3293,16 @@ export class RoomEngine implements IRoomEngine, IRoomCreator, IRoomEngineService
 
     public getRoomObjectScreenLocation(roomId: number, objectId: number, objectType: number, canvasId: number = -1): Point
     {
-        if(canvasId == -1) canvasId = this._activeRoomActiveCanvas;
-
-        const geometry = this.getRoomInstanceGeometry(roomId, canvasId);
-
-        if(!geometry) return null;
-
         const roomObject = this.getRoomObject(roomId, objectId, objectType);
 
-        if(!roomObject) return null;
+        return roomObject ? this.getRoomLocationScreenPoint(roomId, roomObject.getLocation(), canvasId) : null;
+    }
 
-        const screenPoint = geometry.getScreenPoint(roomObject.getLocation());
+    public getRoomLocationScreenPoint(roomId: number, location: IVector3D, canvasId: number = -1): Point
+    {
+        if(canvasId == -1) canvasId = this._activeRoomActiveCanvas;
+
+        const screenPoint = this.getRoomInstanceGeometry(roomId, canvasId)?.getScreenPoint(location);
 
         if(!screenPoint) return null;
 
