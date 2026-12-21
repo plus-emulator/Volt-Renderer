@@ -19,6 +19,11 @@ export class PetVisualizationData extends FurnitureAnimatedVisualizationData
         else return new AnimationSizeData(layerCount, angle);
     }
 
+    /** Pet libraries are Habbo's own files with complete size-32 views, so every size is kept like Habbo. */
+    protected removeInvalidSizes(): void
+    {
+    }
+
     protected defineVisualizations(visualizations: IAssetVisualizationData[]): boolean
     {
         this._isAllowedToTurnHead = true; //check visualization for '@disableheadturn'
