@@ -6,7 +6,7 @@ import { FurnitureAnimatedVisualizationData } from '../furniture';
 export class PetVisualizationData extends FurnitureAnimatedVisualizationData
 {
     private _isAllowedToTurnHead: boolean;
-    private _hasZoomedOutImages: boolean = false;
+    private _hasZoomedOutView: boolean = false;
 
     constructor()
     {
@@ -17,7 +17,7 @@ export class PetVisualizationData extends FurnitureAnimatedVisualizationData
 
     public initialize(asset: IAssetData): boolean
     {
-        this._hasZoomedOutImages = Object.keys(asset?.assets ?? {}).some(name => name.includes(`_${ RoomGeometry.SCALE_ZOOMED_OUT }_`));
+        this._hasZoomedOutView = Object.keys(asset?.assets ?? {}).some(name => name.includes(`_${ RoomGeometry.SCALE_ZOOMED_OUT }_sd_`));
 
         return super.initialize(asset);
     }
@@ -28,10 +28,10 @@ export class PetVisualizationData extends FurnitureAnimatedVisualizationData
         else return new AnimationSizeData(layerCount, angle);
     }
 
-    /** A size keeps its own layer count, like Habbo. Some pets have no images at size 32: they use size 64, drawn smaller. */
+    /** A size keeps its own layer count, like Habbo. A pet without a size-32 shadow has no full view at that size: it uses size 64, drawn smaller. */
     protected removeInvalidSizes(): void
     {
-        if(!this._hasZoomedOutImages) this.removeSize(RoomGeometry.SCALE_ZOOMED_OUT);
+        if(!this._hasZoomedOutView) this.removeSize(RoomGeometry.SCALE_ZOOMED_OUT);
     }
 
     protected defineVisualizations(visualizations: IAssetVisualizationData[]): boolean
