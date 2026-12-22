@@ -85,7 +85,8 @@ export class GroupSettingsParser implements IMessageParser
 
         this._badgeCode = wrapper.readString();
         this._membersCount = wrapper.readInt();
-        this._allowPrivateInvitations = wrapper.readBoolean();
+
+        if(wrapper.bytesAvailable) this._allowPrivateInvitations = wrapper.readBoolean();
 
         return true;
     }

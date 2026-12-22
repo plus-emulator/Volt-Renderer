@@ -72,6 +72,9 @@ export class GroupInformationParser implements IMessageParser
         this._canMembersDecorate = wrapper.readBoolean();
         this._pendingRequestsCount = wrapper.readInt();
         this._hasForum = wrapper.readBoolean();
+
+        if(!wrapper.bytesAvailable) return true;
+
         wrapper.readInt();
         this._ownerOnlyInvitations = wrapper.readBoolean();
 
