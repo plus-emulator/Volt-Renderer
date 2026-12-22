@@ -1,17 +1,24 @@
 import { IMessageDataWrapper, IMessageParser } from '@volt/api';
 import { GroupDataBadgePart } from './utils';
 
+export interface GroupBaseRoom
+{
+    roomId: number;
+    roomName: string;
+    hasControllers: boolean;
+}
+
 // AIR WIN63-202610151745-318700621 package_37/class_3515.as:24 (data: package_9/class_2068.as).
 export class GroupBuyDataParser implements IMessageParser
 {
     private _groupCost: number;
-    private _availableRooms: Map<number, string>;
+    private _availableRooms: GroupBaseRoom[];
     private _badgeParts: GroupDataBadgePart[];
 
     flush(): boolean
     {
         this._groupCost = 0;
-        this._availableRooms = new Map();
+        this._availableRooms = [];
         this._badgeParts = [];
 
         return true;
@@ -26,11 +33,7 @@ export class GroupBuyDataParser implements IMessageParser
 
         while(availableRoomsCount > 0)
         {
-            const roomId = wrapper.readInt();
-            const roomName = wrapper.readString();
-            wrapper.readBoolean();
-
-            this._availableRooms.set(roomId, roomName);
+            this._availableRooms.push({ roomId: wrapper.readInt(), roomName: wrapper.readString(), hasControllers: wrapper.readBoolean() });
 
             availableRoomsCount--;
         }
@@ -58,7 +61,7 @@ export class GroupBuyDataParser implements IMessageParser
         return this._groupCost;
     }
 
-    public get availableRooms(): Map<number, string>
+    public get availableRooms(): GroupBaseRoom[]
     {
         return this._availableRooms;
     }

@@ -4,9 +4,9 @@ export class GetGroupListComposer implements IMessageComposer<ConstructorParamet
 {
     private _data: ConstructorParameters<typeof GetGroupListComposer>;
 
-    constructor(requestId: number, listType: number, chunkIndex: number, pageSize: number, query: string)
+    constructor(requestId: number, listType: number, chunkIndex: number, pageSize: number, query: string, sortOrder: number)
     {
-        this._data = [ requestId, listType, chunkIndex, pageSize, query ];
+        this._data = [ requestId, listType, chunkIndex, pageSize, query, sortOrder ];
     }
 
     public getMessageArray()
