@@ -216,15 +216,18 @@ export class RoomObjectSpriteVisualization implements IRoomObjectSpriteVisualiza
 
             if(sprite && sprite.texture && sprite.visible)
             {
-                const offsetX = ((sprite.flipH) ? (-(sprite.width) + sprite.offsetX) : sprite.offsetX);
-                const offsetY = ((sprite.flipV) ? (-(sprite.height) + sprite.offsetY) : sprite.offsetY);
+                const scale = ((sprite.scale > 0) ? sprite.scale : 1);
+                const width = (sprite.width * scale);
+                const height = (sprite.height * scale);
+                const offsetX = ((sprite.flipH) ? (-(width) + sprite.offsetX) : sprite.offsetX);
+                const offsetY = ((sprite.flipV) ? (-(height) + sprite.offsetY) : sprite.offsetY);
 
                 if(iterator === 0)
                 {
                     left = offsetX;
-                    top = offsetY + (cropTop ? this.firstSpriteTopCrop : 0);
-                    right = (offsetX + sprite.width);
-                    bottom = (offsetY + sprite.height);
+                    top = offsetY + (cropTop ? (this.firstSpriteTopCrop * scale) : 0);
+                    right = (offsetX + width);
+                    bottom = (offsetY + height);
                 }
                 else
                 {
@@ -232,9 +235,9 @@ export class RoomObjectSpriteVisualization implements IRoomObjectSpriteVisualiza
 
                     if(offsetY < top) top = offsetY;
 
-                    if((offsetX + sprite.width) > right) right = (offsetX + sprite.width);
+                    if((offsetX + width) > right) right = (offsetX + width);
 
-                    if((offsetY + sprite.height) > bottom) bottom = (offsetY + sprite.height);
+                    if((offsetY + height) > bottom) bottom = (offsetY + height);
                 }
             }
 
