@@ -40,8 +40,8 @@ export type WiredEditorContext =
     | { type: 9; groups: { groupId: number; name: string }[] }
     | { type: 10; inputs: string[] }
     | { type: 11; options: { id: number; buttonId: string; userMenu: boolean }[] }
-    | { type: 12; hasKeywordTrigger: boolean }
-    | { type: 13; effectIds: number[] };
+    | { type: 12; speechVisible: boolean }
+    | { type: 13; values: number[] };
 
 /** `package_127.VariableLeaderboardChoice`. */
 export interface IWiredLeaderboardChoice
@@ -106,8 +106,8 @@ export function readWiredContexts(wrapper: IMessageDataWrapper): WiredEditorCont
             case 9: return { type, groups: Array.from({ length: readWiredCount(wrapper) }, () => ({ groupId: wrapper.readInt(), name: wrapper.readString() })) };
             case 10: return { type, inputs: Array.from({ length: readWiredCount(wrapper) }, () => wrapper.readString()) };
             case 11: return { type, options: Array.from({ length: readWiredCount(wrapper) }, () => ({ id: wrapper.readInt(), buttonId: wrapper.readString(), userMenu: wrapper.readBoolean() })) };
-            case 12: return { type, hasKeywordTrigger: wrapper.readBoolean() };
-            case 13: return { type, effectIds: readWiredInts(wrapper) };
+            case 12: return { type, speechVisible: wrapper.readBoolean() };
+            case 13: return { type, values: readWiredInts(wrapper) };
             default: throw new Error('Unsupported Wired context');
         }
     });
