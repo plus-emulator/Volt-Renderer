@@ -16,7 +16,7 @@ export class RoomChatSettingsParser implements IMessageParser
     {
         if(!wrapper) return false;
 
-        this._chat = new RoomChatSettings(wrapper);
+        this._chat = RoomChatSettings.fromFloodSensitivity(wrapper.readInt());
 
         return true;
     }

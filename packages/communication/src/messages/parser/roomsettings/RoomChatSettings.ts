@@ -1,5 +1,3 @@
-import { IMessageDataWrapper } from '@volt/api';
-
 export class RoomChatSettings
 {
     public static CHAT_MODE_FREE_FLOW: number = 0;
@@ -20,24 +18,10 @@ export class RoomChatSettings
     private _distance: number;
     private _protection: number;
 
-    constructor(wrapper: IMessageDataWrapper)
-    {
-        if(!wrapper) return;
-
-        this._mode = wrapper.readInt();
-        this._weight = wrapper.readInt();
-        this._speed = wrapper.readInt();
-        this._distance = wrapper.readInt();
-        this._protection = wrapper.readInt();
-    }
-
-    /**
-     * AIR WIN63-202610151745-318700621 package_2/class_1770.as:48: room data and room settings only carry the
-     * flood sensitivity; mode, bubble width and scroll speed fall back to free flow, normal, normal.
-     */
+    /** The packets only carry the flood sensitivity; the other settings are fixed. */
     public static fromFloodSensitivity(protection: number): RoomChatSettings
     {
-        const settings = new RoomChatSettings(null);
+        const settings = new RoomChatSettings();
 
         settings._mode = RoomChatSettings.CHAT_MODE_FREE_FLOW;
         settings._weight = RoomChatSettings.CHAT_BUBBLE_WIDTH_NORMAL;
