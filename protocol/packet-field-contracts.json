@@ -11552,14 +11552,20 @@
           "name": ""
         },
         {
-          "kind": "scalar",
-          "type": "int",
-          "name": ""
-        },
-        {
-          "kind": "scalar",
-          "type": "boolean",
-          "name": ""
+          "kind": "optional",
+          "controller": "bytesAvailable",
+          "fields": [
+            {
+              "kind": "scalar",
+              "type": "int",
+              "name": ""
+            },
+            {
+              "kind": "scalar",
+              "type": "boolean",
+              "name": ""
+            }
+          ]
         }
       ]
     },
