@@ -21,6 +21,7 @@ export class GroupInformationParser implements IMessageParser
     private _canMembersDecorate: boolean;
     private _pendingRequestsCount: number;
     private _hasForum: boolean;
+    private _ownerOnlyInvitations: boolean;
 
     public flush(): boolean
     {
@@ -43,6 +44,7 @@ export class GroupInformationParser implements IMessageParser
         this._canMembersDecorate = false;
         this._pendingRequestsCount = 0;
         this._hasForum = false;
+        this._ownerOnlyInvitations = false;
 
         return true;
     }
@@ -70,6 +72,8 @@ export class GroupInformationParser implements IMessageParser
         this._canMembersDecorate = wrapper.readBoolean();
         this._pendingRequestsCount = wrapper.readInt();
         this._hasForum = wrapper.readBoolean();
+        wrapper.readInt();
+        this._ownerOnlyInvitations = wrapper.readBoolean();
 
         return true;
     }
@@ -167,5 +171,15 @@ export class GroupInformationParser implements IMessageParser
     public get hasForum(): boolean
     {
         return this._hasForum;
+    }
+
+    public get ownerOnlyInvitations(): boolean
+    {
+        return this._ownerOnlyInvitations;
+    }
+
+    public get canInvite(): boolean
+    {
+        return this._isGuild && (this._isOwner || (this._isAdmin && !this._ownerOnlyInvitations));
     }
 }
