@@ -1,6 +1,7 @@
-import { IConnection, IRoomHandlerListener, SystemChatStyleEnum } from '@volt/api';
+import { IConnection, IRoomHandlerListener, RoomObjectType, SystemChatStyleEnum } from '@volt/api';
 import { FloodControlEvent, PetRespectNoficationEvent, PetSupplementTypeEnum, PetSupplementedNotificationEvent, RemainingMuteEvent, RespectReceivedEvent, RoomUnitChatEvent, RoomUnitChatShoutEvent, RoomUnitChatWhisperEvent, RoomUnitHandItemReceivedEvent, SpecialSystemChatEvent } from '@volt/communication';
 import { GetEventDispatcher, RoomSessionChatEvent } from '@volt/events';
+import { GetSessionDataManager } from '../GetSessionDataManager';
 import { BaseHandler } from './BaseHandler';
 
 export class RoomChatHandler extends BaseHandler
@@ -32,6 +33,10 @@ export class RoomChatHandler extends BaseHandler
         const parser = event.getParser();
 
         if(!parser) return;
+
+        const speaker = session.userDataManager?.getUserDataByIndex(parser.roomIndex);
+
+        if((speaker?.type === RoomObjectType.USER) && GetSessionDataManager().isBlocked(speaker.webID)) return;
 
         let chatType: number = RoomSessionChatEvent.CHAT_TYPE_SPEAK;
 
