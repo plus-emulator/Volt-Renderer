@@ -2,7 +2,7 @@ import { IRoomRenderingCanvas } from '@volt/api';
 import { GetRenderer } from '@volt/utils';
 import { BLEND_MODES, ColorMatrixFilter, Container, Filter, Graphics, RenderTexture, Sprite, Texture } from 'pixi.js';
 import { BoxBlurFilter } from './BoxBlurFilter';
-import { CinematicDarkness, darknessEdgeOpacity } from './CinematicDarkness';
+import { CinematicDarkness, DARKNESS_INNER_RATIOS, darknessEdgeOpacity } from './CinematicDarkness';
 import { CinematicEffect, CinematicEffectType } from './CinematicEffect';
 
 const BLUR_RESOLUTION = 0.25;
@@ -95,6 +95,7 @@ export class CinematicCameraLayers
     private _darknessRects: Graphics = new Graphics();
     private _darknessHole: Sprite = new Sprite();
     private _holeTextures = new Map<number, Texture>();
+    private _holeRatio: number = -1;
     private _darknessObjects: Sprite = new Sprite();
     private _lightToDarkness: ColorMatrixFilter = null;
     private _maskTexture: RenderTexture = null;
@@ -256,7 +257,7 @@ export class CinematicCameraLayers
             const bottom = Math.ceil(center.y + radiusY);
             const hole = this._darknessHole;
 
-            hole.texture = this.getHoleTexture(Math.round(darkness.innerRatio));
+            this.setHoleTexture(Math.round(darkness.innerRatio));
             hole.visible = true;
             hole.position.set(left, top);
             hole.width = Math.max(1, right - left);
@@ -415,17 +416,22 @@ export class CinematicCameraLayers
         return RenderTexture.create({ width, height, scaleMode: 'linear' });
     }
 
-    private getHoleTexture(innerRatio: number): Texture
+    /** Keeps the textures of the edge options; one of a step between them goes away with the next step. */
+    private setHoleTexture(innerRatio: number): void
     {
-        let texture = this._holeTextures.get(innerRatio);
+        if(innerRatio === this._holeRatio) return;
 
-        if(!texture)
+        if(!this._holeTextures.has(innerRatio)) this._holeTextures.set(innerRatio, createHoleTexture(innerRatio));
+
+        this._darknessHole.texture = this._holeTextures.get(innerRatio);
+
+        if(this._holeTextures.has(this._holeRatio) && !DARKNESS_INNER_RATIOS.includes(this._holeRatio))
         {
-            texture = createHoleTexture(innerRatio);
-            this._holeTextures.set(innerRatio, texture);
+            this._holeTextures.get(this._holeRatio).destroy(true);
+            this._holeTextures.delete(this._holeRatio);
         }
 
-        return texture;
+        this._holeRatio = innerRatio;
     }
 
     private setBlur(blur: number): void

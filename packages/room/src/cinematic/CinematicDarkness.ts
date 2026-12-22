@@ -7,6 +7,9 @@ export const CinematicDarknessShape = {
     ISOMETRIC_ALL_OBJECTS: 3
 } as const;
 
+/** Where the edge starts to darken, out of 255, for each edge option: hard, soft and very soft. */
+export const DARKNESS_INNER_RATIOS: readonly number[] = [ 224, 64, 0 ];
+
 /** Smootherstep. */
 export const darknessEdgeOpacity = (x: number): number => x * x * x * (x * (x * 6 - 15) + 10);
 

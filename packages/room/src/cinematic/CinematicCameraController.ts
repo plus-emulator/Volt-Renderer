@@ -3,7 +3,7 @@ import { GetEventDispatcher, RoomEngineCinematicEvent } from '@volt/events';
 import { Vector3d } from '@volt/utils';
 import { Point } from 'pixi.js';
 import { CinematicCameraLayers } from './CinematicCameraLayers';
-import { CinematicDarkness } from './CinematicDarkness';
+import { CinematicDarkness, DARKNESS_INNER_RATIOS } from './CinematicDarkness';
 import { CinematicEasing, getCinematicEasing } from './CinematicEasing';
 import { CinematicEffect, CinematicEffectType } from './CinematicEffect';
 import { CinematicTween } from './CinematicTween';
@@ -601,8 +601,7 @@ export class CinematicCameraController
 
         const radius = param(operation, 2);
         const verticalScale = (darkness.shape === 1 || darkness.lightsObjects) ? 0.5 : 1;
-        const edge = param(operation, 4);
-        const innerRatio = (edge === 0) ? 224 : ((edge === 1) ? 64 : 0);
+        const innerRatio = DARKNESS_INNER_RATIOS[param(operation, 4)] ?? 0;
 
         if(darkness.opacity === 0)
         {
