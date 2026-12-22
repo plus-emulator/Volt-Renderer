@@ -4,9 +4,9 @@ export class GroupSavePreferencesComposer implements IMessageComposer<Constructo
 {
     private _data: ConstructorParameters<typeof GroupSavePreferencesComposer>;
 
-    constructor(groupId: number, guildType: number, rightsLevel: number)
+    constructor(groupId: number, guildType: number, rightsLevel: number, allowPrivateInvitations: boolean)
     {
-        this._data = [ groupId, guildType, rightsLevel ];
+        this._data = [ groupId, guildType, rightsLevel, allowPrivateInvitations ];
     }
 
     public getMessageArray()
