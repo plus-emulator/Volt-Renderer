@@ -1,10 +1,12 @@
-import { IAssetVisualizationData } from '@volt/api';
+import { IAssetData, IAssetVisualizationData } from '@volt/api';
 import { AnimationSizeData, PetSizeData, SizeData } from '../data';
+import { RoomGeometry } from '../../../utils/RoomGeometry';
 import { FurnitureAnimatedVisualizationData } from '../furniture';
 
 export class PetVisualizationData extends FurnitureAnimatedVisualizationData
 {
     private _isAllowedToTurnHead: boolean;
+    private _hasZoomedOutImages: boolean = false;
 
     constructor()
     {
@@ -13,15 +15,23 @@ export class PetVisualizationData extends FurnitureAnimatedVisualizationData
         this._isAllowedToTurnHead = true;
     }
 
+    public initialize(asset: IAssetData): boolean
+    {
+        this._hasZoomedOutImages = Object.keys(asset?.assets ?? {}).some(name => name.includes(`_${ RoomGeometry.SCALE_ZOOMED_OUT }_`));
+
+        return super.initialize(asset);
+    }
+
     protected createSizeData(scale: number, layerCount: number, angle: number): SizeData
     {
         if(scale > 1) return new PetSizeData(layerCount, angle);
         else return new AnimationSizeData(layerCount, angle);
     }
 
-    /** Pet libraries are Habbo's own files with complete size-32 views, so every size is kept like Habbo. */
+    /** A size keeps its own layer count, like Habbo. Some pets have no images at size 32: they use size 64, drawn smaller. */
     protected removeInvalidSizes(): void
     {
+        if(!this._hasZoomedOutImages) this.removeSize(RoomGeometry.SCALE_ZOOMED_OUT);
     }
 
     protected defineVisualizations(visualizations: IAssetVisualizationData[]): boolean
