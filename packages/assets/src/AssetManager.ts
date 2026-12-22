@@ -561,7 +561,7 @@ const bundleNameFromUrl = (url: string): string =>
 {
     const fileName = url.split(/[?#]/)[0].split('/').pop();
 
-    return decodeURIComponent(fileName.replace(/\.[^.]+$/, ''));
+    return fileName.replace(/\.[^.]+$/, '');
 };
 
 const errorMessage = (error: unknown): string => error instanceof Error ? error.message : String(error);
