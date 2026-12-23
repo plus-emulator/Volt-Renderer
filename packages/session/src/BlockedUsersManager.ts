@@ -5,8 +5,8 @@ import { GetEventDispatcher, VoltEvent, VoltEventType } from '@volt/events';
 /**
  * Official `com.sulake.habbo.session.BlockedUsersManager`: the block list is a session cache of
  * user ids, separate from the ignore list (which is keyed by name). The server owns the list;
- * `initBlockList` asks for it (485), `blockUser` / `unblockUser` change it (697 / 1886), and the
- * server answers with the full list (2649) or a per-user result (366).
+ * `initBlockList` asks for it, `blockUser` / `unblockUser` change it, and the
+ * server answers with the full list or a per-user result.
  */
 export class BlockedUsersManager implements IBlockedUsersManager
 {

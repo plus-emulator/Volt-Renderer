@@ -43,15 +43,6 @@
         "stability": "stable"
       },
       {
-        "name": "room_extras_server",
-        "direction": "server_to_client",
-        "start": 5200,
-        "end": 5299,
-        "origin": "custom",
-        "feature": "room_extras",
-        "stability": "stable"
-      },
-      {
         "name": "custom_features_client",
         "direction": "client_to_server",
         "start": 9300,
@@ -1261,7 +1252,7 @@
     {
       "name": "USER_BLOCK_LIST",
       "direction": "client_to_server",
-      "header": 65414,
+      "header": 1458,
       "java": {
         "symbol": "GetBlockedUsersEvent",
         "className": "GetBlockedUsersEvent",
@@ -6380,7 +6371,7 @@
     {
       "name": "UNMUTE_USER",
       "direction": "client_to_server",
-      "header": 65434,
+      "header": 2778,
       "java": {
         "symbol": "UnmuteUserEvent",
         "className": "UnmuteUserEvent",
@@ -7014,7 +7005,7 @@
     {
       "name": "FURNITURE_RANDOMSTATE",
       "direction": "client_to_server",
-      "header": 65426,
+      "header": 779,
       "java": {
         "symbol": "UseRandomStateItemEvent",
         "className": "UseRandomStateItemEvent",
@@ -9343,7 +9334,7 @@
     {
       "name": "HAND_ITEM_RECEIVED",
       "direction": "server_to_client",
-      "header": 65479,
+      "header": 3103,
       "java": {
         "symbol": "RoomUserReceivedHandItemComposer",
         "className": "RoomUserReceivedHandItemComposer",
@@ -9370,7 +9361,7 @@
     {
       "name": "USER_BLOCK_RESULT",
       "direction": "server_to_client",
-      "header": 65476,
+      "header": 618,
       "java": {
         "symbol": "BlockResultComposer",
         "className": "BlockResultComposer",
@@ -10341,33 +10332,6 @@
         "path": "packages/communication/src/messages/parser/availability/HotelWillCloseInMinutesMessageParser.ts"
       },
       "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "name": "PET_SCRATCH_FAILED",
-      "direction": "server_to_client",
-      "header": 65515,
-      "java": {
-        "symbol": "CantScratchPetNotOldEnoughComposer",
-        "className": "CantScratchPetNotOldEnoughComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/rooms/pets/CantScratchPetNotOldEnoughComposer.java"
-      },
-      "typescript": {
-        "symbol": "PET_SCRATCH_FAILED",
-        "className": "PetScratchFailedMessageParser",
-        "path": "packages/communication/src/messages/parser/pet/PetScratchFailedMessageParser.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": ""
-        },
         {
           "kind": "scalar",
           "type": "int",
@@ -16707,14 +16671,6 @@
     {
       "direction": "client_to_server",
       "side": "typescript",
-      "header": 6200,
-      "symbol": "POLL_VOTE_COUNTER",
-      "path": "packages/communication/src/messages/outgoing/poll/VotePollCounterMessageComposer.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "client_to_server",
-      "side": "typescript",
       "header": 10034,
       "symbol": "WIRED_ARRAY_INSPECTION_REQUEST",
       "path": "packages/communication/src/messages/outgoing/roomevents/WiredArrayInspectionRequestComposer.ts",
@@ -16886,22 +16842,6 @@
       "header": 5111,
       "symbol": "WIRED_ARRAY_INSPECTION_DATA",
       "path": "packages/communication/src/messages/parser/roomevents/WiredArrayInspectionDataParser.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "server_to_client",
-      "side": "typescript",
-      "header": 5200,
-      "symbol": "POLL_START_ROOM",
-      "path": "packages/communication/src/messages/parser/poll/RoomPollDataParser.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "server_to_client",
-      "side": "typescript",
-      "header": 5201,
-      "symbol": "POLL_ROOM_RESULT",
-      "path": "packages/communication/src/messages/parser/poll/RoomPollResultParser.ts",
       "reason": "Header is registered only by the Volt Renderer packet registry"
     },
     {
@@ -21930,7 +21870,7 @@
     {
       "name": "USER_BLOCK_LIST",
       "direction": "server_to_client",
-      "header": 65491,
+      "header": 2627,
       "java": {
         "symbol": "BlockListComposer",
         "className": "BlockListComposer",
@@ -23639,7 +23579,7 @@
       {"direction":"server_to_client","header":604,"sourceClass":"class_3759","sourcePath":"decompiled/scripts/package_73/class_3759.as","sourceSha256":"5c0aa6ccad84965b79c6ebe4a8946575e627114ec1f00f9bb1823e67fa402ef5","mapLine":1832,"reportedName":"UserTyping","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["UserTypingComposer"],"typescript":["UNIT_TYPING"]}},
       {"direction":"server_to_client","header":611,"sourceClass":"class_2766","sourcePath":"decompiled/scripts/package_49/class_2766.as","sourceSha256":"640963638ff28f5ba431308e34bf2bd4ffd874b4aefa1ba7fb0cdc36eaccbc57","mapLine":1833,"reportedName":"Quest","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["QuestStartedComposer"],"typescript":["QUEST"]}},
       {"direction":"server_to_client","header":615,"sourceClass":"class_2788","sourcePath":"decompiled/scripts/package_65/class_2788.as","sourceSha256":"371545152fdf678334c9284a40deec56baff849359848ad660763b1a7c0acaf0","mapLine":1834,"reportedName":"NftClaimResult","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["NftClaimResultComposer"],"typescript":["NFT_CLAIM_RESULT"]}},
-      {"direction":"server_to_client","header":618,"sourceClass":"class_2420","sourcePath":"decompiled/scripts/package_9/class_2420.as","sourceSha256":"b695b8840f9997a35f06457968b52399a98d4ad5514cce27db50b544a5ff3bd4","mapLine":1835,"reportedName":"BlockUserUpdate","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
+      {"direction":"server_to_client","header":618,"sourceClass":"class_2420","sourcePath":"decompiled/scripts/package_9/class_2420.as","sourceSha256":"b695b8840f9997a35f06457968b52399a98d4ad5514cce27db50b544a5ff3bd4","mapLine":1835,"reportedName":"BlockUserUpdate","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["BlockUserUpdateComposer"],"typescript":["USER_BLOCK_RESULT"]}},
       {"direction":"server_to_client","header":619,"sourceClass":"class_2373","sourcePath":"decompiled/scripts/package_87/class_2373.as","sourceSha256":"647829a167a4378dd5cbec6b160615c17cf85878b84544234234ab51637e5d3f","mapLine":1836,"reportedName":"PetRemovedFromInventory","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["PetRemovedFromInventoryComposer"],"typescript":["USER_PET_REMOVE"]}},
       {"direction":"server_to_client","header":621,"sourceClass":"class_1966","sourcePath":"decompiled/scripts/package_9/class_1966.as","sourceSha256":"5b4c8b271ab0f16b97bc59d76f911cf8a4abf793c8c2d76fc64193288f084b63","mapLine":1837,"reportedName":"GroupDetailsChanged","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["GROUP_DETAILS_CHANGED"]}},
       {"direction":"server_to_client","header":624,"sourceClass":"class_2038","sourcePath":"decompiled/scripts/package_51/class_2038.as","sourceSha256":"88f41c736b075bb82b9c455c21b5a5f50092ffd05b2bf756fccaf62c45edd6e5","mapLine":1838,"reportedName":"RecyclerStatus","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["RecyclerStatusComposer"],"typescript":["RECYCLER_STATUS"]}},
@@ -23961,7 +23901,7 @@
       {"direction":"server_to_client","header":2606,"sourceClass":"class_1846","sourcePath":"decompiled/scripts/package_9/class_1846.as","sourceSha256":"9750ad2a0adb09cb39edc47d833d6d24435921113fe0544635948128aa33c2c6","mapLine":1557,"reportedName":"GuildMemberMgmtFailed","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["GUILD_MEMBER_MGMT_FAILED"]}},
       {"direction":"server_to_client","header":2607,"sourceClass":"class_3757","sourcePath":"decompiled/scripts/package_9/class_3757.as","sourceSha256":"a8434674f03dd3650b1e816f1181e30336b9f990b84c4b58a46dc464704c223c","mapLine":1558,"reportedName":"PetRespectNotification","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["RespectPetNotificationComposer"],"typescript":["PET_RESPECTED"]}},
       {"direction":"server_to_client","header":2615,"sourceClass":"class_3767","sourcePath":"decompiled/scripts/package_73/class_3767.as","sourceSha256":"7e0cb98737ceadbdbb92b4741b61ddb5bc5ffe6f3318716f141878deaefcc8bb","mapLine":1559,"reportedName":"Chat","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["ChatComposer"],"typescript":["UNIT_CHAT"]}},
-      {"direction":"server_to_client","header":2627,"sourceClass":"class_2908","sourcePath":"decompiled/scripts/package_9/class_2908.as","sourceSha256":"6959017c55ad7a127f1a39ce0a60c3424d7b2f7dd790fb7604e5f473cb8825a2","mapLine":1560,"reportedName":"BlockList","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
+      {"direction":"server_to_client","header":2627,"sourceClass":"class_2908","sourcePath":"decompiled/scripts/package_9/class_2908.as","sourceSha256":"6959017c55ad7a127f1a39ce0a60c3424d7b2f7dd790fb7604e5f473cb8825a2","mapLine":1560,"reportedName":"BlockList","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["BlockListComposer"],"typescript":["USER_BLOCK_LIST"]}},
       {"direction":"server_to_client","header":2630,"sourceClass":"class_2797","sourcePath":"decompiled/scripts/package_165/class_2797.as","sourceSha256":"ff9cad2af79af29d893d0c4c2da7b644adc45c9d71f328abf9a80092915f55ff","mapLine":1561,"reportedName":null,"namingSource":null,"canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
       {"direction":"server_to_client","header":2634,"sourceClass":"class_2982","sourcePath":"decompiled/scripts/package_135/class_2982.as","sourceSha256":"4b6be6eefb7d32b811b7df4ce96431d3b063b5c0633004070ca97b7de6597593","mapLine":1562,"reportedName":"RoomOccupiedTiles","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["RoomOccupiedTilesComposer"],"typescript":["ROOM_MODEL_BLOCKED_TILES"]}},
       {"direction":"server_to_client","header":2635,"sourceClass":"class_3230","sourcePath":"decompiled/scripts/package_73/class_3230.as","sourceSha256":"f046a6db21cc58490f36bd189da675d9a3434814c94d1c1dbc7a3c2b9db91eb0","mapLine":1563,"reportedName":"FloodControl","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["FloodControlComposer"],"typescript":["FLOOD_CONTROL"]}},
@@ -24036,7 +23976,7 @@
       {"direction":"server_to_client","header":3091,"sourceClass":"class_2308","sourcePath":"decompiled/scripts/package_53/class_2308.as","sourceSha256":"e2b46bccb5e99188f92b630b5bc33894d5637f6555da46e68e51455214559f72","mapLine":1649,"reportedName":"ActivityPoints","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["ActivityPointsComposer"],"typescript":["USER_CURRENCY"]}},
       {"direction":"server_to_client","header":3092,"sourceClass":"class_3485","sourcePath":"decompiled/scripts/package_77/class_3485.as","sourceSha256":"34acb45076106b06887ae9ddd07d7578e2bd7f32800023408849a6dbc766fca6","mapLine":1650,"reportedName":"Game2StageEnding","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["Game2StageEndingComposer"],"typescript":["GAME2_STAGE_ENDING"]}},
       {"direction":"server_to_client","header":3095,"sourceClass":"class_3229","sourcePath":"decompiled/scripts/package_91/class_3229.as","sourceSha256":"9dd26426173ee44b272e4cd7615f1dc7af70b4d0fd6f03a6344e58dbd65d945e","mapLine":1651,"reportedName":"FurniListAddOrUpdate","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["FurniListAddComposer"],"typescript":["USER_FURNITURE_ADD"]}},
-      {"direction":"server_to_client","header":3103,"sourceClass":"class_3676","sourcePath":"decompiled/scripts/package_9/class_3676.as","sourceSha256":"7dd20c7ca9b35dab594ffa566fa4a16ea8792ea28b2e95e43f8028bd9bda18dd","mapLine":1652,"reportedName":"HandItemReceived","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
+      {"direction":"server_to_client","header":3103,"sourceClass":"class_3676","sourcePath":"decompiled/scripts/package_9/class_3676.as","sourceSha256":"7dd20c7ca9b35dab594ffa566fa4a16ea8792ea28b2e95e43f8028bd9bda18dd","mapLine":1652,"reportedName":"HandItemReceived","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["HandItemReceivedComposer"],"typescript":["HAND_ITEM_RECEIVED"]}},
       {"direction":"server_to_client","header":3124,"sourceClass":"class_2762","sourcePath":"decompiled/scripts/package_9/class_2762.as","sourceSha256":"88effec4ea37ad8d0b702e60cec51a346db5b795225218f529c8052b31346d27","mapLine":1653,"reportedName":"IgnoredUsers","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["IgnoredUsersComposer"],"typescript":["USER_IGNORED"]}},
       {"direction":"server_to_client","header":3130,"sourceClass":"class_2157","sourcePath":"decompiled/scripts/package_5/class_2157.as","sourceSha256":"6d36cb1763ee78df596929e682358b3ce588e052bee0843d9eb1855760832d9e","mapLine":1654,"reportedName":"VoucherRedeemOk","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["VoucherRedeemOkComposer"],"typescript":["REDEEM_VOUCHER_OK"]}},
       {"direction":"server_to_client","header":3138,"sourceClass":"class_2401","sourcePath":"decompiled/scripts/package_101/class_2401.as","sourceSha256":"1b0a1bd4e9c625cfae0bc78c88324e0ecb60ae363ca4c90a18654f83f7937669","mapLine":1655,"reportedName":"CompetitionVotingInfo","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["COMPETITION_VOTING_INFO"]}},
@@ -24282,7 +24222,7 @@
       {"direction":"client_to_server","header":757,"sourceClass":"class_3108","sourcePath":"decompiled/scripts/package_25/class_3108.as","sourceSha256":"45b9e68774f762acc377f1afec79b32daae26be804819dfe5b76aca585b826a5","mapLine":1215,"reportedName":null,"namingSource":null,"canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
       {"direction":"client_to_server","header":766,"sourceClass":"class_3198","sourcePath":"decompiled/scripts/package_97/class_3198.as","sourceSha256":"47a176dc5898d30fa8da0070115b220ead5bf44b08f1526c05c4ea061f9b3dde","mapLine":1216,"reportedName":"Dance","namingSource":"Sulek","canonicalName":"Dance","canonicalStatus":"semantic-verified","localBindings":{"csharp":["DanceEvent"],"typescript":["UNIT_DANCE"]}},
       {"direction":"client_to_server","header":770,"sourceClass":"Game2GetAccountGameStatusMessageComposer","sourcePath":"decompiled/scripts/package_63/Game2GetAccountGameStatusMessageComposer.as","sourceSha256":"a70c9cce9fbb3fe26cc43e4411e9ac15e09cf7158a75ed20d822ca37876c5997","mapLine":1217,"reportedName":"Game2GetAccountGameStatus","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["Game2GetAccountGameStatusEvent"],"typescript":["GAME2GETACCOUNTGAMESTATUSMESSAGE"]}},
-      {"direction":"client_to_server","header":779,"sourceClass":"class_3656","sourcePath":"decompiled/scripts/package_100/class_3656.as","sourceSha256":"629183d16c9c5c49a63cf6c12902eda13178029801d6ea179e451fc786cb7120","mapLine":1218,"reportedName":"SetRandomState","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
+      {"direction":"client_to_server","header":779,"sourceClass":"class_3656","sourcePath":"decompiled/scripts/package_100/class_3656.as","sourceSha256":"629183d16c9c5c49a63cf6c12902eda13178029801d6ea179e451fc786cb7120","mapLine":1218,"reportedName":"SetRandomState","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["SetRandomStateEvent"],"typescript":["FURNITURE_RANDOMSTATE"]}},
       {"direction":"client_to_server","header":780,"sourceClass":"class_3909","sourcePath":"decompiled/scripts/package_26/class_3909.as","sourceSha256":"ada6d69d638a85d0b1ff7c3371edd07bd6b21115d3509b3269baf5b68de5a85c","mapLine":1219,"reportedName":"CreateFlat","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["CreateFlatEvent"],"typescript":["ROOM_CREATE"]}},
       {"direction":"client_to_server","header":798,"sourceClass":"class_2543","sourcePath":"decompiled/scripts/package_26/class_2543.as","sourceSha256":"e86c7f9ac9381f6447b83f345efbc9874d8d2e7605be2e893f57b795f2ea8f26","mapLine":1221,"reportedName":"RoomAdEventTabViewed","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["ROOM_AD_EVENT_TAB_VIEWED"]}},
       {"direction":"client_to_server","header":799,"sourceClass":"class_2672","sourcePath":"decompiled/scripts/package_66/class_2672.as","sourceSha256":"822278dd47ca578fa2677561058ea45035c9681cb8abd7c86e0d7ca773b63fe5","mapLine":1222,"reportedName":"SetItemData","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["UpdateStickyNoteEvent"],"typescript":["SET_ITEM_DATA"]}},
@@ -24321,7 +24261,7 @@
       {"direction":"client_to_server","header":979,"sourceClass":"class_3730","sourcePath":"decompiled/scripts/package_226/class_3730.as","sourceSha256":"feb6128e64f90c24cd4bc39f69ed862898cf3f693be66631a70befb81da619bd","mapLine":1256,"reportedName":"_-J2e","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["WiredVariableLeaderboardSubscribeEvent"],"typescript":["VARIABLE_LEADERBOARD_SUBSCRIBE"]}},
       {"direction":"client_to_server","header":980,"sourceClass":"class_2647","sourcePath":"decompiled/scripts/package_26/class_2647.as","sourceSha256":"e671c1656b438e78e42351a095a1a72ce443f3fe515a8011a3ae7666e91c4381","mapLine":1257,"reportedName":"DeleteFavouriteRoom","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["RemoveFavouriteRoomEvent"],"typescript":["ROOM_FAVORITE_REMOVE"]}},
       {"direction":"client_to_server","header":981,"sourceClass":"class_2530","sourcePath":"decompiled/scripts/package_129/class_2530.as","sourceSha256":"db7685bc64f4a86edd4f0dbe80084f4f75ad892fa64e7d51abf4b4860aab4bff","mapLine":1258,"reportedName":"UpdateFloorProperties","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["UpdateFloorPropertiesEvent"],"typescript":["ROOM_MODEL_SAVE"]}},
-      {"direction":"client_to_server","header":990,"sourceClass":"class_2791","sourcePath":"decompiled/scripts/package_25/class_2791.as","sourceSha256":"33560fda3cc232def00bea5d684473d0d24aae571425dfdacecf298a1e73019d","mapLine":1259,"reportedName":"BlockUser","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["USER_BLOCK"]}},
+      {"direction":"client_to_server","header":990,"sourceClass":"class_2791","sourcePath":"decompiled/scripts/package_25/class_2791.as","sourceSha256":"33560fda3cc232def00bea5d684473d0d24aae571425dfdacecf298a1e73019d","mapLine":1259,"reportedName":"BlockUser","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["BlockUserEvent"],"typescript":["USER_BLOCK"]}},
       {"direction":"client_to_server","header":993,"sourceClass":"class_2836","sourcePath":"decompiled/scripts/com/sulake/habbo/communication/messages/outgoing/inventory/trading/class_2836.as","sourceSha256":"84707b8f8e2643cf2211c66ee54c0c34e15cae76779b3cb4fb180f6c9c1fe9dd","mapLine":1260,"reportedName":"RemoveItemFromTrade","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["TradingRemoveItemEvent"],"typescript":["TRADE_ITEM_REMOVE"]}},
       {"direction":"client_to_server","header":994,"sourceClass":"class_3001","sourcePath":"decompiled/scripts/package_55/class_3001.as","sourceSha256":"f2a3fdb0f6e05ad77063ab5e47aac6acef1a6cbb34de75d1d8e3ff7557e53875","mapLine":1261,"reportedName":"SetActivatedBadges","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["SetActivatedBadgesEvent"],"typescript":["USER_BADGES_CURRENT_UPDATE"]}},
       {"direction":"client_to_server","header":995,"sourceClass":"class_3245","sourcePath":"decompiled/scripts/package_26/class_3245.as","sourceSha256":"ce9f30dd6d6c64d62e64d5c9a4cca8e658d4fc535e74ce5238ba128194f52ef0","mapLine":1262,"reportedName":"RoomsWhereMyFriendsAreSearch","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["ROOMS_WHERE_MY_FRIENDS_ARE"]}},
@@ -24391,7 +24331,7 @@
       {"direction":"client_to_server","header":1451,"sourceClass":"class_3877","sourcePath":"decompiled/scripts/package_25/class_3877.as","sourceSha256":"fe74f870dc4437629e9ea597b191b0becd0978f06d13bb971450ad965baa26c4","mapLine":713,"reportedName":null,"namingSource":null,"canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
       {"direction":"client_to_server","header":1454,"sourceClass":"class_2579","sourcePath":"decompiled/scripts/package_47/class_2579.as","sourceSha256":"a8adb4b307e7494423cff1838b0b5ddd1583245a2824748ee440769517107fcd","mapLine":714,"reportedName":"Quit","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["GoToHotelViewEvent"],"typescript":["DESKTOP_VIEW"]}},
       {"direction":"client_to_server","header":1457,"sourceClass":"class_2805","sourcePath":"decompiled/scripts/com/sulake/habbo/communication/messages/outgoing/userdefinedroomevents/class_2805.as","sourceSha256":"fcefd0b081a3f94c24ff266fc59dc3833ad610716202511c000e47fb5bf47e88","mapLine":715,"reportedName":"_-A2B","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["SaveWiredLabelTextEvent"],"typescript":["WIRED_LABEL_SAVE_TEXT"]}},
-      {"direction":"client_to_server","header":1458,"sourceClass":"class_3438","sourcePath":"decompiled/scripts/package_25/class_3438.as","sourceSha256":"619752ce9089ef71b5aa893f05e3b4b15d5c72f10dd23db3c0c4ec827356a77d","mapLine":716,"reportedName":"BlockListInit","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
+      {"direction":"client_to_server","header":1458,"sourceClass":"class_3438","sourcePath":"decompiled/scripts/package_25/class_3438.as","sourceSha256":"619752ce9089ef71b5aa893f05e3b4b15d5c72f10dd23db3c0c4ec827356a77d","mapLine":716,"reportedName":"BlockListInit","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["BlockListInitEvent"],"typescript":["USER_BLOCK_LIST"]}},
       {"direction":"client_to_server","header":1460,"sourceClass":"class_2983","sourcePath":"decompiled/scripts/package_66/class_2983.as","sourceSha256":"eda0009b2cbd941d73d41522149a698e415b2b6ddc80a285fc35b92501f64265","mapLine":717,"reportedName":"MoveAvatar","namingSource":"Sulek","canonicalName":"MoveAvatar","canonicalStatus":"semantic-verified","localBindings":{"csharp":["MoveAvatarEvent"],"typescript":["UNIT_WALK"]}},
       {"direction":"client_to_server","header":1465,"sourceClass":"class_3158","sourcePath":"decompiled/scripts/com/sulake/habbo/communication/messages/outgoing/inventory/trading/class_3158.as","sourceSha256":"0e8a27b60bb6c1497211f01d68ff337efadc4c9f93de94998d4eb6574956c2dd","mapLine":718,"reportedName":"AddItemToTrade","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["TradingOfferItemEvent"],"typescript":["TRADE_ITEM"]}},
       {"direction":"client_to_server","header":1470,"sourceClass":"class_3388","sourcePath":"decompiled/scripts/com/sulake/habbo/communication/messages/outgoing/userdefinedroomevents/wiredmenu/class_3388.as","sourceSha256":"261046e2b2641576288e3e90f3567afa5c3f73fde7a11ecf13000e9357dffb64","mapLine":719,"reportedName":"WiredUpdateRoom","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["WiredRoomUpdateEvent"],"typescript":["WIRED_ROOM_UPDATE"]}},
@@ -24594,7 +24534,7 @@
       {"direction":"client_to_server","header":2765,"sourceClass":"class_3292","sourcePath":"decompiled/scripts/package_66/class_3292.as","sourceSha256":"36634682b54244ae0aef857a81340d7afe7efc6ad8bc48d24053229683d69829","mapLine":938,"reportedName":"PlaceBot","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["PlaceBotEvent"],"typescript":["BOT_PLACE"]}},
       {"direction":"client_to_server","header":2767,"sourceClass":"class_2710","sourcePath":"decompiled/scripts/package_39/class_2710.as","sourceSha256":"0c7e0d286b9e07d5edada7cc3f5eb5e281787d786ca0729d91020d20cb4d44f0","mapLine":939,"reportedName":"GetOfficialSongId","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["GetOfficialSongIdEvent"],"typescript":["GET_OFFICIAL_SONG_ID"]}},
       {"direction":"client_to_server","header":2774,"sourceClass":"class_3202","sourcePath":"decompiled/scripts/package_158/class_3202.as","sourceSha256":"38116eda6a1dd6b7c5536e11060946c6456bd871ab4830e2dc5453b7f51b4086","mapLine":940,"reportedName":"GetWardrobe","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["GetWardrobeEvent"],"typescript":["GET_WARDROBE"]}},
-      {"direction":"client_to_server","header":2778,"sourceClass":"class_3470","sourcePath":"decompiled/scripts/package_125/class_3470.as","sourceSha256":"2da397726e62e02f67a07ce1ee863ea9c5e3d90cc53d065d228b5a945c0c9298","mapLine":941,"reportedName":"UnmuteUser","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
+      {"direction":"client_to_server","header":2778,"sourceClass":"class_3470","sourcePath":"decompiled/scripts/package_125/class_3470.as","sourceSha256":"2da397726e62e02f67a07ce1ee863ea9c5e3d90cc53d065d228b5a945c0c9298","mapLine":941,"reportedName":"UnmuteUser","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["UNMUTE_USER"]}},
       {"direction":"client_to_server","header":2788,"sourceClass":"class_3643","sourcePath":"decompiled/scripts/com/sulake/habbo/communication/messages/outgoing/inventory/trading/class_3643.as","sourceSha256":"274b1c67bb744fe546f36d9ad6adee6281883d1872079adbd7dd7dc579bf6ca0","mapLine":942,"reportedName":"SilverFee","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
       {"direction":"client_to_server","header":2789,"sourceClass":"class_3685","sourcePath":"decompiled/scripts/package_66/class_3685.as","sourceSha256":"d1b6ce2ccf3b5956499f1ba7c8881be0a9a56abac4ee29c3aaceff460a94604d","mapLine":943,"reportedName":"UseWallItem","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["UseWallItemEvent"],"typescript":["FURNITURE_WALL_MULTISTATE","ITEM_WALL_CLICK"]}},
       {"direction":"client_to_server","header":2791,"sourceClass":"class_1921","sourcePath":"decompiled/scripts/package_25/class_1921.as","sourceSha256":"697440fcb92edb4f6ef35c910953d238dadabacd20b6227241b88a9455e339f1","mapLine":944,"reportedName":"ReplenishRespect","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["REPLENISH_RESPECT"]}},
@@ -24670,7 +24610,7 @@
       {"direction":"client_to_server","header":3262,"sourceClass":"class_3494","sourcePath":"decompiled/scripts/package_158/class_3494.as","sourceSha256":"125fff8b85c05a6f62f194efd066e0cbb4da95e20f13ab9542bb707d8d79b682","mapLine":1027,"reportedName":"CheckUserName","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["CheckUserNameEvent"],"typescript":["CHECK_USERNAME"]}},
       {"direction":"client_to_server","header":3269,"sourceClass":"class_2361","sourcePath":"decompiled/scripts/package_83/class_2361.as","sourceSha256":"f83d90f598598b8dfbff6f8807cf807c6f2b0c906e89a261c41bd0fbf733a2eb","mapLine":1028,"reportedName":"Craft","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["CraftEvent"],"typescript":["CRAFT"]}},
       {"direction":"client_to_server","header":3278,"sourceClass":"Game2GetFriendsLeaderboardComposer","sourcePath":"decompiled/scripts/package_90/Game2GetFriendsLeaderboardComposer.as","sourceSha256":"5dd7d2cac6311c5a7689139f8907f78b5b507b1532c72bc450635f3d09933131","mapLine":1030,"reportedName":"Game2GetFriendsLeaderboard","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["Game2GetFriendsLeaderboardEvent"],"typescript":["GAME2GETFRIENDSLEADERBOARD"]}},
-      {"direction":"client_to_server","header":3280,"sourceClass":"class_2505","sourcePath":"decompiled/scripts/package_25/class_2505.as","sourceSha256":"119f2590ee36b3746f39ad7ccfacd84f2a5e31d4214ca6673bf7fb43699e5d90","mapLine":1031,"reportedName":"UnblockUser","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["USER_UNBLOCK"]}},
+      {"direction":"client_to_server","header":3280,"sourceClass":"class_2505","sourcePath":"decompiled/scripts/package_25/class_2505.as","sourceSha256":"119f2590ee36b3746f39ad7ccfacd84f2a5e31d4214ca6673bf7fb43699e5d90","mapLine":1031,"reportedName":"UnblockUser","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["UnblockUserEvent"],"typescript":["USER_UNBLOCK"]}},
       {"direction":"client_to_server","header":3284,"sourceClass":"class_2400","sourcePath":"decompiled/scripts/package_100/class_2400.as","sourceSha256":"90d1288765be90f35d7bdeb6c4018e10b436fd22aae34d8ccc03458ec211cd7f","mapLine":1032,"reportedName":"_-M1","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["RecolorFurnitureEvent"],"typescript":["RECOLOR_FURNITURE"]}},
       {"direction":"client_to_server","header":3288,"sourceClass":"class_2621","sourcePath":"decompiled/scripts/com/sulake/habbo/communication/messages/outgoing/userdefinedroomevents/class_2621.as","sourceSha256":"1e1523c6e1932f1e5151202d10b493890244ea00170ce2ca1fd421a6806a3b7d","mapLine":1033,"reportedName":"WiredGenerateWebApiKey","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["WiredWebApiKeyRequestEvent"],"typescript":["WIRED_GENERATE_WEB_API_KEY"]}},
       {"direction":"client_to_server","header":3289,"sourceClass":"class_3833","sourcePath":"decompiled/scripts/package_25/class_3833.as","sourceSha256":"d8e7853aac56435ea518aac92d0e399152c45dde006727eafea3274681bdca09","mapLine":1034,"reportedName":"GetGuildCreationInfo","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["GetGroupCreationWindowEvent"],"typescript":["GROUP_CREATE_OPTIONS"]}},

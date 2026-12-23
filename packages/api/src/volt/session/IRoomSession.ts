@@ -29,7 +29,6 @@ export interface IRoomSession
     sendPollStartMessage(pollId: number): void;
     sendPollRejectMessage(pollId: number): void;
     sendPollAnswerMessage(pollId: number, questionId: number, answers: string[]): void;
-    votePoll(counter: number): void;
     sendPeerUsersClassificationMessage(userClassType: string): void;
     sendRoomUsersClassificationMessage(userClassType: string): void;
     updateMoodlightData(id: number, effectId: number, color: number, brightness: number, apply: boolean): void;
