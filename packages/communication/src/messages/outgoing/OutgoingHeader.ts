@@ -154,11 +154,6 @@ export class OutgoingHeader
     public static SEND_ROOM_INVITE = 2887;
     public static HABBO_SEARCH = 3024;
     public static FRIEND_LIST_UPDATE = 348;
-    public static ADD_FRIEND_CATEGORY = 4081;
-    public static RENAME_FRIEND_CATEGORY = 4082;
-    public static REMOVE_FRIEND_CATEGORY = 4083;
-    public static MOVE_FRIEND_TO_CATEGORY = 4084;
-    public static CONSOLE_TYPING = 4087;
     public static PLUGIN_MESSAGE = 4090;
     public static MOD_TOOL_USER_INFO = 3793;
     public static GET_USER_FLAT_CATS = 2414;

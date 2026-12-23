@@ -144,7 +144,6 @@ export class IncomingHeader
     public static MESSENGER_REQUESTS = 1169;
     public static MESSENGER_SEARCH = 3059;
     public static MESSENGER_UPDATE = 253;
-    public static FRIEND_TYPING = 4088;
     public static PLUGIN_MESSAGE = 4090;
     public static MODERATION_TOOL = 718;
     public static MODERATION_USER_INFO = 2648;
