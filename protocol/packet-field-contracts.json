@@ -4544,7 +4544,7 @@
     {
       "name": "GET_TARGETED_OFFER",
       "direction": "client_to_server",
-      "header": 65453,
+      "header": 1490,
       "java": {
         "symbol": "RequestTargetOfferEvent",
         "className": "RequestTargetOfferEvent",
@@ -4555,7 +4555,13 @@
         "className": "GetTargetedOfferComposer",
         "path": "packages/communication/src/messages/outgoing/catalog/GetTargetedOfferComposer.ts"
       },
-      "fields": []
+      "fields": [
+        {
+          "kind": "scalar",
+          "type": "int",
+          "name": "offerId"
+        }
+      ]
     },
     {
       "name": "SECURITY_MACHINE",
@@ -24392,7 +24398,7 @@
       {"direction":"client_to_server","header":1471,"sourceClass":"class_2391","sourcePath":"decompiled/scripts/package_97/class_2391.as","sourceSha256":"60e55a6185769030ce63103c8afb7c201dfd1567add9d82292be31d60cf26e47","mapLine":720,"reportedName":"DropCarryItem","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["DropHandItemEvent"],"typescript":["UNIT_DROP_HAND_ITEM"]}},
       {"direction":"client_to_server","header":1472,"sourceClass":"class_2304","sourcePath":"decompiled/scripts/package_31/class_2304.as","sourceSha256":"41b56583c297d1db856a3c7d7145344c6eaa3e0b4b9b496ae45dea117d8b6dab","mapLine":721,"reportedName":"IncomeRewardClaim","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["IncomeRewardClaimEvent"],"typescript":["INCOME_REWARD_CLAIM"]}},
       {"direction":"client_to_server","header":1486,"sourceClass":"class_2881","sourcePath":"decompiled/scripts/package_100/class_2881.as","sourceSha256":"a4f0544d20f7b4f36bb6065a0cfe6232446c84c339ee54e2ef106d11210c2873","mapLine":722,"reportedName":"SetMannequinName","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["SetMannequinNameEvent"],"typescript":["MANNEQUIN_SAVE_NAME"]}},
-      {"direction":"client_to_server","header":1490,"sourceClass":"class_2654","sourcePath":"decompiled/scripts/package_16/class_2654.as","sourceSha256":"e360492b1733ced21e40cf5ab6d5b6719ab3b7c55a75ab7fb3c64b8b14f79b11","mapLine":723,"reportedName":null,"namingSource":null,"canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
+      {"direction":"client_to_server","header":1490,"sourceClass":"class_2654","sourcePath":"decompiled/scripts/package_16/class_2654.as","sourceSha256":"e360492b1733ced21e40cf5ab6d5b6719ab3b7c55a75ab7fb3c64b8b14f79b11","mapLine":723,"reportedName":null,"namingSource":null,"canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["GET_TARGETED_OFFER"]}},
       {"direction":"client_to_server","header":1491,"sourceClass":"class_1922","sourcePath":"decompiled/scripts/package_31/class_1922.as","sourceSha256":"b82de6d90e325088d292e95a8b5c94ed4e6639439d9732a74e9b0aaf199972c8","mapLine":724,"reportedName":"CreditVaultStatus","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
       {"direction":"client_to_server","header":1503,"sourceClass":"class_3626","sourcePath":"decompiled/scripts/package_103/class_3626.as","sourceSha256":"f67fdfbdb6acbb5ae743733d9952f3a07ed3cecd7c32e7523a094062ba413d27","mapLine":725,"reportedName":"UpdateForumReadMarker","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["UpdateForumReadMarkersEvent"],"typescript":["UPDATE_FORUM_READ_MARKER"]}},
       {"direction":"client_to_server","header":1507,"sourceClass":"class_1928","sourcePath":"decompiled/scripts/package_15/class_1928.as","sourceSha256":"c0e9be58e46a4de519dff9ead587806d77aab2d62487de7754153b367c4df6b2","mapLine":726,"reportedName":"BuyMarketplaceOffer","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["BuyOfferEvent"],"typescript":["MARKETPLACE_BUY_OFFER"]}},

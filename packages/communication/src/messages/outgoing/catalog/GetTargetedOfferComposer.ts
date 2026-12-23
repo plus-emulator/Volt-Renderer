@@ -4,9 +4,9 @@ export class GetTargetedOfferComposer implements IMessageComposer<ConstructorPar
 {
     private _data: ConstructorParameters<typeof GetTargetedOfferComposer>;
 
-    constructor()
+    constructor(offerId: number)
     {
-        this._data = [];
+        this._data = [offerId];
     }
 
     public getMessageArray()
