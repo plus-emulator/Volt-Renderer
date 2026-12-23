@@ -8342,33 +8342,6 @@
       ]
     },
     {
-      "name": "DELETE_ITEM",
-      "direction": "client_to_server",
-      "header": 10018,
-      "java": {
-        "symbol": "RequestInventoryItemsDelete",
-        "className": "RequestInventoryItemsDelete",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/inventory/RequestInventoryItemsDelete.java"
-      },
-      "typescript": {
-        "symbol": "DELETE_ITEM",
-        "className": "DeleteItemMessageComposer",
-        "path": "packages/communication/src/messages/outgoing/inventory/furni/DeleteItemMessageComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "itemId"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "amount"
-        }
-      ]
-    },
-    {
       "name": "CLICK_USER",
       "direction": "client_to_server",
       "header": 3507,

@@ -530,9 +530,6 @@ export class OutgoingHeader
     public static RENTABLE_EXTEND_RENT_OR_BUYOUT_FURNI = 1845;
     public static RENTABLE_GET_RENT_OR_BUYOUT_OFFER = 3359;
 
-    public static DELETE_ITEM = 10018;
-
-
     // Custom features — IDs 9300+ reserved
     public static INCOME_REWARD_STATUS = 3726;
     public static INCOME_REWARD_CLAIM = 1472;
