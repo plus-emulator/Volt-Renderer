@@ -320,8 +320,6 @@ export class OutgoingHeader
     public static WIRED_USER_VARIABLES_REQUEST = 10024;
     public static WIRED_USER_VARIABLE_UPDATE = 10025;
     public static WIRED_USER_VARIABLE_MANAGE = 10026;
-    public static WIRED_ARRAY_INSPECTION_REQUEST = 10034;
-    public static WIRED_ARRAY_INSPECTION_UPDATE = 10035;
     // AIR 13 wired leftovers, all on their official ids.
     public static WIRED_USER_SELECTED = 1921;
     public static WIRED_MENU_PERMISSIONS_SAVE = 65465;

@@ -299,7 +299,6 @@ export class IncomingHeader
     public static WIRED_MONITOR_DATA = 5101;
     public static WIRED_ROOM_SETTINGS_DATA = 5102;
     public static WIRED_USER_VARIABLES_DATA = 5103;
-    public static WIRED_ARRAY_INSPECTION_DATA = 5111;
     // AIR 13 wired leftovers. WiredClickUserResponse takes a custom id.
     public static WIRED_ENVIRONMENT = 3941;
     // Wired menu permissions, sent on room entry.
