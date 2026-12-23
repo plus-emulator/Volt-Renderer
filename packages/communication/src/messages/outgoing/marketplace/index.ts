@@ -7,5 +7,4 @@ export * from './GetMarketplaceItemStatsComposer';
 export * from './GetMarketplaceOffersMessageComposer';
 export * from './GetMarketplaceOwnOffersMessageComposer';
 export * from './MakeOfferMessageComposer';
-export * from './RedeemMarketplaceOfferCreditsMessageComposer';
 export * from './CancelAllMarketplaceOffersMessageComposer';

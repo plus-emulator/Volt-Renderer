@@ -12,11 +12,12 @@ export class AvatarVisualizationData implements IObjectVisualizationData
     {
     }
 
-    public createAvatarImage(figure: string, size: number, gender: string = null, avatarListener: IAvatarImageListener = null, effectListener: IAvatarEffectListener = null): IAvatarImage
+    public createAvatarImage(figure: string, size: number, gender: string = null, avatarListener: IAvatarImageListener = null, effectListener: IAvatarEffectListener = null, isBlocked: boolean = false): IAvatarImage
     {
         let avatarImage: IAvatarImage = null;
 
-        if(size > 48) avatarImage = GetAvatarRenderManager().createAvatarImage(figure, AvatarScaleType.LARGE, gender, avatarListener, effectListener);
+        if(isBlocked) avatarImage = GetAvatarRenderManager().createBlockedAvatarImage(((size > 48) ? AvatarScaleType.LARGE : AvatarScaleType.SMALL), effectListener);
+        else if(size > 48) avatarImage = GetAvatarRenderManager().createAvatarImage(figure, AvatarScaleType.LARGE, gender, avatarListener, effectListener);
         else avatarImage = GetAvatarRenderManager().createAvatarImage(figure, AvatarScaleType.SMALL, gender, avatarListener, effectListener);
 
         return avatarImage;

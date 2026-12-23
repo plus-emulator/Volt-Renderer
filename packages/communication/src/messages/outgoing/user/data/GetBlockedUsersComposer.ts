@@ -1,7 +1,7 @@
 import { IMessageComposer } from '@volt/api';
 
 /**
- * Official `BlockedUsersManager.initBlockList()` (composer 485): asks the server for the
+ * Official `BlockedUsersManager.initBlockList()`: asks the server for the
  * session block list, which is separate from the ignore list.
  */
 export class GetBlockedUsersComposer implements IMessageComposer<ConstructorParameters<typeof GetBlockedUsersComposer>>

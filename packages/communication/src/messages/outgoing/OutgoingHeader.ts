@@ -46,7 +46,7 @@ export class OutgoingHeader
     public static FURNITURE_PLACE = 63;
     public static FURNITURE_POSTIT_PLACE = 2387;
     public static FURNITURE_POSTIT_SAVE_STICKY_POLE = 172;
-    public static FURNITURE_RANDOMSTATE = 65426;
+    public static FURNITURE_RANDOMSTATE = 779;
     public static FURNITURE_WALL_MULTISTATE = 2789;
     public static FURNITURE_WALL_UPDATE = 3120;
     public static GETGAMEACHIEVEMENTSMESSAGE = 65475;
@@ -154,11 +154,6 @@ export class OutgoingHeader
     public static SEND_ROOM_INVITE = 2887;
     public static HABBO_SEARCH = 3024;
     public static FRIEND_LIST_UPDATE = 348;
-    public static ADD_FRIEND_CATEGORY = 4081;
-    public static RENAME_FRIEND_CATEGORY = 4082;
-    public static REMOVE_FRIEND_CATEGORY = 4083;
-    public static MOVE_FRIEND_TO_CATEGORY = 4084;
-    public static CONSOLE_TYPING = 4087;
     public static PLUGIN_MESSAGE = 4090;
     public static MOD_TOOL_USER_INFO = 3793;
     public static GET_USER_FLAT_CATS = 2414;
@@ -325,8 +320,6 @@ export class OutgoingHeader
     public static WIRED_USER_VARIABLES_REQUEST = 10024;
     public static WIRED_USER_VARIABLE_UPDATE = 10025;
     public static WIRED_USER_VARIABLE_MANAGE = 10026;
-    public static WIRED_ARRAY_INSPECTION_REQUEST = 10034;
-    public static WIRED_ARRAY_INSPECTION_UPDATE = 10035;
     // AIR 13 wired leftovers, all on their official ids.
     public static WIRED_USER_SELECTED = 1921;
     public static WIRED_MENU_PERMISSIONS_SAVE = 65465;
@@ -378,7 +371,6 @@ export class OutgoingHeader
     public static MARKETPLACE_SELL_ITEM = 2811;
     public static MARKETPLACE_REQUEST_OWN_ITEMS = 1307;
     public static MARKETPLACE_TAKE_BACK_ITEM = 469;
-    public static MARKETPLACE_REDEEM_CREDITS = 2467;
     public static MARKETPLACE_REQUEST_OFFERS = 1142;
     public static MARKETPLACE_BUY_OFFER = 1507;
     public static MARKETPLACE_BUY_TOKENS = 3113;
@@ -456,7 +448,7 @@ export class OutgoingHeader
     public static GET_NEXT_TARGETED_OFFER = 196;
     public static GET_ROOM_AD_PURCHASE_INFO = 1397;
     public static GET_SEASONAL_CALENDAR_DAILY_OFFER = 553;
-    public static GET_TARGETED_OFFER = 65453;
+    public static GET_TARGETED_OFFER = 1490;
     public static MARK_CATALOG_NEW_ADDITIONS_PAGE_OPENED = 1928;
     public static PURCHASE_BASIC_MEMBERSHIP_EXTENSION = 2645;
     public static PURCHASE_ROOM_AD = 1875;
@@ -513,7 +505,6 @@ export class OutgoingHeader
     public static POLL_ANSWER = 1229;
     public static POLL_REJECT = 966;
     public static POLL_START = 2649;
-    public static POLL_VOTE_COUNTER = 6200;
     public static DISCONNECT = 1010;
     public static SCR_GET_KICKBACK_INFO = 1577;
     public static COMPOST_PLANT = 2658;
@@ -536,9 +527,6 @@ export class OutgoingHeader
     public static RENTABLE_EXTEND_RENT_OR_BUYOUT_STRIP_ITEM = 2683;
     public static RENTABLE_EXTEND_RENT_OR_BUYOUT_FURNI = 1845;
     public static RENTABLE_GET_RENT_OR_BUYOUT_OFFER = 3359;
-
-    public static DELETE_ITEM = 10018;
-
 
     // Custom features — IDs 9300+ reserved
     public static INCOME_REWARD_STATUS = 3726;
@@ -572,12 +560,12 @@ export class OutgoingHeader
     public static FAVORITE_HABBICON = 882;
     public static UNFAVORITE_HABBICON = 1143;
     // AIR 13 session block list (client -> server), official ids.
-    public static USER_BLOCK_LIST = 65414;
+    public static USER_BLOCK_LIST = 1458;
     public static USER_BLOCK = 990;
     public static USER_UNBLOCK = 3280;
     // AIR 13 replenish respect / notification feed activation / ambassador unmute, official ids.
     public static REPLENISH_RESPECT = 2791;
-    public static UNMUTE_USER = 65434;
+    public static UNMUTE_USER = 2778;
     // AIR 13 UpdateUIFlags. The official id is 733; the emulator has always listened on 2313,
     // where the unused CLIENT_TOOLBAR_TOGGLE name was already declared, so this is its alias.
     public static UPDATE_UI_FLAGS = 1365;

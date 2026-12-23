@@ -1,7 +1,7 @@
 import { IMessageComposer } from '@volt/api';
 
 /**
- * Official `RoomSession.unmuteUser(userId)` -> composer 3302 `(userId, roomId)`: the
+ * Official `RoomSession.unmuteUser(userId)` sends `(userId, roomId)`: the
  * ambassador `ambassador_unmute` row of the avatar menu (`AvatarMenuView.as:180`).
  */
 export class RoomUnmuteUserComposer implements IMessageComposer<ConstructorParameters<typeof RoomUnmuteUserComposer>>

@@ -1,5 +1,5 @@
 import { IClientAccessListsSnapshot, IFurnitureData, IGroupInformationManager, IMessageComposer, IMessageEvent, IProductData, ISessionDataManager, IUserDataSnapshot, NoobnessLevelEnum, SecurityLevel } from '@volt/api';
-import { AllowedChatStylesMessageEvent, ChatStyleNotificationMessageEvent, CreatableRoomModelsMessageEvent, PurchasableChatStylesMessageEvent, AccountSafetyLockStatusChangeMessageEvent, AccountSafetyLockStatusChangeParser, AvailabilityStatusMessageEvent, PetRespectFailedEvent, ReplenishRespectComposer, UpdateUIFlagsComposer, ChangeUserNameResultMessageEvent, EmailStatusResultEvent, FigureUpdateEvent, GetCommunication, GetUserTagsComposer, InClientLinkEvent, MysteryBoxKeysEvent, NoobnessLevelMessageEvent, PetRespectComposer, PetScratchFailedMessageEvent, RoomReadyMessageEvent, RoomUnitChatComposer, UserInfoEvent, UserNameChangeMessageEvent, UserPermissionsEvent, UserRespectComposer, UserTagsMessageEvent } from '@volt/communication';
+import { AllowedChatStylesMessageEvent, ChatStyleNotificationMessageEvent, CreatableRoomModelsMessageEvent, PurchasableChatStylesMessageEvent, AccountSafetyLockStatusChangeMessageEvent, AccountSafetyLockStatusChangeParser, AvailabilityStatusMessageEvent, PetRespectFailedEvent, ReplenishRespectComposer, UpdateUIFlagsComposer, ChangeUserNameResultMessageEvent, EmailStatusResultEvent, FigureUpdateEvent, GetCommunication, GetUserTagsComposer, InClientLinkEvent, MysteryBoxKeysEvent, NoobnessLevelMessageEvent, PetRespectComposer, RoomReadyMessageEvent, RoomUnitChatComposer, UserInfoEvent, UserNameChangeMessageEvent, UserPermissionsEvent, UserRespectComposer, UserTagsMessageEvent } from '@volt/communication';
 import { GetConfiguration } from '@volt/configuration';
 import { GetLocalizationManager } from '@volt/localization';
 import { GetEventDispatcher, MysteryBoxKeysUpdateEvent, VoltEvent, VoltEventType, VoltSettingsEvent, SessionDataPreferencesEvent, UserNameUpdateEvent } from '@volt/events';
@@ -239,7 +239,6 @@ export class SessionDataManager implements ISessionDataManager
                 GetEventDispatcher().dispatchEvent(new VoltEvent(VoltEventType.CLIENT_ACCESS_LISTS_UPDATED));
             })),
             GetCommunication().registerMessageEvent(new AvailabilityStatusMessageEvent(this.onAvailabilityStatusMessageEvent.bind(this))),
-            GetCommunication().registerMessageEvent(new PetScratchFailedMessageEvent(this.onPetRespectFailed.bind(this))),
             GetCommunication().registerMessageEvent(new PetRespectFailedEvent(this.onPetRespectFailedByAge.bind(this))),
             GetCommunication().registerMessageEvent(new ChangeUserNameResultMessageEvent(this.onChangeNameUpdateEvent.bind(this))),
             GetCommunication().registerMessageEvent(new UserNameChangeMessageEvent(this.onUserNameChangeMessageEvent.bind(this))),
@@ -464,15 +463,6 @@ export class SessionDataManager implements ISessionDataManager
         this._systemOpen = parser.isOpen;
         this._systemShutdown = parser.onShutdown;
         this._isAuthenticHabbo = parser.isAuthenticUser;
-
-        this.invalidateUserDataSnapshot();
-    }
-
-    private onPetRespectFailed(event: PetScratchFailedMessageEvent): void
-    {
-        if(!event || !event.connection) return;
-
-        this._respectsPetLeft++;
 
         this.invalidateUserDataSnapshot();
     }

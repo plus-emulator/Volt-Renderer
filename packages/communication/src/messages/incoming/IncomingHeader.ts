@@ -144,7 +144,6 @@ export class IncomingHeader
     public static MESSENGER_REQUESTS = 1169;
     public static MESSENGER_SEARCH = 3059;
     public static MESSENGER_UPDATE = 253;
-    public static FRIEND_TYPING = 4088;
     public static PLUGIN_MESSAGE = 4090;
     public static MODERATION_TOOL = 718;
     public static MODERATION_USER_INFO = 2648;
@@ -169,7 +168,6 @@ export class IncomingHeader
     public static PET_INFO = 549;
     public static PET_TRAINING_PANEL = 542;
     public static PET_LEVEL_UPDATE = 1812;
-    public static PET_SCRATCH_FAILED = 65515;
     public static PET_OPEN_PACKAGE_REQUESTED = 976;
     public static PET_OPEN_PACKAGE_RESULT = 2929;
     public static PET_BREEDING = 2357;
@@ -301,7 +299,6 @@ export class IncomingHeader
     public static WIRED_MONITOR_DATA = 5101;
     public static WIRED_ROOM_SETTINGS_DATA = 5102;
     public static WIRED_USER_VARIABLES_DATA = 5103;
-    public static WIRED_ARRAY_INSPECTION_DATA = 5111;
     // AIR 13 wired leftovers. WiredClickUserResponse takes a custom id.
     public static WIRED_ENVIRONMENT = 3941;
     // Wired menu permissions, sent on room entry.
@@ -351,7 +348,7 @@ export class IncomingHeader
     public static BOT_COMMAND_CONFIGURATION = 2042;
     public static BOT_SKILL_LIST_UPDATE = 2055;
     public static BOT_FORCE_OPEN_CONTEXT_MENU = 53;
-    public static HAND_ITEM_RECEIVED = 65479;
+    public static HAND_ITEM_RECEIVED = 3103;
     public static PET_PLACING_ERROR = 3525;
     public static BOT_ERROR = 1311;
     public static MARKETPLACE_SELL_ITEM = 3894;
@@ -460,8 +457,6 @@ export class IncomingHeader
     public static POLL_CONTENTS = 358;
     public static POLL_ERROR = 3656;
     public static POLL_OFFER = 2312;
-    public static POLL_ROOM_RESULT = 5201;
-    public static POLL_START_ROOM = 5200;
     public static QUESTION_ANSWERED = 1421;
     public static QUESTION_FINISHED = 270;
     public static CFH_PENDING_CALLS = 2398;
@@ -584,9 +579,9 @@ export class IncomingHeader
     public static CONFIGURATION_ITEM_STATES = 3650;
     public static SPECIAL_SYSTEM_CHAT = 252;
     public static YOU_ARE_NOT_SPECTATOR = 1966;
-    // AIR 13 session block list (server -> client), official ids 2649 / 366.
-    public static USER_BLOCK_LIST = 65491;
-    public static USER_BLOCK_RESULT = 65476;
+    // AIR 13 session block list (server -> client), official ids.
+    public static USER_BLOCK_LIST = 2627;
+    public static USER_BLOCK_RESULT = 618;
     // AIR 13 PetRespectFailed; official id 2703 is taken by FURNITURE_FLOOR_REMOVE, so 9470.
     public static PET_RESPECT_FAILED = 2412;
     // AIR 13 BanInfo; official id 2524 is taken by USER_FAVORITE_ROOM, so 9471.

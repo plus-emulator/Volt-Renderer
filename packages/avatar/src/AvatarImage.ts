@@ -1466,6 +1466,11 @@ export class AvatarImage implements IAvatarImage, IAvatarEffectListener, IAvatar
         return false;
     }
 
+    public isBlocked(): boolean
+    {
+        return false;
+    }
+
     public get animationHasResetOnToggle(): boolean
     {
         return this._animationHasResetOnToggle;

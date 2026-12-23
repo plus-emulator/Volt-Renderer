@@ -1,5 +1,4 @@
 export * from './AcceptFriendResultEvent';
-export * from './FriendIsTypingEvent';
 export * from './FindFriendsProcessResultEvent';
 export * from './FollowFriendFailedEvent';
 export * from './FriendListFragmentEvent';
