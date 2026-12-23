@@ -18,7 +18,7 @@ export class BlockedAvatarImage extends AvatarImage
         AvatarAction.SIGN,
         AvatarAction.USE_OBJECT,
         AvatarAction.EXPRESSION_WAVE,
-        AvatarAction.EXPRESSION_CRY,
+        AvatarAction.CARRY_OBJECT,
         AvatarAction.EXPRESSION_BLOW_A_KISS,
         AvatarAction.EXPRESSION_67
     ];

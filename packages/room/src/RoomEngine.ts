@@ -44,13 +44,6 @@ export class RoomEngine implements IRoomEngine, IRoomCreator, IRoomEngineService
 
     private static DRAG_THRESHOLD: number = 15;
     private static TEMPORARY_ROOM: string = 'temporary_room';
-    private static LASTING_USER_ACTIONS: string[] = [
-        RoomObjectVariable.FIGURE_IS_TYPING,
-        RoomObjectVariable.FIGURE_IS_MUTED,
-        RoomObjectVariable.FIGURE_SLEEP,
-        RoomObjectVariable.FIGURE_DANCE,
-        RoomObjectVariable.FIGURE_CARRY_OBJECT
-    ];
 
     private _roomContentLoader: IRoomContentLoader = GetRoomContentLoader();
     private _roomSessionManager: IRoomSessionManager = GetRoomSessionManager();
@@ -2665,11 +2658,6 @@ export class RoomEngine implements IRoomEngine, IRoomCreator, IRoomEngineService
         const object = this.getRoomObjectUser(roomId, objectId);
 
         if(!object) return false;
-
-        if(isBlocked)
-        {
-            for(const action of RoomEngine.LASTING_USER_ACTIONS) this.updateRoomObjectUserAction(roomId, objectId, action, 0);
-        }
 
         object.processUpdateMessage(new ObjectAvatarBlockedUpdateMessage(isBlocked));
 
