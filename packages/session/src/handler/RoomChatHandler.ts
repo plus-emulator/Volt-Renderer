@@ -1,8 +1,10 @@
-import { IConnection, IRoomHandlerListener, RoomObjectType, SystemChatStyleEnum } from '@volt/api';
+import { IConnection, IRoomHandlerListener, IRoomUserData, RoomObjectType, SystemChatStyleEnum } from '@volt/api';
 import { FloodControlEvent, PetRespectNoficationEvent, PetSupplementTypeEnum, PetSupplementedNotificationEvent, RemainingMuteEvent, RespectReceivedEvent, RoomUnitChatEvent, RoomUnitChatShoutEvent, RoomUnitChatWhisperEvent, RoomUnitHandItemReceivedEvent, SpecialSystemChatEvent } from '@volt/communication';
 import { GetEventDispatcher, RoomSessionChatEvent } from '@volt/events';
 import { GetSessionDataManager } from '../GetSessionDataManager';
 import { BaseHandler } from './BaseHandler';
+
+const isBlockedUser = (user: IRoomUserData): boolean => (user?.type === RoomObjectType.USER) && GetSessionDataManager().isBlocked(user.webID);
 
 export class RoomChatHandler extends BaseHandler
 {
@@ -36,7 +38,7 @@ export class RoomChatHandler extends BaseHandler
 
         const speaker = session.userDataManager?.getUserDataByIndex(parser.roomIndex);
 
-        if((speaker?.type === RoomObjectType.USER) && GetSessionDataManager().isBlocked(speaker.webID)) return;
+        if(isBlockedUser(speaker)) return;
 
         let chatType: number = RoomSessionChatEvent.CHAT_TYPE_SPEAK;
 
@@ -60,6 +62,8 @@ export class RoomChatHandler extends BaseHandler
 
         if(!parser) return;
 
+        if(isBlockedUser(session.userDataManager?.getUserDataByIndex(parser.giverUserId))) return;
+
         GetEventDispatcher().dispatchEvent(new RoomSessionChatEvent(RoomSessionChatEvent.CHAT_EVENT, session, parser.giverUserId, '', RoomSessionChatEvent.CHAT_TYPE_HAND_ITEM_RECEIVED, SystemChatStyleEnum.GENERIC, null, parser.handItemType));
     }
 
@@ -77,7 +81,7 @@ export class RoomChatHandler extends BaseHandler
 
         const userData = session.userDataManager.getUserData(parser.userId);
 
-        if(!userData) return;
+        if(!userData || isBlockedUser(userData)) return;
 
         GetEventDispatcher().dispatchEvent(new RoomSessionChatEvent(RoomSessionChatEvent.CHAT_EVENT, session, userData.roomIndex, '', RoomSessionChatEvent.CHAT_TYPE_RESPECT, SystemChatStyleEnum.GENERIC));
     }
@@ -181,7 +185,7 @@ export class RoomChatHandler extends BaseHandler
 
         const userData = session.userDataManager?.getUserDataByIndex(parser.userIndex);
 
-        if(!userData) return;
+        if(!userData || isBlockedUser(userData)) return;
 
         GetEventDispatcher().dispatchEvent(new RoomSessionChatEvent(
             RoomSessionChatEvent.CHAT_EVENT,
