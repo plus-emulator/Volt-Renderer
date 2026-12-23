@@ -43,15 +43,6 @@
         "stability": "stable"
       },
       {
-        "name": "room_extras_server",
-        "direction": "server_to_client",
-        "start": 5200,
-        "end": 5299,
-        "origin": "custom",
-        "feature": "room_extras",
-        "stability": "stable"
-      },
-      {
         "name": "custom_features_client",
         "direction": "client_to_server",
         "start": 9300,
