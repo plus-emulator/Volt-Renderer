@@ -182,8 +182,6 @@ export class VoltMessages implements IMessageConfiguration
         this._events.set(IncomingHeader.MESSENGER_INVITE_ERROR, RoomInviteErrorEvent);
         this._events.set(IncomingHeader.MESSENGER_INVITE, RoomInviteEvent);
 
-        // FURNIDELETE
-
         // BADGEDELETE
 
         // PETDELETE
