@@ -10126,9 +10126,15 @@
           "name": ""
         },
         {
-          "kind": "scalar",
-          "type": "string",
-          "name": ""
+          "kind": "optional",
+          "controller": "bytesAvailable",
+          "fields": [
+            {
+              "kind": "scalar",
+              "type": "string",
+              "name": ""
+            }
+          ]
         }
       ]
     },

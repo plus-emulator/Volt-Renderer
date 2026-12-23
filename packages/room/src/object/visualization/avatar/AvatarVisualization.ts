@@ -37,6 +37,7 @@ export class AvatarVisualization extends RoomObjectSpriteVisualization implement
     private static ANIMATION_FRAME_UPDATE_INTERVAL: number = 2;
     private static DEFAULT_CANVAS_OFFSETS: number[] = [0, 0, 0];
     private static MAX_EFFECT_CACHE: number = 2;
+    private static BLOCKED_COLOR: number = 0x666666;
     private static SPRITE_INDEX_AVATAR: number = 0;
     private static BASE_Y_SCALE: number = 1000;
     private static AVATAR_SPRITE_DEFAULT_DEPTH: number = -0.01;
@@ -73,6 +74,7 @@ export class AvatarVisualization extends RoomObjectSpriteVisualization implement
     private _sign: number;
     private _highlightEnabled: boolean;
     private _highlight: boolean;
+    private _isBlocked: boolean;
     private _wiredVisibility: number;
     private _wiredClickThrough: boolean;
     private _wiredHighlight: WiredHighlightFilterCache;
@@ -145,6 +147,7 @@ export class AvatarVisualization extends RoomObjectSpriteVisualization implement
         this._sign = -1;
         this._highlightEnabled = false;
         this._highlight = false;
+        this._isBlocked = false;
         this._wiredVisibility = 1;
         this._wiredClickThrough = false;
         this._wiredHighlight = new WiredHighlightFilterCache();
@@ -273,7 +276,7 @@ export class AvatarVisualization extends RoomObjectSpriteVisualization implement
 
                 const sprite = this.getSprite(AvatarVisualization.AVATAR_LAYER_ID);
 
-                if((sprite && this._avatarImage) && this._avatarImage.isPlaceholder())
+                if((sprite && this._avatarImage) && (this._avatarImage.isPlaceholder() || this._avatarImage.isBlocked()))
                 {
                     sprite.alpha = this.wiredAlpha(150);
                 }
@@ -404,7 +407,8 @@ export class AvatarVisualization extends RoomObjectSpriteVisualization implement
 
                 if(sprite.texture)
                 {
-                    this.applyWiredEffects(sprite, this._avatarImage.isPlaceholder());
+                    this.applyWiredEffects(sprite, (this._avatarImage.isPlaceholder() || this._avatarImage.isBlocked()));
+                    sprite.color = this._avatarImage.isBlocked() ? AvatarVisualization.BLOCKED_COLOR : 0xFFFFFF;
 
                     sprite.offsetX = ((((-1 * scale) / 2) + canvasOffsets[0]) - ((sprite.texture.width - scale) / 2));
                     sprite.offsetY = (((-(sprite.texture.height) + (scale / 4)) + canvasOffsets[1]) + this._postureOffset);
@@ -627,7 +631,7 @@ export class AvatarVisualization extends RoomObjectSpriteVisualization implement
 
         if(!cachedImage)
         {
-            cachedImage = this._data.createAvatarImage(this._figure, scale, this._gender, this, this);
+            cachedImage = this._data.createAvatarImage(this._figure, scale, this._gender, this, this, this._isBlocked);
 
             if(cachedImage)
             {
@@ -1050,6 +1054,8 @@ export class AvatarVisualization extends RoomObjectSpriteVisualization implement
 
         if(this.updateFigure(model.getValue<string>(RoomObjectVariable.FIGURE))) needsUpdate = true;
 
+        if(this.updateBlocked(model.getValue<number>(RoomObjectVariable.FIGURE_IS_BLOCKED) > 0)) needsUpdate = true;
+
         let sign = model.getValue<number>(RoomObjectVariable.FIGURE_SIGN);
 
         if(sign === null) sign = -1;
@@ -1120,9 +1126,9 @@ export class AvatarVisualization extends RoomObjectSpriteVisualization implement
         return base * this._wiredVisibility;
     }
 
-    private applyWiredEffects(sprite: IRoomObjectSprite, placeholder: boolean): void
+    private applyWiredEffects(sprite: IRoomObjectSprite, translucent: boolean): void
     {
-        sprite.alpha = this.wiredAlpha(placeholder ? 150 : 255);
+        sprite.alpha = this.wiredAlpha(translucent ? 150 : 255);
         sprite.alphaTolerance = this._wiredClickThrough ? AlphaTolerance.MATCH_NOTHING : AlphaTolerance.MATCH_OPAQUE_PIXELS;
     }
 
@@ -1275,6 +1281,17 @@ export class AvatarVisualization extends RoomObjectSpriteVisualization implement
         if(this._figure === figure) return false;
 
         this._figure = figure;
+
+        this.clearAvatar();
+
+        return true;
+    }
+
+    private updateBlocked(isBlocked: boolean): boolean
+    {
+        if(this._isBlocked === isBlocked) return false;
+
+        this._isBlocked = isBlocked;
 
         this.clearAvatar();
 

@@ -10,7 +10,7 @@ import { GetEventDispatcher, VoltEvent, VoltEventType } from '@volt/events';
  */
 export class BlockedUsersManager implements IBlockedUsersManager
 {
-    private _blockedUserIds: number[] = [];
+    private _blockedUserIds: Set<number> = new Set();
     private _blockedUserIdsSnapshot: ReadonlyArray<number> | null = null;
 
     private invalidateBlockedUsersSnapshot(): void
@@ -48,7 +48,7 @@ export class BlockedUsersManager implements IBlockedUsersManager
 
         if(!parser) return;
 
-        this._blockedUserIds = [ ...parser.blockedUserIds ];
+        this._blockedUserIds = new Set(parser.blockedUserIds);
         this.invalidateBlockedUsersSnapshot();
     }
 
@@ -73,19 +73,16 @@ export class BlockedUsersManager implements IBlockedUsersManager
 
     private addUserToBlockList(userId: number): void
     {
-        if(this._blockedUserIds.indexOf(userId) >= 0) return;
+        if(this._blockedUserIds.has(userId)) return;
 
-        this._blockedUserIds.push(userId);
+        this._blockedUserIds.add(userId);
         this.invalidateBlockedUsersSnapshot();
     }
 
     private removeUserFromBlockList(userId: number): void
     {
-        const index = this._blockedUserIds.indexOf(userId);
+        if(!this._blockedUserIds.delete(userId)) return;
 
-        if(index < 0) return;
-
-        this._blockedUserIds.splice(index, 1);
         this.invalidateBlockedUsersSnapshot();
     }
 
@@ -101,6 +98,6 @@ export class BlockedUsersManager implements IBlockedUsersManager
 
     public isBlocked(userId: number): boolean
     {
-        return (this._blockedUserIds.indexOf(userId) >= 0);
+        return this._blockedUserIds.has(userId);
     }
 }

@@ -7,6 +7,7 @@ import { AvatarAssetDownloadManager } from './AvatarAssetDownloadManager';
 import { AvatarFigureContainer } from './AvatarFigureContainer';
 import { AvatarFigureShare, AvatarImage } from './AvatarImage';
 import { AvatarStructure } from './AvatarStructure';
+import { BlockedAvatarImage } from './BlockedAvatarImage';
 import { EffectAssetDownloadManager } from './EffectAssetDownloadManager';
 import { FigureDataContainer } from './FigureDataContainer';
 import { PlaceHolderAvatarImage } from './PlaceHolderAvatarImage';
@@ -152,6 +153,13 @@ export class AvatarRenderManager implements IAvatarRenderManager
 
         // Every placeholder wears the same figure, so they all share the cached frames.
         return new PlaceHolderAvatarImage(this._structure, this._aliasCollection, this._placeHolderFigure, size, this._effectAssetDownloadManager, this._frameTextures, this._compositor, this.getFigureShare(this._placeHolderFigure.getFigureString(), size));
+    }
+
+    public createBlockedAvatarImage(size: string, effectListener: IAvatarEffectListener = null): IAvatarImage
+    {
+        if(!this._structure) return null;
+
+        return new BlockedAvatarImage(this._structure, this._aliasCollection, this._placeHolderFigure, size, this._effectAssetDownloadManager, effectListener, this._frameTextures, this._compositor, this.getFigureShare(this._placeHolderFigure.getFigureString(), size));
     }
 
     private getFigureShare(figure: string, size: string): AvatarFigureShare

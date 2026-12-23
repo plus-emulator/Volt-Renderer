@@ -1,6 +1,6 @@
 import { AvatarGuideStatus, IConnection, IMessageEvent, IRoomCreator, IRoomObjectController, IRoomObject, IVector3D, LegacyDataType, ObjectRolling, PetType, RoomObjectCategory, RoomObjectType, RoomObjectUserType, RoomObjectVariable } from '@volt/api';
 import { AreaHideMessageEvent, CinematicWiredEvent, ConfigurationItemStatesEvent, DiceValueMessageEvent, FloorHeightMapEvent, FurnitureAliasesComposer, FurnitureAliasesEvent, FurnitureDataEvent, FurnitureFloorAddEvent, FurnitureFloorDataParser, FurnitureFloorEvent, FurnitureFloorRemoveEvent, FurnitureFloorUpdateEvent, FurnitureWallAddEvent, FurnitureWallDataParser, FurnitureWallEvent, FurnitureWallRemoveEvent, FurnitureWallUpdateEvent, FurniRecolorUpdateEvent, GetCommunication, GuideSessionEndedMessageEvent, GuideSessionErrorMessageEvent, GuideSessionStartedMessageEvent, IgnoreResultEvent, ItemDataUpdateMessageEvent, ObjectsDataUpdateEvent, ObjectsRollingEvent, OneWayDoorStatusMessageEvent, PetExperienceEvent, PetFigureUpdateEvent, RoomEntryTileMessageEvent, RoomEntryTileMessageParser, RoomHeightMapEvent, RoomHeightMapUpdateEvent, RoomPaintEvent, RoomReadyMessageEvent, RoomUnitChatEvent, RoomUnitChatShoutEvent, RoomUnitChatWhisperEvent, RoomUnitDanceEvent, RoomUnitEffectEvent, RoomUnitEvent, RoomUnitExpressionEvent, RoomUseHabbiconEvent, RoomUnitHandItemEvent, RoomUnitIdleEvent, RoomUnitInfoEvent, RoomUnitNumberEvent, RoomUnitRemoveEvent, RoomUnitStatusEvent, RoomUnitStatusMessage, RoomUnitTypingEvent, RoomVisualizationSettingsEvent, UserInfoEvent, WiredFurniHighlightEvent, WiredFurniMovementData, WiredFurniTransparencyEvent, WiredFurniVisualizationStateEvent, WiredMovementsEvent, WiredUserDirectionUpdateData, WiredUserMovementData, WiredUserHighlightEvent, WiredUserTransparencyEvent, WiredUserVisualizationStateEvent, YouArePlayingGameEvent } from '@volt/communication';
-import { GetEventDispatcher, RoomEngineObjectEvent } from '@volt/events';
+import { GetEventDispatcher, RoomEngineObjectEvent, VoltEventType } from '@volt/events';
 import { GetRoomSessionManager, GetSessionDataManager } from '@volt/session';
 import { Vector3d } from '@volt/utils';
 import { FloorHeightMapMessageParser } from '@volt/communication';
@@ -26,6 +26,7 @@ export class RoomMessageHandler
     private _messageEvents: IMessageEvent[] = [];
     private _pendingWiredEffects = new Map<string, Map<string, RoomObjectUpdateMessage>>();
     private _onWiredEffectObjectAddedBound = this.onWiredEffectObjectAdded.bind(this);
+    private _onBlockedUsersUpdatedBound = this.onBlockedUsersUpdated.bind(this);
     private _activeWiredUserMovements = new Map<number, { expiresAt: number, sourceX: number, sourceY: number, sourceZ: number, targetX: number, targetY: number, targetZ: number }>();
     private _activeRoomUserWalks = new Map<number, { startedAt: number, targetX: number, targetY: number, targetZ: number, duration: number }>();
     private _jumpingUnitIds = new Set<number>();
@@ -43,6 +44,7 @@ export class RoomMessageHandler
         this._connection = GetCommunication().connection;
         this._roomEngine = GetRoomEngine();
         if(GetEventDispatcher()) GetEventDispatcher().addEventListener(RoomEngineObjectEvent.ADDED, this._onWiredEffectObjectAddedBound);
+        if(GetEventDispatcher()) GetEventDispatcher().addEventListener(VoltEventType.BLOCKED_USERS_UPDATED, this._onBlockedUsersUpdatedBound);
         this._messageEvents = [
             new UserInfoEvent(this.onUserInfoEvent.bind(this)),
             new RoomReadyMessageEvent(this.onRoomReadyMessageEvent.bind(this)),
@@ -125,6 +127,7 @@ export class RoomMessageHandler
         this._messageEvents = [];
         this._connection = null;
         if(GetEventDispatcher()) GetEventDispatcher().removeEventListener(RoomEngineObjectEvent.ADDED, this._onWiredEffectObjectAddedBound);
+        if(GetEventDispatcher()) GetEventDispatcher().removeEventListener(VoltEventType.BLOCKED_USERS_UPDATED, this._onBlockedUsersUpdatedBound);
         this._roomEngine = null;
         this._latestEntryTileEvent = null;
         this._activeWiredUserMovements.clear();
@@ -1302,10 +1305,32 @@ export class RoomMessageHandler
                 }
             }
 
-            this._roomEngine.updateRoomObjectUserAction(this._currentRoomId, user.roomIndex, RoomObjectVariable.FIGURE_IS_MUTED, ((RoomObjectUserType.getTypeString(user.userType) === RoomObjectUserType.USER) && GetSessionDataManager().isUserIgnored(user.webID) ? 1 : 0));
+            if(RoomObjectUserType.getTypeString(user.userType) === RoomObjectUserType.USER) this.updateHiddenState(user.webID, user.roomIndex);
         }
 
         this.updateGuideMarker();
+    }
+
+    private updateHiddenState(userId: number, roomIndex: number): void
+    {
+        const sessionData = GetSessionDataManager();
+
+        this._roomEngine.updateRoomObjectUserBlocked(this._currentRoomId, roomIndex, sessionData.isBlocked(userId));
+        this._roomEngine.updateRoomObjectUserAction(this._currentRoomId, roomIndex, RoomObjectVariable.FIGURE_IS_MUTED, (sessionData.isUserIgnored(userId) ? 1 : 0));
+    }
+
+    private onBlockedUsersUpdated(): void
+    {
+        const userDataManager = GetRoomSessionManager().getSession(this._currentRoomId)?.userDataManager;
+
+        if(!userDataManager || !this._roomEngine) return;
+
+        for(const roomIndex of this._roomUnitIndexByIdentity.values())
+        {
+            const userData = userDataManager.getUserDataByIndex(roomIndex);
+
+            if(userData?.type === RoomObjectType.USER) this.updateHiddenState(userData.webID, roomIndex);
+        }
     }
 
     private onRoomUnitExpressionEvent(event: RoomUnitExpressionEvent): void

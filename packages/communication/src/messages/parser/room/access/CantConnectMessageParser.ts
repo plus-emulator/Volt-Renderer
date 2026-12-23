@@ -6,6 +6,7 @@ export class CantConnectMessageParser implements IMessageParser
     public static REASON_CLOSED: number = 2;
     public static REASON_QUEUE_ERROR: number = 3;
     public static REASON_BANNED: number = 4;
+    public static REASON_BLOCKED: number = 5;
 
     private _reason: number;
     private _parameter: string;
@@ -23,6 +24,9 @@ export class CantConnectMessageParser implements IMessageParser
         if(!wrapper) return false;
 
         this._reason = wrapper.readInt();
+
+        if(!wrapper.bytesAvailable) return true;
+
         this._parameter = wrapper.readString();
 
         return true;
