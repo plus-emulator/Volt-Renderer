@@ -378,7 +378,6 @@ export class OutgoingHeader
     public static MARKETPLACE_SELL_ITEM = 2811;
     public static MARKETPLACE_REQUEST_OWN_ITEMS = 1307;
     public static MARKETPLACE_TAKE_BACK_ITEM = 469;
-    public static MARKETPLACE_REDEEM_CREDITS = 2467;
     public static MARKETPLACE_REQUEST_OFFERS = 1142;
     public static MARKETPLACE_BUY_OFFER = 1507;
     public static MARKETPLACE_BUY_TOKENS = 3113;

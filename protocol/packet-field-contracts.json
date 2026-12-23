@@ -4822,22 +4822,6 @@
       ]
     },
     {
-      "name": "MARKETPLACE_REDEEM_CREDITS",
-      "direction": "client_to_server",
-      "header": 2467,
-      "java": {
-        "symbol": "RequestCreditsEvent",
-        "className": "RequestCreditsEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/catalog/marketplace/RequestCreditsEvent.java"
-      },
-      "typescript": {
-        "symbol": "MARKETPLACE_REDEEM_CREDITS",
-        "className": "RedeemMarketplaceOfferCreditsMessageComposer",
-        "path": "packages/communication/src/messages/outgoing/marketplace/RedeemMarketplaceOfferCreditsMessageComposer.ts"
-      },
-      "fields": []
-    },
-    {
       "name": "FURNITURE_GROUP_INFO",
       "direction": "client_to_server",
       "header": 1787,
@@ -24490,7 +24474,7 @@
       {"direction":"client_to_server","header":2448,"sourceClass":"class_1906","sourcePath":"decompiled/scripts/package_25/class_1906.as","sourceSha256":"ff704c40bcc31ea2cfe640037939f3ec6c620583f31d94d5b054f48a18c6e8ab","mapLine":885,"reportedName":"GetUserNftChatStyles","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
       {"direction":"client_to_server","header":2449,"sourceClass":"class_3288","sourcePath":"decompiled/scripts/package_39/class_3288.as","sourceSha256":"3baec2a690816e47fbccfbc95eee6c109d8fd2481f26c86adcf11eac831402ab","mapLine":886,"reportedName":"GetSongInfo","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["GetSongInfoEvent"],"typescript":["GET_SONG_INFO"]}},
       {"direction":"client_to_server","header":2453,"sourceClass":"class_2735","sourcePath":"decompiled/scripts/package_70/class_2735.as","sourceSha256":"49ecae20f2f543c30e53ba53ad4772f8d5d8276b5e06392416c2a8413f77b2c2","mapLine":887,"reportedName":"PerformanceLog","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["MemoryPerformanceEvent"],"typescript":["TRACKING_PERFORMANCE_LOG"]}},
-      {"direction":"client_to_server","header":2467,"sourceClass":"class_1830","sourcePath":"decompiled/scripts/package_15/class_1830.as","sourceSha256":"5f74ea65d586b7fde4eed6ffd190c264b6ed2e96c3e07ee5d003fbad51f775db","mapLine":888,"reportedName":"RedeemMarketplaceOfferCredits","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["RedeemOfferCreditsEvent"],"typescript":["MARKETPLACE_REDEEM_CREDITS"]}},
+      {"direction":"client_to_server","header":2467,"sourceClass":"class_1830","sourcePath":"decompiled/scripts/package_15/class_1830.as","sourceSha256":"5f74ea65d586b7fde4eed6ffd190c264b6ed2e96c3e07ee5d003fbad51f775db","mapLine":888,"reportedName":"RedeemMarketplaceOfferCredits","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
       {"direction":"client_to_server","header":2468,"sourceClass":"class_2520","sourcePath":"decompiled/scripts/com/sulake/habbo/communication/messages/outgoing/userdefinedroomevents/class_2520.as","sourceSha256":"bba3c78be39240b46629141ab1cddf8d48f4df4cfbb73c6db9151bbb18cb6811","mapLine":889,"reportedName":null,"namingSource":null,"canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["WIRED_LABEL_SAVE_REGION"]}},
       {"direction":"client_to_server","header":2487,"sourceClass":"class_3618","sourcePath":"decompiled/scripts/package_39/class_3618.as","sourceSha256":"20156eeb0e8ee3e4857176e191acccab3965f35696efdb8fef47e8d2995f699f","mapLine":890,"reportedName":"GetSoundMachinePlayList","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["GetSoundMachinePlaylistEvent"],"typescript":["GET_SOUND_MACHINE_PLAYLIST"]}},
       {"direction":"client_to_server","header":2488,"sourceClass":"class_2612","sourcePath":"decompiled/scripts/package_37/class_2612.as","sourceSha256":"a993c86e4b8cc7c8a214ecd015a74646ffa3bf43108d1259639f5ec52de19567","mapLine":891,"reportedName":"GetQuizQuestions","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["GetQuizQuestionsEvent"],"typescript":["GET_QUIZ_QUESTIONS"]}},
