@@ -27,6 +27,8 @@ export interface ISessionDataManager
     loadBadgeImage(name: string): string;
     getGroupBadgeImage(name: string): Texture;
     loadGroupBadgeImage(name: string): string;
+    /** The parts that group badges are drawn from, for a page that gets no packets. The keys are badge code ids and colour ids. */
+    setGroupBadgeParts(bases: ReadonlyMap<number, string[]>, symbols: ReadonlyMap<number, string[]>, colors: ReadonlyMap<number, string>): void;
     hasSecurity(level: number): boolean;
     hasPurchasableChatStyle(styleId: number): boolean;
     giveRespect(userId: number): void;

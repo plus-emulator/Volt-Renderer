@@ -740,6 +740,11 @@ export class SessionDataManager implements ISessionDataManager
         return this._badgeImageManager.loadBadgeImage(name, BadgeImageManager.GROUP_BADGE);
     }
 
+    public setGroupBadgeParts(bases: ReadonlyMap<number, string[]>, symbols: ReadonlyMap<number, string[]>, colors: ReadonlyMap<number, string>): void
+    {
+        this._badgeImageManager.setGroupBadgeParts(bases, symbols, colors);
+    }
+
     public hasSecurity(level: number): boolean
     {
         return (this._securityLevel >= level);
