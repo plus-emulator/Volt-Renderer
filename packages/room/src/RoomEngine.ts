@@ -2948,7 +2948,10 @@ export class RoomEngine implements IRoomEngine, IRoomCreator, IRoomEngineService
         const badgeName = (groupBadge) ? this._sessionDataManager.loadGroupBadgeImage(badgeId) : this._sessionDataManager.loadBadgeImage(badgeId);
         const badgeImage = (groupBadge) ? this._sessionDataManager.getGroupBadgeImage(badgeId) : this._sessionDataManager.getBadgeImage(badgeId);
 
-        if(!badgeImage) return;
+        if(!badgeName || !badgeImage) return;
+
+        // Furni of one type share their assets, so a badge is added once.
+        if(this._roomContentLoader.getCollection(object.type)?.getAsset(badgeName + '_32')) return;
 
         this._roomContentLoader.addAssetToCollection(object.type, badgeName, badgeImage, false);
 
