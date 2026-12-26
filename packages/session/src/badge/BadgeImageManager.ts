@@ -399,11 +399,20 @@ export class BadgeImageManager
 
         if(!data) return;
 
-        data.bases.forEach((names, id) => this._groupBases.set(data.baseCodeIds.get(id) ?? id, names.map(val => val.replace('.png', '').replace('.gif', ''))));
+        const byCodeId = (parts: ReadonlyMap<number, string[]>, codeIds: ReadonlyMap<number, number>) => new Map([ ...parts ].map(([ id, names ]) => [ codeIds.get(id) ?? id, names ]));
 
-        data.symbols.forEach((names, id) => this._groupSymbols.set(data.symbolCodeIds.get(id) ?? id, names.map(val => val.replace('.png', '').replace('.gif', ''))));
+        this.setGroupBadgeParts(byCodeId(data.bases, data.baseCodeIds), byCodeId(data.symbols, data.symbolCodeIds), data.partColors);
+    }
 
-        this._groupPartColors = data.partColors;
+    /** Group badges are drawn from these parts. The keys of the bases and symbols are badge code ids, those of the colours are colour ids. */
+    public setGroupBadgeParts(bases: ReadonlyMap<number, string[]>, symbols: ReadonlyMap<number, string[]>, colors: ReadonlyMap<number, string>): void
+    {
+        const withoutExtensions = (names: string[]) => names.map(name => name.replace('.png', '').replace('.gif', ''));
+
+        bases.forEach((names, id) => this._groupBases.set(id, withoutExtensions(names)));
+        symbols.forEach((names, id) => this._groupSymbols.set(id, withoutExtensions(names)));
+
+        this._groupPartColors = new Map(colors);
         this._readyToGenerateGroupBadges = true;
 
         void this.processGroupBadgeQueue();

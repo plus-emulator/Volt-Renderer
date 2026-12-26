@@ -26,7 +26,7 @@ export class FurnitureDataLoader
 
         try
         {
-            if(lazyLocalization || !localizationReady)
+            if(lazyLocalization || (localizationReady === undefined))
             {
                 responseData = await loadGamedata(url);
             }
