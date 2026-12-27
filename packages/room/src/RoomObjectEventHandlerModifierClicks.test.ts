@@ -364,10 +364,10 @@ describe('modifyRoomObject result', () =>
 
 describe('AIR outgoing headers', () =>
 {
-    it('uses the WIN63-202612171457-167960893 MovePet 3468 and MoveEntityInFlat 2046', () =>
+    it('uses the WIN63-202612261737-810952826 MovePet 2844 and MoveEntityInFlat 2152', () =>
     {
-        expect(OutgoingHeader.PET_MOVE).toBe(2720);
-        expect(OutgoingHeader.MOVE_ENTITY_IN_FLAT).toBe(3706);
+        expect(OutgoingHeader.PET_MOVE).toBe(2844);
+        expect(OutgoingHeader.MOVE_ENTITY_IN_FLAT).toBe(2152);
     });
 });
 
