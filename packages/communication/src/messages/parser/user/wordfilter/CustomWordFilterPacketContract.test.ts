@@ -26,24 +26,24 @@ class TestWrapper
     }
 }
 
-/** AIR WIN63-202612171457-167960893: composers 2038 / 808 / 2823, events 2128 / 1276 (Sulek-reported GetCustomFilter, AddToCustomFilter, RemoveFromCustomFilter, GetCustomFilterResult, ModifyCustomFilterResult). */
+/** AIR WIN63-202612261737-810952826: composers 1169 / 3346 / 1248, events 1419 / 631 (Sulek-reported GetCustomFilter, AddToCustomFilter, RemoveFromCustomFilter, GetCustomFilterResult, ModifyCustomFilterResult). */
 describe('personal word filter packet contract', () =>
 {
     it('uses the official headers and registers every request and response', () =>
     {
         const messages = new VoltMessages();
 
-        expect(OutgoingHeader.GET_CUSTOM_FILTER).toBe(2038);
-        expect(OutgoingHeader.ADD_CUSTOM_FILTER_WORD).toBe(808);
-        expect(OutgoingHeader.REMOVE_CUSTOM_FILTER_WORD).toBe(2823);
-        expect(IncomingHeader.CUSTOM_FILTER_RESULT).toBe(2128);
-        expect(IncomingHeader.MODIFY_CUSTOM_FILTER_RESULT).toBe(1276);
+        expect(OutgoingHeader.GET_CUSTOM_FILTER).toBe(1169);
+        expect(OutgoingHeader.ADD_CUSTOM_FILTER_WORD).toBe(3346);
+        expect(OutgoingHeader.REMOVE_CUSTOM_FILTER_WORD).toBe(1248);
+        expect(IncomingHeader.CUSTOM_FILTER_RESULT).toBe(1419);
+        expect(IncomingHeader.MODIFY_CUSTOM_FILTER_RESULT).toBe(631);
 
-        expect(messages.composers.get(2038)).toBe(GetCustomFilterMessageComposer);
-        expect(messages.composers.get(808)).toBe(AddCustomFilterWordMessageComposer);
-        expect(messages.composers.get(2823)).toBe(RemoveCustomFilterWordMessageComposer);
-        expect(messages.events.get(2128)).toBe(CustomFilterResultEvent);
-        expect(messages.events.get(1276)).toBe(ModifyCustomFilterResultEvent);
+        expect(messages.composers.get(1169)).toBe(GetCustomFilterMessageComposer);
+        expect(messages.composers.get(3346)).toBe(AddCustomFilterWordMessageComposer);
+        expect(messages.composers.get(1248)).toBe(RemoveCustomFilterWordMessageComposer);
+        expect(messages.events.get(1419)).toBe(CustomFilterResultEvent);
+        expect(messages.events.get(631)).toBe(ModifyCustomFilterResultEvent);
     });
 
     it('serializes the request bodies as the official composers do', () =>
