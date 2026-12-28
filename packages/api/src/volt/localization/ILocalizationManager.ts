@@ -11,6 +11,9 @@
     setOverrideValues(values: Map<string, string>): void;
     clearOverrideValues(): void;
     setFurnitureResolver?(resolver: ((key: string) => string | null) | null): void;
+    /** The filter gets each hotel text before its parameters are filled in, and gives the text to show. */
+    setTextFilter(filter: ((text: string) => string) | null): void;
+    readonly textFilter: ((text: string) => string) | null;
     registerParameter(key: string, parameter: string, value: string): void;
     getBadgeName(key: string): string;
     getBadgeDesc(key: string): string;

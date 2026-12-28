@@ -33,6 +33,7 @@ export class LocalizationManager implements ILocalizationManager
     private _baseDocuments: Record<string, unknown>[] = [];
     private _overrideDefinitions: Map<string, string> = new Map();
     private _furnitureResolver: ((key: string) => string | null) | null = null;
+    private _textFilter: ((text: string) => string) | null = null;
     private _parameters: Map<string, Map<string, string>> = new Map();
     private _badgePointLimits: Map<string, number> = new Map();
     private _romanNumerals: string[] = [ 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI', 'XXII', 'XXIII', 'XXIV', 'XXV', 'XXVI', 'XXVII', 'XXVIII', 'XXIX', 'XXX' ];
@@ -139,6 +140,16 @@ export class LocalizationManager implements ILocalizationManager
         this._furnitureResolver = resolver;
     }
 
+    public setTextFilter(filter: ((text: string) => string) | null): void
+    {
+        this._textFilter = filter;
+    }
+
+    public get textFilter(): ((text: string) => string) | null
+    {
+        return this._textFilter;
+    }
+
     private resolveFurnitureValue(key: string): string | null
     {
         if(!this._furnitureResolver) return null;
@@ -176,6 +187,8 @@ export class LocalizationManager implements ILocalizationManager
 
             if(value) return value;
         }
+
+        if(value && this._textFilter && (typeof value === 'string')) value = this._textFilter(value);
 
         if(value && doParams)
         {
