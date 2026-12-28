@@ -170,14 +170,22 @@ export class LocalizationManager implements ILocalizationManager
 
     public getValue(key: string, doParams: boolean = true): string
     {
-        if(!key || !key.length) return null;
+        return this.readValue(key, doParams, this._textFilter);
+    }
 
-        const keys = key.match(/\$\{.[^}]*\}/g);
+    private expandKey(key: string, doParams: boolean, filter: ((text: string) => string) | null): string
+    {
+        if(!key.includes('${')) return key;
 
-        if(keys && keys.length)
-        {
-            for(const splitKey of keys) key = key.replace(splitKey, this.getValue(splitKey.slice(2, -1), doParams));
-        }
+        return key.replace(/\$\{.[^}]*\}/g, match => this.readValue(match.slice(2, -1), doParams, filter));
+    }
+
+    private readValue(sourceKey: string, doParams: boolean, filter: ((text: string) => string) | null): string
+    {
+        if(!sourceKey || !sourceKey.length) return null;
+
+        // A filtered text never becomes part of a key.
+        const key = this.expandKey(sourceKey, doParams, null);
 
         let value = (this._overrideDefinitions.get(key) || this._definitions.get(key) || this.resolveFurnitureValue(key) || this.lookupBaseDefinition(key) || null);
 
@@ -188,9 +196,11 @@ export class LocalizationManager implements ILocalizationManager
             if(value) return value;
         }
 
-        if(value && this._textFilter && (typeof value === 'string')) value = this._textFilter(value);
+        if(!value) return (filter && (key !== sourceKey)) ? this.expandKey(sourceKey, doParams, filter) : key;
 
-        if(value && doParams)
+        if(filter && (typeof value === 'string')) value = filter(value);
+
+        if(doParams)
         {
             const parameters = this._parameters.get(key);
 
@@ -264,8 +274,16 @@ export class LocalizationManager implements ILocalizationManager
 
     public getValueWithParameters(key: string, parameters: string[], replacements: string[]): string
     {
-        let value = this.getValue(key, false);
+        return this.fillParameters(this.getValue(key, false), parameters, replacements);
+    }
 
+    public getRawValueWithParameters(key: string, parameters: string[], replacements: string[]): string
+    {
+        return this.fillParameters(this.readValue(key, false, null), parameters, replacements);
+    }
+
+    private fillParameters(value: string, parameters: string[], replacements: string[]): string
+    {
         if(parameters)
         {
             for(let i = 0; i < parameters.length; i++)
@@ -382,8 +400,7 @@ export class LocalizationManager implements ILocalizationManager
     {
         for(const entry of keys)
         {
-            const item = this.getValue(entry);
-            if(item != entry) return item;
+            if(this.readValue(entry, true, null) != entry) return this.getValue(entry);
         }
 
         return '';
