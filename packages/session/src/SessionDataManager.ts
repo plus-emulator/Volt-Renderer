@@ -56,6 +56,7 @@ export class SessionDataManager implements ISessionDataManager
     private _floorItemOverrides: Map<string, Partial<IFurnitureData>> = new Map();
     private _wallItemOverrides: Map<string, Partial<IFurnitureData>> = new Map();
     private _products: Map<string, IProductData> = new Map();
+    private _filteredItems: WeakMap<IFurnitureData | IProductData, IFurnitureData | IProductData> = new WeakMap();
     private _furnitureData: FurnitureDataLoader = new FurnitureDataLoader(this._floorItems, this._wallItems);
     private _productData: ProductDataLoader = new ProductDataLoader(this._products);
     private _tags: string[] = [];
@@ -187,7 +188,9 @@ export class SessionDataManager implements ISessionDataManager
 
         if(!Number.isInteger(id)) return null;
 
-        const item = isFloor ? this.getFloorItemData(id) : this.getWallItemData(id);
+        const item = isFloor
+            ? this.applyFurnitureOverrides(this._floorItems.get(id), this._floorItemOverrides)
+            : this.applyFurnitureOverrides(this._wallItems.get(id), this._wallItemOverrides);
 
         if(!item) return null;
 
@@ -598,7 +601,7 @@ export class SessionDataManager implements ISessionDataManager
 
         if(!existing) return null;
 
-        return this.applyFurnitureOverrides(existing, this._floorItemOverrides);
+        return this.filterTexts(existing, this.applyFurnitureOverrides(existing, this._floorItemOverrides), '_localizedName');
     }
 
     public getFloorItemDataByName(name: string): IFurnitureData
@@ -609,7 +612,7 @@ export class SessionDataManager implements ISessionDataManager
         {
             if(!item || (item.className !== name)) continue;
 
-            return this.applyFurnitureOverrides(item, this._floorItemOverrides);
+            return this.filterTexts(item, this.applyFurnitureOverrides(item, this._floorItemOverrides), '_localizedName');
         }
 
         return null;
@@ -621,7 +624,7 @@ export class SessionDataManager implements ISessionDataManager
 
         if(!existing) return null;
 
-        return this.applyFurnitureOverrides(existing, this._wallItemOverrides);
+        return this.filterTexts(existing, this.applyFurnitureOverrides(existing, this._wallItemOverrides), '_localizedName');
     }
 
     public getWallItemDataByName(name: string): IFurnitureData
@@ -632,7 +635,7 @@ export class SessionDataManager implements ISessionDataManager
         {
             if(!item || (item.className !== name)) continue;
 
-            return this.applyFurnitureOverrides(item, this._wallItemOverrides);
+            return this.filterTexts(item, this.applyFurnitureOverrides(item, this._wallItemOverrides), '_localizedName');
         }
 
         return null;
@@ -640,7 +643,32 @@ export class SessionDataManager implements ISessionDataManager
 
     public getProductData(type: string): IProductData
     {
-        return this._products.get(type);
+        const product = this._products.get(type);
+
+        return this.filterTexts(product, product, '_name');
+    }
+
+    /** Gives the same object while the texts stay the same. `getAllFurnitureData` skips the filter, because it lists every furni and draws none. */
+    private filterTexts<T extends IFurnitureData | IProductData>(source: T, item: T, nameField: string): T
+    {
+        const filter = GetLocalizationManager().textFilter;
+
+        if(!filter || !item) return item;
+
+        const name = item.name && filter(item.name);
+        const description = item.description && filter(item.description);
+
+        if((name === item.name) && (description === item.description)) return item;
+
+        const known = this._filteredItems.get(source) as T;
+
+        if(known && (known.hotelName === item.name) && (known.name === name) && (known.description === description)) return known;
+
+        const filtered: T = Object.assign(Object.create(Object.getPrototypeOf(item)), item, { hotelName: item.name, [nameField]: name, _description: description });
+
+        this._filteredItems.set(source, filtered);
+
+        return filtered;
     }
 
     private parseFurnitureOverrides(items: any[]): Map<string, Partial<IFurnitureData>>
