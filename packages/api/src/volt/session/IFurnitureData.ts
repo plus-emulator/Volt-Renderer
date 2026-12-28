@@ -15,6 +15,8 @@ export interface IFurnitureData
     tileSizeZ: number;
     colors: number[];
     name: string;
+    /** The name that the hotel gave, when the text filter changed `name`. */
+    hotelName?: string;
     description: string;
     adUrl: string;
     purchaseOfferId: number;
